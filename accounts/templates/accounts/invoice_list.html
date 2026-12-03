@@ -93,6 +93,23 @@
     </section>
 
     <section class="invoice-table-card">
+
+        <form method="get" class="p-3 d-flex flex-wrap gap-2 align-items-center">
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                class="form-control"
+                style="max-width:360px;"
+                placeholder="Search customer name or invoice ID..."
+                aria-label="Search invoices"
+            >
+            <button type="submit" class="btn btn-primary">Search</button>
+            {% if search_query %}
+                <a href="{% url 'invoice_list' %}" class="btn btn-outline-secondary">Clear</a>
+            {% endif %}
+        </form>
+
         {% if page_obj.object_list %}
         <div class="invoice-card-heading">
             <h2>Invoice Records</h2>
@@ -134,16 +151,16 @@
         {% if page_obj.paginator.num_pages > 1 %}
         <div class="invoice-pagination">
             {% if page_obj.has_previous %}
-                <a href="?page=1">First</a>
-                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                <a href="?q={{ search_query|urlencode }}&amp;page=1">First</a>
+                <a href="?q={{ search_query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>
             {% else %}
                 <span class="disabled">First</span>
                 <span class="disabled">Previous</span>
             {% endif %}
             <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
             {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">Next</a>
-                <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                <a href="?q={{ search_query|urlencode }}&amp;page={{ page_obj.next_page_number }}">Next</a>
+                <a href="?q={{ search_query|urlencode }}&amp;page={{ page_obj.paginator.num_pages }}">Last</a>
             {% else %}
                 <span class="disabled">Next</span>
                 <span class="disabled">Last</span>

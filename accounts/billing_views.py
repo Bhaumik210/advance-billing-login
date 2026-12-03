@@ -638,6 +638,8 @@ def create_invoice(request):
 
 @distributor_required
 def invoice_list(request):
+    search_query = request.GET.get("q", "").strip()
+
     invoices = (
         Invoice.objects.filter(distributor=request.user.distributor_profile)
         .select_related("customer")
@@ -645,15 +647,28 @@ def invoice_list(request):
         .order_by("-invoice_date", "-id")
     )
 
+    if search_query:
+        search_filter = (
+            Q(customer__name__icontains=search_query)
+            | Q(invoice_number__icontains=search_query)
+        )
+
+        if search_query.isdigit():
+            search_filter |= Q(pk=int(search_query))
+
+        invoices = invoices.filter(search_filter)
+
     paginator = Paginator(invoices, 10)
     page_obj = paginator.get_page(request.GET.get("page"))
 
     return render(
         request,
         "accounts/invoice_list.html",
-        {"page_obj": page_obj}
+        {
+            "page_obj": page_obj,
+            "search_query": search_query,
+        }
     )
-
 
 @distributor_required
 def invoice_detail(request, invoice_id):
