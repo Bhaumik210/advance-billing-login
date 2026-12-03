@@ -168,3 +168,47 @@ class InvoicePaymentTests(TestCase):
         )
         self.assertEqual(response.status_code, 404)
 
+
+class LoginSessionSecurityTests(TestCase):
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser(
+            username="security_admin",
+            email="security_admin@example.com",
+            password="StrongAdminPass!123",
+        )
+        self.regular_user = User.objects.create_user(
+            username="security_user",
+            password="StrongUserPass!123",
+        )
+
+    def test_unauthenticated_user_cannot_access_dashboard(self):
+        response = self.client.get(reverse("dashboard"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("admin_login"), response.url)
+
+    def test_regular_user_cannot_access_admin_dashboard(self):
+        self.client.force_login(self.regular_user)
+        response = self.client.get(reverse("dashboard"))
+        self.assertEqual(response.status_code, 403)
+
+    def test_superuser_can_access_dashboard(self):
+        self.client.force_login(self.admin)
+        response = self.client.get(reverse("dashboard"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_logout_ends_authenticated_session(self):
+        self.client.force_login(self.admin)
+        self.assertTrue(self.client.session.get("_auth_user_id"))
+
+        response = self.client.post(reverse("logout"))
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(self.client.session.get("_auth_user_id"))
+
+        dashboard_response = self.client.get(reverse("dashboard"))
+        self.assertEqual(dashboard_response.status_code, 302)
+
+    def test_logout_rejects_get_request(self):
+        response = self.client.get(reverse("logout"))
+        self.assertEqual(response.status_code, 405)
+
