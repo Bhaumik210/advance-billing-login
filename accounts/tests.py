@@ -212,3 +212,17 @@ class LoginSessionSecurityTests(TestCase):
         response = self.client.get(reverse("logout"))
         self.assertEqual(response.status_code, 405)
 
+
+    def test_dual_role_admin_can_access_distributor_profile(self):
+        DistributorProfile.objects.create(
+            user=self.admin,
+            phone="9876543210",
+        )
+        self.client.force_login(self.admin)
+        response = self.client.get(reverse("distributor_profile"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_regular_user_without_distributor_profile_cannot_access_distributor_profile(self):
+        self.client.force_login(self.regular_user)
+        response = self.client.get(reverse("distributor_profile"))
+        self.assertEqual(response.status_code, 403)
