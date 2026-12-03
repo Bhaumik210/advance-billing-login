@@ -28,6 +28,7 @@ urlpatterns = [
     path("invoices/create/", views.create_invoice, name="create_invoice"),
     path("invoices/", views.invoice_list, name="invoice_list"),
     path("invoices/<int:invoice_id>/", views.invoice_detail, name="invoice_detail"),
+    path("invoices/<int:invoice_id>/qr/", views.invoice_qr_preview, name="invoice_qr_preview"),
     path("invoices/<int:invoice_id>/payments/", views.invoice_payments, name="invoice_payments"),
     path("invoices/<int:invoice_id>/pdf/", views.download_invoice_pdf, name="download_invoice_pdf"),
     path("dashboard/", views.dashboard, name="dashboard"),

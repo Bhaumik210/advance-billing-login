@@ -691,6 +691,39 @@ def invoice_detail(request, invoice_id):
 
 
 @distributor_required
+def invoice_qr_preview(request, invoice_id):
+    """Generate a QR code for the selected invoice."""
+
+    from io import BytesIO
+    import qrcode
+    from django.http import HttpResponse
+    from django.urls import reverse
+
+    invoice = get_object_or_404(
+        Invoice,
+        pk=invoice_id,
+        distributor=request.user.distributor_profile,
+    )
+
+    qr_payload = request.build_absolute_uri(
+        reverse("invoice_detail", args=[invoice.pk])
+    )
+
+    qr_image = qrcode.make(qr_payload)
+    buffer = BytesIO()
+    qr_image.save(buffer, format="PNG")
+
+    response = HttpResponse(buffer.getvalue(), content_type="image/png")
+    response["Content-Disposition"] = (
+        f'inline; filename="{invoice.invoice_number}-QR.png"'
+    )
+    response["Cache-Control"] = "no-store"
+
+    buffer.close()
+    return response
+
+
+@distributor_required
 def download_invoice_pdf(request, invoice_id):
     """Generate an HTML/CSS styled invoice PDF with QR code."""
 

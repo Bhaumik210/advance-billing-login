@@ -37,6 +37,7 @@ from .billing_views import (
     create_invoice,
     invoice_list,
     invoice_detail,
+    invoice_qr_preview,
     download_invoice_pdf,
 )
 

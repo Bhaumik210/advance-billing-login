@@ -49,6 +49,8 @@
 .invoice-action{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(167,139,250,.2);border-radius:8px;background:rgba(139,92,246,.1);color:#c4b5fd;text-decoration:none;font-size:11px;font-weight:750;transition:.2s}
 .invoice-action:hover{background:rgba(139,92,246,.22);color:#fff}
 .invoice-payment-action{margin-left:5px;border-color:rgba(52,211,153,.18);background:rgba(16,185,129,.08);color:#6ee7b7}
+.invoice-qr-action{margin-left:5px;border-color:rgba(56,189,248,.22);background:rgba(14,165,233,.08);color:#7dd3fc}
+.invoice-qr-action:hover{background:rgba(14,165,233,.2);color:#fff}
 .invoice-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:21px;border-top:1px solid rgba(180,160,255,.1)}
 .invoice-pagination a,.invoice-pagination span{padding:9px 12px;border:1px solid rgba(180,160,255,.17);border-radius:8px;color:#b9b0d1;text-decoration:none;font-size:11px;font-weight:650}
 .invoice-pagination a:hover,.invoice-pagination .current{border-color:#8b5cf6;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white}
@@ -119,6 +121,7 @@
                         <td class="invoice-amount">&#8377;{{ invoice.grand_total|floatformat:2 }}</td>
                         <td><span class="invoice-status">{{ invoice.get_status_display }}</span></td>
                         <td>
+                            <a class="invoice-action invoice-qr-action" href="{% url 'invoice_qr_preview' invoice.id %}" target="_blank" rel="noopener" title="Preview QR Code">&#128065; Preview QR</a>
                             <a class="invoice-action js-invoice-pdf-download" href="{% url 'download_invoice_pdf' invoice.id %}">&#8595; Download PDF</a>
                             <a class="invoice-action invoice-payment-action" href="{% url 'invoice_payments' invoice.id %}">&#8377; Payments</a>
                         </td>
