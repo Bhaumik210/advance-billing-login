@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+{% include "accounts/partials/toast_messages.html" %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invoice {{ invoice.invoice_number }}</title>
@@ -96,7 +97,7 @@ tbody tr:nth-child(even){background:#fafafa}
 <div class="page">
     <div class="toolbar">
         <button class="btn btn-secondary" onclick="window.print()">Print Invoice</button>
-        <a class="btn btn-primary" href="{% url 'download_invoice_pdf' invoice.id %}">Download PDF</a>
+        <a class="btn btn-primary js-invoice-pdf-download" href="{% url 'download_invoice_pdf' invoice.id %}">Download PDF</a>
     </div>
 
     <main class="invoice">
@@ -205,5 +206,9 @@ tbody tr:nth-child(even){background:#fafafa}
         </div>
     </main>
 </div>
+<script src="{% static 'accounts/js/invoice-download.js' %}" defer></script>
 </body>
 </html>
+
+
+

@@ -2,12 +2,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+{% include "accounts/partials/toast_messages.html" %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All Invoices | Advance Billing System</title>
 <link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
 <link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
 <link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}">
+
+
 <style>
 .invoice-workspace{margin-left:264px;min-height:100vh;padding:34px 38px 55px;color:#f2f0ff;background:radial-gradient(ellipse at 80% 0%,rgba(139,92,246,.12),transparent 35%),#090814}
 .invoice-topbar{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px;padding:0 0 20px;border-bottom:1px solid rgba(180,160,255,.12)}
@@ -115,7 +118,7 @@
                         <td class="invoice-amount">&#8377;{{ invoice.grand_total|floatformat:2 }}</td>
                         <td><span class="invoice-status">{{ invoice.get_status_display }}</span></td>
                         <td>
-                            <a class="invoice-action" href="{% url 'download_invoice_pdf' invoice.id %}">&#8595; Download PDF</a>
+                            <a class="invoice-action js-invoice-pdf-download" href="{% url 'download_invoice_pdf' invoice.id %}">&#8595; Download PDF</a>
                             <a class="invoice-action invoice-payment-action" href="{% url 'invoice_payments' invoice.id %}">&#8377; Payments</a>
                         </td>
                     </tr>
@@ -153,5 +156,11 @@
         {% endif %}
     </section>
 </main>
+<script src="{% static 'accounts/js/invoice-download.js' %}" defer></script>
 </body>
 </html>
+
+
+
+
+
