@@ -1,368 +1,111 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customer | Advance Billing System</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Add Customer</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261203' %}">
 
     <style>
-:root {
-    --emerald: #047857;
-    --emerald-dark: #065f46;
-    --text: #17352a;
-    --muted: #718078;
-    --border: #e2ebe5;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(135deg, #f1f8f3, #f8faf9);
-    min-height: 100vh;
-    color: var(--text);
-}
-
-.navbar {
-    min-height: 72px;
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 8%;
-    box-shadow: 0 3px 15px rgba(16, 75, 48, .04);
-}
-
-.navbar h2 {
-    font-size: 21px;
-    font-weight: 750;
-    color: var(--emerald-dark);
-}
-
-.navbar span {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.container {
-    width: 92%;
-    max-width: 850px;
-    margin: 48px auto;
-}
-
-.page-header {
-    margin-bottom: 25px;
-}
-
-.page-header h1 {
-    font-size: 30px;
-    letter-spacing: -.7px;
-    margin: 0 0 8px;
-    color: #123b2b;
-}
-
-.page-header p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.form-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 36px;
-    box-shadow: 0 12px 35px rgba(18, 59, 43, .07);
-}
-
-.success-message {
-    background: #ecfdf5;
-    color: #065f46;
-    border: 1px solid #b8e5ce;
-    padding: 14px 16px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.error-message {
-    background: #fff1f0;
-    color: #b42318;
-    border: 1px solid #f5c8c5;
-    padding: 14px 16px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.form-card form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 22px;
-}
-
-.form-group {
-    margin-bottom: 18px;
-    min-width: 0;
-}
-
-.form-group:nth-of-type(4) {
-    grid-column: 1 / -1;
-}
-
-label {
-    display: block;
-    margin-bottom: 9px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #304c3e;
-}
-
-input,
-textarea {
-    width: 100%;
-    padding: 14px 15px;
-    border: 1px solid #dce7e0;
-    border-radius: 10px;
-    background: #fff;
-    color: #20392d;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #a0aca5;
-}
-
-input:focus,
-textarea:focus {
-    border-color: var(--emerald);
-    box-shadow: 0 0 0 4px rgba(4, 120, 87, .09);
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-    line-height: 1.6;
-}
-
-.submit-btn {
-    grid-column: 1 / -1;
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: var(--emerald);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-.submit-btn:hover {
-    background: var(--emerald-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(4, 120, 87, .18);
-}
-
-.submit-btn:active {
-    transform: translateY(0);
-}
-
-.footer {
-    text-align: center;
-    margin-top: 25px;
-    color: #98a89e;
-    font-size: 12px;
-}
-
-@media (max-width: 600px) {
-    .navbar {
-        padding: 0 5%;
-        min-height: 64px;
-    }
-
-    .navbar h2 {
-        font-size: 17px;
-    }
-
-    .navbar span {
-        font-size: 11px;
-    }
-
-    .container {
-        width: 92%;
-        margin: 30px auto;
-    }
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .form-card {
-        padding: 24px 19px;
-    }
-
-    .form-card form {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-group:nth-of-type(4),
-    .submit-btn {
-        grid-column: 1;
-    }
-}
-</style>
+        .customer-topbar{min-height:72px;margin:18px 28px 0;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(18,16,34,.88);border:1px solid rgba(192,132,252,.15);border-radius:16px;color:#f2f0ff}
+        .customer-brand{font-size:17px;font-weight:750;letter-spacing:-.3px}
+        .customer-topbar span{font-size:12px;color:#a9a1c2;font-weight:600}
+        .customer-page{width:calc(100% - 48px);max-width:900px;margin:38px auto 30px;padding:8px 0 30px;color:#f4efff}
+        .customer-crumb{font-size:12px;color:#9d97b8;margin-bottom:26px}
+        .customer-crumb a{color:#c084fc;text-decoration:none}
+        .customer-heading{margin-bottom:25px}
+        .customer-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:#c084fc;font-weight:750;margin-bottom:10px}
+        .customer-heading h1{font-size:30px;letter-spacing:-.8px;margin:0 0 8px;color:#f4efff}
+        .customer-heading p{font-size:14px;color:#a39bbd;margin:0}
+        .customer-card{background:linear-gradient(145deg,rgba(23,20,42,.98),rgba(16,14,30,.98));border:1px solid rgba(192,132,252,.17);border-radius:20px;padding:32px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+        .customer-card h2{font-size:18px;margin:0 0 7px;color:#f4efff}
+        .customer-card-sub{font-size:13px;color:#9d97b8;margin:0 0 25px}
+        .customer-message{padding:13px 15px;border-radius:11px;margin-bottom:18px;font-size:13px;line-height:1.5}
+        .customer-success{background:rgba(16,185,129,.10);border:1px solid rgba(52,211,153,.28);color:#86efc2}
+        .customer-error{background:rgba(239,68,68,.10);border:1px solid rgba(248,113,113,.28);color:#fca5a5}
+        .customer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+        .customer-group{min-width:0;margin-bottom:20px}
+        .customer-group.address-group{grid-column:1/-1}
+        .customer-group label{display:block;margin-bottom:9px;color:#d9d2ed;font-size:12px;font-weight:700}
+        .customer-group input,.customer-group textarea{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid rgba(180,164,220,.19);border-radius:11px;background:#0d0b19;color:#f4efff;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+        .customer-group input::placeholder,.customer-group textarea::placeholder{color:#77708f}
+        .customer-group input:focus,.customer-group textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.13)}
+        .customer-group textarea{min-height:115px;resize:vertical;line-height:1.6}
+        .customer-form-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:4px}
+        .customer-submit{border:0;border-radius:10px;padding:13px 22px;background:linear-gradient(135deg,#c084fc 0%,#8b5cf6 48%,#6366f1 100%);color:#fff;font-size:13px;font-weight:750;cursor:pointer;box-shadow:0 7px 20px rgba(139,92,246,.2);transition:transform .2s,box-shadow .2s}
+        .customer-submit:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(139,92,246,.3)}
+        .customer-cancel{padding:12px 18px;border:1px solid rgba(180,164,220,.2);border-radius:10px;color:#c7bddf;text-decoration:none;font-size:13px;font-weight:650}
+        .customer-cancel:hover{background:rgba(168,85,247,.09);color:#fff}
+        .customer-footer{text-align:center;margin-top:25px;color:#77708f;font-size:10px;letter-spacing:1.3px}
+        @media(max-width:850px){.customer-topbar{margin:12px 12px 0;padding:0 17px}.customer-page{width:calc(100% - 24px);margin-top:28px}}
+        @media(max-width:600px){.customer-topbar{min-height:62px}.customer-brand{font-size:14px}.customer-topbar span{font-size:10px}.customer-heading h1{font-size:25px}.customer-card{padding:23px 18px}.customer-form{grid-template-columns:1fr;gap:0}.customer-group.address-group,.customer-form-actions{grid-column:1}.customer-form-actions{flex-wrap:wrap}.customer-submit{flex:1}}
+    </style>
 </head>
 
-<body>
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
 
-<nav class="navbar">
-
-    <h2>Advance Billing System</h2>
-
-    <span>
-        Customer Management
-    </span>
-
+<nav class="customer-topbar">
+    <div class="customer-brand">Advance Billing System</div>
+    <span>Customer Management</span>
 </nav>
 
-<div class="container">
+<main class="customer-page">
+    <div class="customer-crumb">Customer Management / <span>Add Customer</span></div>
 
-    <div class="page-header">
-
+    <section class="customer-heading">
+        <div class="customer-eyebrow">Customer Management</div>
         <h1>Add New Customer</h1>
+        <p>Enter customer information below to add them to your records.</p>
+    </section>
 
-        <p>
-            Enter customer information below.
-        </p>
-
-    </div>
-
-    <div class="form-card">
+    <section class="customer-card">
+        <h2>Customer Information</h2>
+        <p class="customer-card-sub">Provide the customer's contact and address details.</p>
 
         {% if success %}
-
-            <div class="success-message">
-                {{ success }}
-            </div>
-
+            <div class="customer-message customer-success">{{ success }}</div>
         {% endif %}
 
         {% if error %}
-
-            <div class="error-message">
-                {{ error }}
-            </div>
-
+            <div class="customer-message customer-error">{{ error }}</div>
         {% endif %}
 
-        <form method="POST">
-
+        <form method="POST" class="customer-form">
             {% csrf_token %}
 
-            <div class="form-group">
-
-                <label for="name">
-                    Customer Name
-                </label>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ form_data.name }}"
-                    placeholder="Enter customer name"
-                    minlength="2"
-                    required
-                >
-
+            <div class="customer-group">
+                <label for="name">Customer Name *</label>
+                <input type="text" id="name" name="name" value="{{ form_data.name }}" placeholder="Enter customer name" minlength="2" required>
             </div>
 
-            <div class="form-group">
-
-                <label for="email">
-                    Email Address
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ form_data.email }}"
-                    placeholder="Enter email address"
-                    required
-                >
-
+            <div class="customer-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" value="{{ form_data.email }}" placeholder="Enter email address" required>
             </div>
 
-            <div class="form-group">
-
-                <label for="phone">
-                    Phone Number
-                </label>
-
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value="{{ form_data.phone }}"
-                    placeholder="Enter 10-digit phone number"
-                    minlength="10"
-                    maxlength="10"
-                    pattern="[0-9]{10}"
-                    inputmode="numeric"
-                    required
-                >
-
+            <div class="customer-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" value="{{ form_data.phone }}" placeholder="Enter 10-digit phone number" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
             </div>
 
-            <div class="form-group">
-
-                <label for="address">
-                    Address
-                </label>
-
-                <textarea
-                    id="address"
-                    name="address"
-                    placeholder="Enter customer address"
-                    required
-                >{{ form_data.address }}</textarea>
-
+            <div class="customer-group address-group">
+                <label for="address">Address *</label>
+                <textarea id="address" name="address" placeholder="Enter customer address" required>{{ form_data.address }}</textarea>
             </div>
 
-            <button
-                type="submit"
-                class="submit-btn"
-            >
-                Add Customer
-            </button>
-
+            <div class="customer-form-actions">
+                <button type="submit" class="customer-submit">Add Customer</button>
+                <a class="customer-cancel" href="{% url 'customer_list' %}">Cancel</a>
+            </div>
         </form>
+    </section>
 
-    </div>
-
-    <div class="footer">
-        Advance Billing System with QR
-    </div>
-
-</div>
-
+    <footer class="customer-footer">ADVANCE BILLING SYSTEM · CUSTOMER WORKSPACE</footer>
+</main>
 </body>
 </html>

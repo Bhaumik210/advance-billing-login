@@ -28,11 +28,7 @@ def admin_required(view_func):
     @login_required(login_url="admin_login")
     @wraps(view_func)
     def _wrapped_view(request, *args, **kwargs):
-        is_distributor = DistributorProfile.objects.filter(
-            user=request.user
-        ).exists()
-
-        if is_distributor or not request.user.is_superuser:
+        if not request.user.is_superuser:
             raise PermissionDenied(
                 "Only authorized administrators can access this page."
             )

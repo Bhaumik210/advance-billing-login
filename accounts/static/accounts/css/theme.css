@@ -1,0 +1,1366 @@
+:root {
+    --workspace: #F8FAFC;
+    --surface: #FFFFFF;
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --accent-soft: #EEF2FF;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --border: #E2E8F0;
+    --success: #10B981;
+    --success-bg: #ECFDF5;
+    --warning: #F59E0B;
+    --warning-bg: #FFFBEB;
+    --danger: #EF4444;
+    --danger-bg: #FEF2F2;
+    --info: #3B82F6;
+    --info-bg: #EFF6FF;
+}
+
+body {
+    background: var(--workspace);
+    color: var(--text-primary);
+}
+
+button, .btn, input[type="submit"], .action {
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+:focus-visible {
+    outline: 3px solid #A5B4FC;
+    outline-offset: 2px;
+}
+
+/* ===== INDIGO SAAS DASHBOARD THEME ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+}
+.sidebar {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border-right: 1px solid var(--border);
+}
+.sidebar .brand { color: var(--primary) !important; }
+.nav a {
+    color: var(--text-secondary) !important;
+}
+.nav a:hover, .nav a.active {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+.main { background: var(--workspace); }
+.top h1, .section-title {
+    color: var(--text-primary) !important;
+}
+.user, .premium-topbar, .profile-dropdown, .card {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+.welcome {
+    background: linear-gradient(120deg, #4338CA, #6366F1) !important;
+}
+.card { color: var(--text-primary) !important; }
+.card h3, .topbar-brand, .topbar-greeting strong {
+    color: var(--primary) !important;
+}
+.card p, .footer, .topbar-greeting {
+    color: var(--text-secondary) !important;
+}
+.card:hover {
+    border-color: var(--primary) !important;
+}
+.action {
+    background: var(--primary) !important;
+    color: white !important;
+}
+.action:hover {
+    background: var(--primary-hover) !important;
+}
+.menu-toggle {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border-color: var(--border) !important;
+}
+.brand-mark, .profile-avatar {
+    background: linear-gradient(135deg, #4338CA, #6366F1) !important;
+}
+.profile-avatar { border-color: var(--accent-soft) !important; }
+.profile-dropdown a { color: var(--text-primary) !important; }
+.profile-dropdown a:hover {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+/* ===== DASHBOARD GRID LAYOUT FIX ===== */
+.layout {
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+}
+.sidebar {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 250px;
+    min-height: 100vh;
+}
+.premium-topbar {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    margin: 12px 24px 0;
+}
+.main {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+}
+.layout.nav-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+}
+.layout.nav-collapsed .sidebar {
+    display: none;
+}
+@media(max-width:650px) {
+    .layout {
+        display: block !important;
+    }
+    .premium-topbar {
+        width: auto;
+        margin: 8px 10px;
+    }
+    .main {
+        width: 100%;
+    }
+}
+
+/* ===== CUSTOMERS & PRODUCTS - INDIGO SAAS THEME ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+}
+
+.navbar, .nav {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+
+.navbar h2, .brand {
+    color: var(--text-primary) !important;
+}
+
+.navbar a, .nav a {
+    color: var(--primary) !important;
+}
+
+.add-btn, .add, button, .search button {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border-color: var(--primary) !important;
+}
+
+.add-btn:hover, .add:hover, button:hover, .search button:hover {
+    background: var(--primary-hover) !important;
+}
+
+.container {
+    color: var(--text-primary);
+}
+
+.page-header h1, .heading h1, h1, .card h2 {
+    color: var(--text-primary) !important;
+}
+
+.page-header p, .desc, .sub, .help, .crumb, .search-info {
+    color: var(--text-secondary) !important;
+}
+
+.search-box, .search, .table-card, .card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, .04) !important;
+}
+
+input, textarea, select {
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+th {
+    background: var(--accent-soft) !important;
+    color: var(--text-secondary) !important;
+}
+
+td {
+    border-color: var(--border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.product-name, .price {
+    color: var(--text-primary) !important;
+}
+
+.edit, .back, .clear, .page-link {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border-color: var(--border) !important;
+}
+
+.page-current {
+    background: var(--primary) !important;
+    color: #fff !important;
+}
+
+.category {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.success, .stock-ok {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+}
+
+.error, .delete {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+}
+
+.footer {
+    color: var(--text-secondary) !important;
+}
+
+@media(max-width:650px) {
+    .navbar, .nav {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+    }
+    .card {
+        padding: 20px !important;
+    }
+}
+
+/* ===== BUTTON VISIBILITY & CONSISTENT INDIGO FIX ===== */
+
+/* Customer page: Add Customer */
+.navbar .add-btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700 !important;
+}
+
+.navbar .add-btn:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Customer search and clear */
+.search-btn, .clear-btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--primary) !important;
+}
+
+.search-btn:hover, .clear-btn:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Product and customer edit links */
+.edit, .edit-btn, .edit-link {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.edit:hover, .edit-btn:hover, .edit-link:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+/* Form submit buttons */
+.submit-btn, .actions button, .actions input[type="submit"] {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.submit-btn:hover, .actions button:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Product list action buttons */
+button.delete {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border-color: var(--border) !important;
+}
+
+
+/* ===== BUTTON VISIBILITY & CONSISTENT INDIGO FIX ===== */
+
+/* Customer page: Add Customer */
+.navbar .add-btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700 !important;
+}
+
+.navbar .add-btn:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Customer search and clear */
+.search-btn, .clear-btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--primary) !important;
+}
+
+.search-btn:hover, .clear-btn:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Product and customer edit links */
+.edit, .edit-btn, .edit-link {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.edit:hover, .edit-btn:hover, .edit-link:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+/* Form submit buttons */
+.submit-btn, .actions button, .actions input[type="submit"] {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.submit-btn:hover, .actions button:hover {
+    background: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* Product list action buttons */
+button.delete {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border-color: var(--border) !important;
+}
+
+
+/* ===== PRODUCTS PAGE FINAL THEME OVERRIDES ===== */
+.nav {
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.nav .brand {
+    color: var(--text-primary) !important;
+}
+
+.nav .logo {
+    background: linear-gradient(135deg, #4338CA, #6366F1) !important;
+    color: #FFFFFF !important;
+}
+
+.nav .add {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.nav .add:hover {
+    background: var(--primary-hover) !important;
+}
+
+.eyebrow {
+    color: var(--primary) !important;
+}
+
+.search {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+
+.search input {
+    background: #FFFFFF !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border) !important;
+}
+
+.search input:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+.search button {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.search button:hover {
+    background: var(--primary-hover) !important;
+}
+
+.table-card {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+
+.table-card th {
+    background: var(--accent-soft) !important;
+    color: var(--text-secondary) !important;
+}
+
+.table-card td {
+    border-color: var(--border) !important;
+}
+
+.table-card .category {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.table-card .edit {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.table-card .edit:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.table-card .delete {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border: 1px solid #FECACA !important;
+}
+
+.table-card .stock-ok {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+}
+
+.table-card .page-current {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+
+/* ===== PRODUCTS STOCK COLUMN INDIGO THEME FIX ===== */
+.table-card th:nth-child(4) {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    font-weight: 800 !important;
+}
+
+.table-card td:nth-child(4) {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+.table-card .stock-ok {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+    border: 1px solid #A7F3D0 !important;
+}
+
+.table-card .stock-low {
+    background: var(--warning-bg) !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
+}
+
+/* ===== ADD PRODUCT PAGE - INDIGO SAAS THEME ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+}
+
+.nav {
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.nav .brand {
+    color: var(--text-primary) !important;
+}
+
+.nav .logo {
+    background: linear-gradient(135deg, #4338CA, #6366F1) !important;
+    color: #FFFFFF !important;
+}
+
+.nav a, .crumb a {
+    color: var(--primary) !important;
+}
+
+.crumb, .heading p, .sub, .help, .footer {
+    color: var(--text-secondary) !important;
+}
+
+.heading h1, .card h2 {
+    color: var(--text-primary) !important;
+}
+
+.card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .04) !important;
+}
+
+label {
+    color: var(--text-primary) !important;
+}
+
+input, textarea {
+    background: #FFFFFF !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+.actions button {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.actions button:hover {
+    background: var(--primary-hover) !important;
+}
+
+.actions .back {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.actions .back:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.success {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+}
+
+.error {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+}
+
+/* ===== INVOICE DETAIL - INDIGO SAAS THEME ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+}
+
+.container {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 30px rgba(15,23,42,.05) !important;
+}
+
+h2 {
+    color: var(--primary) !important;
+}
+
+h3 {
+    color: var(--text-primary) !important;
+}
+
+.row {
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+.amount {
+    color: var(--primary) !important;
+}
+
+table {
+    background: var(--surface) !important;
+}
+
+th {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border-color: var(--border) !important;
+}
+
+td {
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+
+tr:hover td {
+    background: #F8FAFF !important;
+}
+
+/* ===== INVOICE LIST - INDIGO SAAS THEME FIX ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+}
+
+.navbar {
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 2px 12px rgba(15,23,42,.04) !important;
+}
+
+.navbar .brand {
+    color: var(--text-primary) !important;
+}
+
+.navbar .brand-icon {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.nav-links a {
+    color: var(--text-secondary) !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.header h1 {
+    color: var(--text-primary) !important;
+}
+
+.header .subtitle {
+    color: var(--text-secondary) !important;
+}
+
+.header .btn,
+.empty .btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    box-shadow: 0 4px 12px rgba(79,70,229,.16) !important;
+}
+
+.header .btn:hover,
+.empty .btn:hover {
+    background: var(--primary-hover) !important;
+}
+
+.summary {
+    background: linear-gradient(120deg, #4338CA, #6366F1) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(79,70,229,.16) !important;
+}
+
+.summary-label {
+    color: #E0E7FF !important;
+}
+
+.summary-icon {
+    background: rgba(255,255,255,.16) !important;
+    color: #FFFFFF !important;
+}
+
+.table-card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 6px 24px rgba(15,23,42,.05) !important;
+}
+
+.card-heading {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.card-heading h2 {
+    color: var(--text-primary) !important;
+}
+
+.card-heading span {
+    color: var(--text-secondary) !important;
+}
+
+.table-card th {
+    background: var(--accent-soft) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+
+.table-card td {
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+
+.table-card tbody tr:hover {
+    background: #F8FAFF !important;
+}
+
+.table-card .invoice-number {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+}
+
+.table-card .amount {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+.table-card .status {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+    border: 1px solid #A7F3D0 !important;
+}
+
+.table-card .download-btn {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.table-card .download-btn:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.table-card .pagination {
+    border-top: 1px solid var(--border) !important;
+}
+
+.table-card .pagination a {
+    color: var(--primary) !important;
+    border-color: var(--border) !important;
+}
+
+.table-card .pagination .current {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--primary) !important;
+}
+
+.table-card .pagination .disabled {
+    background: var(--workspace) !important;
+    color: var(--text-secondary) !important;
+}
+
+.empty .empty-icon {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.empty h3 {
+    color: var(--text-primary) !important;
+}
+
+.empty p {
+    color: var(--text-secondary) !important;
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+    }
+    .table-card {
+        overflow-x: auto;
+    }
+}
+
+
+/* ===== INVOICE PAYMENTS - INDIGO SAAS THEME ===== */
+
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+}
+
+.navbar {
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 2px 12px rgba(15,23,42,.04) !important;
+}
+
+.brand {
+    color: var(--text-primary) !important;
+}
+
+.brand-icon {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.nav-links a {
+    color: var(--text-secondary) !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.header h1 {
+    color: var(--text-primary) !important;
+}
+
+.subtitle {
+    color: var(--text-secondary) !important;
+}
+
+.btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    transition: background .2s ease, box-shadow .2s ease !important;
+}
+
+.btn:hover {
+    background: var(--primary-hover) !important;
+}
+
+.btn-secondary {
+    background: var(--surface) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.btn-secondary:hover {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+.cards > .card,
+.layout > .panel,
+.history-panel {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 6px 24px rgba(15,23,42,.045) !important;
+}
+
+.card-label,
+.info-label {
+    color: var(--text-secondary) !important;
+}
+
+.card-value,
+.info-value {
+    color: var(--text-primary) !important;
+}
+
+.card-paid .card-value {
+    color: var(--success) !important;
+}
+
+.card-balance .card-value {
+    color: #B45309 !important;
+}
+
+.panel h2,
+.history-panel h2 {
+    color: var(--text-primary) !important;
+}
+
+.info-box {
+    background: var(--workspace) !important;
+    border: 1px solid var(--border) !important;
+}
+
+label {
+    color: var(--text-primary) !important;
+}
+
+input,
+select,
+textarea {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+    outline: none !important;
+}
+
+.error {
+    background: var(--danger-bg) !important;
+    border: 1px solid #FECACA !important;
+    color: var(--danger) !important;
+}
+
+.success {
+    background: var(--success-bg) !important;
+    border: 1px solid #A7F3D0 !important;
+    color: #047857 !important;
+}
+
+.method {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid #C7D2FE !important;
+}
+
+.history-panel th {
+    background: var(--accent-soft) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+
+.history-panel td {
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+
+.history-panel tbody tr:hover {
+    background: #F8FAFF !important;
+}
+
+.empty {
+    color: var(--text-secondary) !important;
+}
+
+@media(max-width:800px) {
+    .cards {
+        grid-template-columns: 1fr !important;
+    }
+    .layout {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* ===== CREATE INVOICE - INDIGO SAAS THEME ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+.page-container { max-width: 1200px !important; }
+.page-header {
+    background: linear-gradient(120deg, #4338CA, #6366F1) !important;
+    color: #FFFFFF !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(79,70,229,.15) !important;
+}
+.page-header h1 { color: #FFFFFF !important; }
+.page-header p { color: #E0E7FF !important; }
+.card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 22px rgba(15,23,42,.045) !important;
+}
+.section-title {
+    color: var(--text-primary) !important;
+    border-color: var(--border) !important;
+}
+.form-group label { color: var(--text-primary) !important; }
+input, select, textarea {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+input[readonly] {
+    background: var(--workspace) !important;
+    color: var(--text-secondary) !important;
+}
+.product-row {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 13px !important;
+}
+.product-row:hover {
+    border-color: var(--primary) !important;
+    box-shadow: 0 4px 15px rgba(79,70,229,.07) !important;
+}
+.row-heading h3 { color: var(--text-primary) !important; }
+.row-number {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+.calculation-grid { border-color: var(--border) !important; }
+.calculation-item { color: var(--text-secondary) !important; }
+.calculation-item strong { color: var(--text-primary) !important; }
+.btn-add {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border) !important;
+}
+.btn-add:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+.btn-remove {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border: 1px solid #FECACA !important;
+}
+.btn-remove:hover { background: #FEE2E2 !important; }
+.btn-submit {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    box-shadow: 0 5px 14px rgba(79,70,229,.17) !important;
+}
+.btn-submit:hover {
+    background: var(--primary-hover) !important;
+    transform: translateY(-1px);
+}
+.summary-card {
+    background: var(--workspace) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+}
+.summary-row {
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+.summary-row strong { color: var(--text-primary) !important; }
+.summary-row.total, .summary-row.total strong {
+    color: var(--primary) !important;
+}
+.alert-error {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border-color: #FECACA !important;
+}
+.alert-success {
+    background: var(--success-bg) !important;
+    color: #047857 !important;
+    border-color: #A7F3D0 !important;
+}
+.empty-message {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+}
+:focus-visible {
+    outline: 3px solid #A5B4FC !important;
+    outline-offset: 2px !important;
+}
+
+/* ===== REPORTS - INDIGO SAAS THEME ===== */
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+header {
+    background: linear-gradient(120deg, #4338CA, #6366F1) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 18px rgba(79,70,229,.14) !important;
+}
+header h2 { color: #FFFFFF !important; }
+header a { color: #E0E7FF !important; }
+header a:hover { color: #FFFFFF !important; }
+.container { max-width: 1200px !important; }
+.top h1, .panel h2, .filters h3 {
+    color: var(--text-primary) !important;
+}
+.top p { color: var(--text-secondary) !important; }
+.btn {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    border-radius: 8px !important;
+    transition: .2s ease !important;
+}
+.btn:hover {
+    background: var(--primary-hover) !important;
+}
+.btn-light {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border-color: var(--border) !important;
+}
+.btn-light:hover {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+.filters, .card, .panel {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 5px 22px rgba(15,23,42,.045) !important;
+}
+.field label { color: var(--text-primary) !important; }
+input, select {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+}
+input:focus, select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+    outline: none !important;
+}
+.card small, .panel small {
+    color: var(--text-secondary) !important;
+}
+.card h2, .panel h2 {
+    color: var(--primary) !important;
+}
+.cards .card:first-child {
+    border-top: 3px solid var(--primary) !important;
+}
+.grid .card { min-width: 0; }
+.panel table { background: var(--surface) !important; }
+table th {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border-color: var(--border) !important;
+}
+table td {
+    color: var(--text-secondary) !important;
+    border-color: var(--border) !important;
+}
+table tbody tr:hover { background: #F8FAFF !important; }
+.status {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+    border: 1px solid #A7F3D0 !important;
+}
+.error {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+    border: 1px solid #FECACA !important;
+}
+footer { color: var(--text-secondary) !important; }
+:focus-visible {
+    outline: 3px solid #A5B4FC !important;
+    outline-offset: 2px !important;
+}
+@media(max-width:600px) {
+    header { padding: 18px 4% !important; }
+    .container { padding: 0 12px !important; }
+    .filters form { display: flex !important; }
+    .field { width: 100%; }
+    .filters .btn { margin: 4px 4px 0 0; }
+    .cards, .grid { grid-template-columns: 1fr !important; }
+    .filters, .card, .panel { padding: 16px !important; }
+}
+
+/* ===== QR SCANNER - INDIGO SAAS THEME ===== */
+body {
+    background:var(--workspace) !important;
+    color:var(--text-primary) !important;
+    font-family:"Segoe UI",Arial,sans-serif !important;
+}
+.layout { background:var(--workspace) !important; }
+.sidebar {
+    background:#FFFFFF !important;
+    color:var(--text-primary) !important;
+    border-right:1px solid var(--border) !important;
+    box-shadow:2px 0 15px rgba(15,23,42,.03) !important;
+}
+.brand { color:var(--primary) !important; }
+.nav a { color:var(--text-secondary) !important; }
+.nav a:hover, .nav a.active {
+    background:var(--accent-soft) !important;
+    color:var(--primary) !important;
+}
+.main { background:var(--workspace) !important; }
+.header h1 { color:var(--text-primary) !important; }
+.header p, .desc, .status { color:var(--text-secondary) !important; }
+.back, .btn {
+    background:var(--primary) !important;
+    color:#FFFFFF !important;
+    border:1px solid var(--primary) !important;
+    border-radius:9px !important;
+    transition:.2s ease !important;
+}
+.back:hover, .btn:hover {
+    background:var(--primary-hover) !important;
+}
+.btn.secondary {
+    background:var(--accent-soft) !important;
+    color:var(--primary) !important;
+    border-color:var(--border) !important;
+}
+.btn.secondary:hover {
+    background:var(--primary) !important;
+    color:#FFFFFF !important;
+}
+.btn:disabled { opacity:.45 !important; }
+.panel {
+    background:var(--surface) !important;
+    border:1px solid var(--border) !important;
+    border-radius:16px !important;
+    box-shadow:0 6px 24px rgba(15,23,42,.045) !important;
+}
+.panel h2, .result h3 { color:var(--primary) !important; }
+.camera-box {
+    background:#111827 !important;
+    border:1px solid var(--border) !important;
+}
+.camera-placeholder { color:#E0E7FF !important; }
+.upload-box {
+    background:#F8FAFF !important;
+    border:2px dashed #A5B4FC !important;
+}
+.upload-box p { color:var(--text-secondary) !important; }
+input[type=file] { color:var(--text-secondary) !important; }
+.result {
+    background:var(--success-bg) !important;
+    border:1px solid #A7F3D0 !important;
+}
+.result pre { color:var(--text-primary) !important; }
+.result table th {
+    background:var(--accent-soft) !important;
+    color:var(--primary) !important;
+}
+.result table td {
+    color:var(--text-primary) !important;
+}
+.result table th, .result table td {
+    border-bottom:1px solid var(--border) !important;
+}
+.error {
+    background:var(--danger-bg) !important;
+    color:var(--danger) !important;
+    border:1px solid #FECACA !important;
+}
+.footer { color:var(--text-secondary) !important; }
+:focus-visible {
+    outline:3px solid #A5B4FC !important;
+    outline-offset:2px !important;
+}
+@media(max-width:650px) {
+    .sidebar { border-right:0 !important; border-bottom:1px solid var(--border) !important; }
+    .main { padding:20px !important; }
+    .panel { padding:18px !important; }
+    .grid { grid-template-columns:1fr !important; }
+}
+
+/* ===== ADVANCE BILLING PREMIUM REDESIGN ===== */
+:root {
+ --workspace:#F8FAFC;
+ --surface:#ffffff;
+ --primary:#4F46E5;
+ --primary-hover:#4338CA;
+ --accent-soft:#EEF2FF;
+ --text-primary:#0F172A;
+ --text-secondary:#64748B;
+ --border:#E2E8F0;
+ --success:#10B981;
+ --warning:#F59E0B;
+ --danger:#EF4444;
+}
+html { scroll-behavior:smooth; }
+body {
+ background:var(--workspace)!important;
+ color:var(--text-primary)!important;
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+button,.btn,input[type=submit],.action {
+ border-radius:11px!important;
+ transition:all .22s ease!important;
+}
+button:hover,.btn:hover,input[type=submit]:hover,.action:hover {
+ transform:translateY(-2px);
+ box-shadow:0 8px 20px rgba(79,70,229,.17)!important;
+}
+input,select,textarea {
+ border-radius:10px!important;
+ border-color:var(--border)!important;
+}
+input:focus,select:focus,textarea:focus {
+ border-color:var(--primary)!important;
+ box-shadow:0 0 0 3px rgba(79,70,229,.12)!important;
+}
+.card,.panel,.table-card,.form-card,.content-card,.profile-card {
+ border:1px solid var(--border)!important;
+ border-radius:17px!important;
+ box-shadow:0 7px 25px rgba(55,48,163,.055)!important;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.panel:hover {
+ transform:translateY(-3px);
+ box-shadow:0 13px 30px rgba(55,48,163,.09)!important;
+}
+.sidebar {
+ background:linear-gradient(180deg,#3730A3,#312E81)!important;
+ color:#f4fff8!important;
+}
+.sidebar a,.sidebar .nav a { color:#E0E7FF!important; }
+.sidebar a:hover,.sidebar a.active,.sidebar .nav a:hover,.sidebar .nav a.active {
+ background:rgba(255,255,255,.13)!important;
+ color:#fff!important;
+ border-radius:10px!important;
+}
+.main { background:var(--workspace)!important; }
+.premium-topbar,.topbar,.navbar,.user {
+ background:#fff!important;
+ border:1px solid var(--border)!important;
+ border-radius:15px!important;
+ box-shadow:0 5px 20px rgba(20,50,38,.045)!important;
+}
+.welcome {
+ background:linear-gradient(120deg,#3730A3,#6366F1)!important;
+ border-radius:18px!important;
+ box-shadow:0 12px 28px rgba(79,70,229,.14)!important;
+}
+.welcome h1,.welcome h2,.welcome h3,.welcome p { color:#fff!important; }
+.card h2,.card h3,.section-title,.top h1 { color:#3730A3!important; }
+.action,.btn,.add-btn,.submit-btn,.save-btn,input[type=submit] {
+ background:linear-gradient(120deg,#4F46E5,#6366F1)!important;
+ color:white!important;
+ border-color:transparent!important;
+}
+th { background:#EEF2FF!important;color:#3730A3!important; }
+td,th { border-color:#E2E8F0!important; }
+a { transition:color .2s ease,background .2s ease; }
+:focus-visible { outline:3px solid #A5B4FC!important;outline-offset:2px; }
+@media(max-width:700px) {
+ .main { padding:16px!important; }
+ .cards { grid-template-columns:1fr!important; }
+ .premium-topbar { margin:8px!important;padding:12px!important; }
+ .page { width:100%!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
+}
+/* ===== END ADVANCE BILLING REDESIGN ===== */

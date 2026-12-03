@@ -175,9 +175,9 @@ LOGIN_URL = '/login/distributor/'
 # Separate cookies for this project
 CSRF_COOKIE_NAME = 'advance_billing_csrf'
 SESSION_COOKIE_NAME = 'advance_billing_session'
-SESSION_COOKIE_AGE = 1800
+SESSION_COOKIE_AGE = 2592000
 SESSION_SAVE_EVERY_REQUEST = True
-SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
 
 # Local development cookie settings

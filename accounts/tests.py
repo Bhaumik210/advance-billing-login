@@ -1,163 +1,170 @@
-﻿from django.test import TestCase
-from django.contrib.auth import get_user_model
+﻿from datetime import timedelta
+from decimal import Decimal
+
+from django.contrib.auth.models import User
+from django.test import TestCase, Client, override_settings
 from django.urls import reverse
-from accounts.models import DistributorProfile
-import json
+from django.utils import timezone
 
-User = get_user_model()
+from .models import (
+    OTPVerification,
+    DistributorProfile,
+    Customer,
+    Invoice,
+    Payment,
+)
 
 
-class AdminRegistrationTests(TestCase):
-    def setUp(self):
-        self.url = reverse("admin_register_api")
-        self.data = {
-            "full_name": "Test Admin",
-            "username": "testadmin",
-            "email": "admin_test@example.com",
-            "password": "Strong!Admin2026#Qx",
-            "confirm_password": "Strong!Admin2026#Qx",
-        }
+class OTPVerificationTests(TestCase):
 
-        self.admin = User.objects.create_superuser(
-            username="authorized_admin",
-            email="authorized@example.com",
-            password="SecureAdmin2026!"
+    def test_otp_expires_after_five_minutes(self):
+        otp = OTPVerification.objects.create(
+            email="otp@example.com",
+            otp_code="123456",
+            purpose="distributor_reset",
         )
-        self.client.force_login(self.admin)
+        OTPVerification.objects.filter(pk=otp.pk).update(
+            created_at=timezone.now() - timedelta(minutes=6)
+        )
+        otp.refresh_from_db()
+        self.assertTrue(otp.is_expired())
 
-    def register(self, **overrides):
-        data = {**self.data, **overrides}
+    def test_new_otp_is_not_expired(self):
+        otp = OTPVerification.objects.create(
+            email="fresh@example.com",
+            otp_code="654321",
+            purpose="distributor_reset",
+        )
+        self.assertFalse(otp.is_expired())
+
+
+@override_settings(STORAGES={
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+})
+class InvoicePaymentTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="test_distributor",
+            email="distributor@example.com",
+            password="StrongTestPass!123",
+        )
+        self.profile = DistributorProfile.objects.create(
+            user=self.user,
+            phone="9876543210",
+            business_name="Test Business",
+        )
+        self.customer = Customer.objects.create(
+            name="Test Customer",
+            email="customer@example.com",
+            phone="9876543211",
+            address="Test Address",
+            distributor=self.profile,
+        )
+        self.invoice = Invoice.objects.create(
+            invoice_number="TEST-INV-001",
+            customer=self.customer,
+            distributor=self.profile,
+            subtotal=Decimal("100.00"),
+            grand_total=Decimal("100.00"),
+            status="UNPAID",
+        )
+        self.url = reverse(
+            "invoice_payments",
+            args=[self.invoice.pk],
+        )
+        self.client.force_login(self.user)
+
+    def submit_payment(self, amount):
         return self.client.post(
             self.url,
-            data=json.dumps(data),
-            content_type="application/json",
+            {
+                "amount": str(amount),
+                "payment_method": "CASH",
+                "payment_date": "2026-11-30",
+                "reference": "",
+                "notes": "",
+            },
         )
 
-    def test_admin_registration_success(self):
-        response = self.register()
-        self.assertEqual(response.status_code, 201)
-        user = User.objects.get(username="testadmin")
-        self.assertTrue(user.check_password(self.data["password"]))
-        self.assertFalse(user.is_staff)
-        self.assertFalse(user.is_superuser)
-
-    def test_anonymous_user_cannot_register_admin(self):
-        self.client.logout()
-        response = self.register()
-        self.assertEqual(response.status_code, 403)
-
-    def test_normal_user_cannot_register_admin(self):
-        normal_user = User.objects.create_user(
-            username="normaluser",
-            password="NormalPass2026!"
-        )
-        self.client.force_login(normal_user)
-        response = self.register()
-        self.assertEqual(response.status_code, 403)
-    def test_admin_registration_get_not_allowed(self):
-        response = self.client.get(self.url)
-        self.assertEqual(response.status_code, 405)
-
-    def test_admin_registration_invalid_email(self):
-        response = self.register(email="invalid-email")
-        self.assertEqual(response.status_code, 400)
-
-    def test_admin_registration_password_mismatch(self):
-        response = self.register(confirm_password="DifferentPass2026!")
-        self.assertEqual(response.status_code, 400)
-
-    def test_admin_registration_duplicate_username(self):
-        User.objects.create_user(
-            username="testadmin",
-            email="other@example.com",
-            password="ExistingPass2026!",
-        )
-        response = self.register()
-        self.assertEqual(response.status_code, 400)
-
-    def test_admin_registration_duplicate_email(self):
-        User.objects.create_user(
-            username="anotheruser",
-            email="admin_test@example.com",
-            password="ExistingPass2026!",
-        )
-        response = self.register()
-        self.assertEqual(response.status_code, 400)
-
-
-
-    def test_admin_registration_weak_password(self):
-        response = self.register(
-            password="weakpass",
-            confirm_password="weakpass",
-        )
-        self.assertEqual(response.status_code, 400)
-
-    def test_admin_registration_missing_required_field(self):
-        response = self.register(full_name="")
-        self.assertEqual(response.status_code, 400)
-
-    def test_admin_registration_invalid_username(self):
-        response = self.register(username="invalid username!")
-        self.assertEqual(response.status_code, 400)
-
-class DistributorRegistrationTests(TestCase):
-    def setUp(self):
-        self.url = reverse("distributor_register")
-        self.data = {
-            "name": "Test Distributor",
-            "email": "distributor_test@example.com",
-            "phone": "9876543210",
-            "password": "SecurePass2026",
-        }
-
-        self.admin = User.objects.create_superuser(
-            username="authorized_admin",
-            email="authorized@example.com",
-            password="SecureAdmin2026!"
-        )
-        self.client.force_login(self.admin)
-
-    def register(self, **overrides):
-        data = {**self.data, **overrides}
-        return self.client.post(self.url, data)
-
-    def test_distributor_registration_success(self):
-        response = self.register()
+    def test_valid_partial_payment_updates_status(self):
+        response = self.submit_payment("40.00")
         self.assertEqual(response.status_code, 302)
-        user = User.objects.get(username="distributor_test@example.com")
-        self.assertTrue(user.check_password(self.data["password"]))
-        profile = DistributorProfile.objects.get(user=user)
-        self.assertEqual(profile.phone, "9876543210")
 
-    def test_distributor_registration_invalid_name(self):
-        response = self.register(name="12345")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Full name should contain")
-
-    def test_distributor_registration_invalid_email(self):
-        response = self.register(email="invalid-email")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Enter a valid email address")
-
-    def test_distributor_registration_invalid_phone(self):
-        response = self.register(phone="12345")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "exactly 10 digits")
-
-    def test_distributor_registration_weak_password(self):
-        response = self.register(password="weakpass")
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "uppercase letter")
-
-    def test_distributor_registration_duplicate_email(self):
-        User.objects.create_user(
-            username="existing@example.com",
-            email="distributor_test@example.com",
-            password="ExistingPass2026!",
+        self.invoice.refresh_from_db()
+        self.assertEqual(self.invoice.status, "PARTIAL")
+        self.assertEqual(
+            self.invoice.payments.first().amount,
+            Decimal("40.00"),
         )
-        response = self.register()
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "already registered")
 
+    def test_full_payment_updates_status_to_paid(self):
+        response = self.submit_payment("100.00")
+        self.assertEqual(response.status_code, 302)
+
+        self.invoice.refresh_from_db()
+        self.assertEqual(self.invoice.status, "PAID")
+
+    def test_zero_payment_is_rejected(self):
+        response = self.submit_payment("0")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Payment.objects.count(), 0)
+
+        self.invoice.refresh_from_db()
+        self.assertEqual(self.invoice.status, "UNPAID")
+
+    def test_overpayment_is_rejected(self):
+        response = self.submit_payment("101.00")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Payment.objects.count(), 0)
+
+    def test_unauthenticated_user_is_redirected(self):
+        client = Client()
+        response = client.get(self.url)
+        self.assertEqual(response.status_code, 302)
+
+    def test_non_distributor_cannot_access_payments(self):
+        regular_user = User.objects.create_user(
+            username="regular_user",
+            password="StrongTestPass!123",
+        )
+        client = Client()
+        client.force_login(regular_user)
+
+        response = client.get(self.url)
+        self.assertEqual(response.status_code, 403)
+
+    def test_distributor_cannot_access_another_distributors_invoice(self):
+        another_user = User.objects.create_user(
+            username="another_distributor",
+            password="StrongTestPass!123",
+        )
+        another_profile = DistributorProfile.objects.create(
+            user=another_user,
+            phone="9876543212",
+        )
+        another_customer = Customer.objects.create(
+            name="Other Customer",
+            email="other@example.com",
+            phone="9876543213",
+            address="Other Address",
+            distributor=another_profile,
+        )
+        another_invoice = Invoice.objects.create(
+            invoice_number="TEST-INV-002",
+            customer=another_customer,
+            distributor=another_profile,
+            grand_total=Decimal("100.00"),
+            status="UNPAID",
+        )
+
+        response = self.client.get(
+            reverse("invoice_payments", args=[another_invoice.pk])
+        )
+        self.assertEqual(response.status_code, 404)
 

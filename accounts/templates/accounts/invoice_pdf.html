@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@page {
+    size: A4;
+    margin: 15mm 14mm 18mm 14mm;
+}
+body {
+    font-family: Helvetica, sans-serif;
+    font-size: 9pt;
+    color: #25213b;
+    line-height: 1.4;
+}
+.header {
+    background-color: #17122b;
+    color: #ffffff;
+    padding: 18px;
+}
+.brand-name {
+    font-size: 19pt;
+    font-weight: bold;
+    color: #ffffff;
+}
+.brand-info {
+    color: #d2cce8;
+    font-size: 8pt;
+}
+.invoice-title {
+    font-size: 20pt;
+    font-weight: bold;
+    color: #c4a5ff;
+    text-align: right;
+}
+.invoice-label {
+    font-size: 8pt;
+    color: #d2cce8;
+    text-align: right;
+}
+.logo {
+    width: 75px;
+    height: 65px;
+}
+.section-title {
+    color: #7041c5;
+    font-size: 9pt;
+    font-weight: bold;
+    padding-bottom: 6px;
+}
+.info-box {
+    background-color: #f5f1fc;
+    border: 1px solid #e4daf7;
+    padding: 11px;
+}
+.muted {
+    color: #77718e;
+    font-size: 8pt;
+}
+.invoice-number {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #37245d;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.items {
+    margin-top: 16px;
+}
+.items th {
+    background-color: #352052;
+    color: #ffffff;
+    font-size: 8pt;
+    padding: 9px 5px;
+    text-align: center;
+}
+.items td {
+    border-bottom: 1px solid #e9e4f1;
+    padding: 9px 5px;
+    font-size: 8pt;
+}
+.right {
+    text-align: right;
+}
+.center {
+    text-align: center;
+}
+.totals {
+    width: 55%;
+    margin-left: 45%;
+}
+.totals td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #eee9f5;
+}
+.grand-total {
+    background-color: #eee5ff;
+    color: #4b2583;
+    font-size: 11pt;
+    font-weight: bold;
+}
+.balance {
+    background-color: #352052;
+    color: #ffffff;
+    font-size: 11pt;
+    font-weight: bold;
+}
+.payment-title {
+    color: #7041c5;
+    font-size: 10pt;
+    font-weight: bold;
+    padding: 8px 0;
+}
+.payments th {
+    background-color: #eee8f8;
+    color: #49316c;
+    padding: 8px 5px;
+    font-size: 8pt;
+}
+.payments td {
+    border-bottom: 1px solid #e9e4f1;
+    padding: 8px 5px;
+    font-size: 8pt;
+}
+.qr-box {
+    background-color: #f5f1fc;
+    border: 1px solid #dfd2f5;
+    padding: 12px;
+}
+.qr-image {
+    width: 105px;
+    height: 105px;
+}
+.qr-heading {
+    color: #59318f;
+    font-size: 10pt;
+    font-weight: bold;
+}
+.footer {
+    color: #817b94;
+    font-size: 8pt;
+    text-align: center;
+    padding-top: 14px;
+}
+.spacer {
+    height: 14px;
+}
+</style>
+</head>
+<body>
+
+<!-- BUSINESS HEADER -->
+<table class="header">
+<tr>
+<td width="20%" valign="middle">
+{% if logo_url %}
+<img src="{{ logo_url }}" class="logo">
+{% endif %}
+</td>
+<td width="50%" valign="middle">
+<div class="brand-name">{{ business_name }}</div>
+<div class="brand-info">
+{{ business_address }}<br>
+{% if business_phone %}Phone: {{ business_phone }}<br>{% endif %}
+{% if business_email %}Email: {{ business_email }}<br>{% endif %}
+{% if business_gstin %}GSTIN: {{ business_gstin }}{% endif %}
+</div>
+</td>
+<td width="30%" valign="middle">
+<div class="invoice-title">{{ invoice_heading }}</div>
+<div class="invoice-label">ADVANCE BILLING SYSTEM</div>
+</td>
+</tr>
+</table>
+
+<div class="spacer"></div>
+
+<!-- CUSTOMER AND INVOICE DETAILS -->
+<table>
+<tr>
+<td width="50%" valign="top">
+<div class="info-box">
+<div class="section-title">BILL TO</div>
+<div class="invoice-number">{{ invoice.customer.name }}</div>
+{{ invoice.customer.address }}<br>
+Phone: {{ invoice.customer.phone }}<br>
+Email: {{ invoice.customer.email }}
+</div>
+</td>
+<td width="50%" valign="top">
+<div class="info-box">
+<div class="section-title">INVOICE DETAILS</div>
+Invoice Number: <b>{{ invoice.invoice_number }}</b><br>
+Invoice Date: <b>{{ invoice.invoice_date|date:"d M Y" }}</b><br>
+Status: <b>{{ invoice.get_status_display }}</b>
+</div>
+</td>
+</tr>
+</table>
+
+<!-- PRODUCT TABLE -->
+<div class="payment-title">PRODUCT & TAX DETAILS</div>
+<table class="items">
+<thead>
+<tr>
+<th width="29%">PRODUCT</th>
+<th width="9%">QTY</th>
+<th width="16%">UNIT PRICE</th>
+<th width="17%">DISCOUNT</th>
+<th width="10%">GST</th>
+<th width="19%">LINE TOTAL</th>
+</tr>
+</thead>
+<tbody>
+{% for item in line_items %}
+<tr>
+<td>{{ item.product_name }}</td>
+<td class="center">{{ item.quantity }}</td>
+<td class="right">INR {{ item.unit_price }}</td>
+<td class="right">{{ item.discount_rate }}%<br>INR {{ item.discount_amount }}</td>
+<td class="center">{{ item.gst_rate }}%</td>
+<td class="right"><b>INR {{ item.final_line_total }}</b></td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="center">No items recorded.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+
+<!-- TOTALS -->
+<div class="spacer"></div>
+<table class="totals">
+<tr>
+<td>Subtotal</td>
+<td class="right">INR {{ subtotal }}</td>
+</tr>
+<tr>
+<td>Discount</td>
+<td class="right">INR {{ discount_total }}</td>
+</tr>
+<tr>
+<td>Taxable Amount</td>
+<td class="right">INR {{ taxable_total }}</td>
+</tr>
+<tr>
+<td>GST</td>
+<td class="right">INR {{ gst_total }}</td>
+</tr>
+<tr class="grand-total">
+<td>GRAND TOTAL</td>
+<td class="right">INR {{ grand_total }}</td>
+</tr>
+<tr>
+<td>Paid Amount</td>
+<td class="right">INR {{ paid_amount }}</td>
+</tr>
+<tr class="balance">
+<td>BALANCE DUE</td>
+<td class="right">INR {{ balance }}</td>
+</tr>
+</table>
+
+<!-- PAYMENT HISTORY -->
+<div class="payment-title">PAYMENT HISTORY</div>
+<table class="payments">
+<thead>
+<tr>
+<th width="22%">DATE</th>
+<th width="24%">AMOUNT</th>
+<th width="24%">METHOD</th>
+<th width="30%">REFERENCE</th>
+</tr>
+</thead>
+<tbody>
+{% for payment in payment_rows %}
+<tr>
+<td>{{ payment.date }}</td>
+<td>INR {{ payment.amount }}</td>
+<td>{{ payment.method }}</td>
+<td>{{ payment.reference }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="4" class="center">No payments recorded.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+
+<!-- QR CODE -->
+<div class="spacer"></div>
+<table class="qr-box">
+<tr>
+<td width="28%" align="center" valign="middle">
+{% if qr_image_url %}
+<img src="{{ qr_image_url }}" class="qr-image">
+{% endif %}
+</td>
+<td width="72%" valign="middle">
+<div class="qr-heading">SCAN FOR INVOICE SUMMARY</div>
+Scan this QR code using your phone camera or QR scanner to open the invoice details.<br><br>
+<b>Invoice No:</b> {{ invoice.invoice_number }}<br>
+<span class="muted">Your invoice information is available through the secure invoice page.</span>
+</td>
+</tr>
+</table>
+
+<div class="footer">
+<b>Thank you for your business!</b><br>
+This is a computer-generated invoice.
+</div>
+
+</body>
+</html>

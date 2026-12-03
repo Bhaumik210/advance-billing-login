@@ -1,292 +1,105 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Customer | Advance Billing System</title>
 
-    <title>Edit Customer</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261203' %}">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f7fb;
-            color: #1f2937;
-            min-height: 100vh;
-        }
-
-        .navbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .navbar h2 {
-            font-size: 21px;
-        }
-
-        .navbar a {
-            color: #2563eb;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 650px;
-            margin: 45px auto;
-        }
-
-        .page-header {
-            margin-bottom: 24px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            margin-bottom: 7px;
-        }
-
-        .page-header p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .form-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 32px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-        }
-
-        .error-message {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            outline: none;
-        }
-
-        input:focus,
-        textarea:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
-        }
-
-        textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .button-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        .save-btn {
-            flex: 1;
-            padding: 13px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .save-btn:hover {
-            background: #1d4ed8;
-        }
-
-        .cancel-btn {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            color: #374151;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .cancel-btn:hover {
-            background: #f9fafb;
-        }
+        .edit-customer-topbar{min-height:72px;margin:18px 28px 0;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(18,16,34,.88);border:1px solid rgba(192,132,252,.15);border-radius:16px;color:#f2f0ff}
+        .edit-customer-brand{font-size:16px;font-weight:750;letter-spacing:-.3px}
+        .edit-customer-topbar a{color:#c084fc;text-decoration:none;font-size:12px;font-weight:700}
+        .edit-customer-page{width:calc(100% - 48px);max-width:850px;margin:38px auto 30px;padding:8px 0 30px;color:#f4efff}
+        .edit-customer-crumb{font-size:12px;color:#9d97b8;margin-bottom:25px}
+        .edit-customer-crumb a{color:#c084fc;text-decoration:none}
+        .edit-customer-heading{margin-bottom:25px}
+        .edit-customer-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:#c084fc;font-weight:750;margin-bottom:10px}
+        .edit-customer-heading h1{font-size:30px;letter-spacing:-.8px;margin:0 0 8px;color:#f4efff}
+        .edit-customer-heading p{font-size:14px;color:#a39bbd;margin:0}
+        .edit-customer-card{background:linear-gradient(145deg,rgba(23,20,42,.98),rgba(16,14,30,.98));border:1px solid rgba(192,132,252,.17);border-radius:20px;padding:32px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+        .edit-customer-card h2{font-size:18px;margin:0 0 7px;color:#f4efff}
+        .edit-customer-sub{font-size:13px;color:#9d97b8;margin:0 0 25px}
+        .edit-customer-error{padding:13px 15px;border-radius:11px;margin-bottom:18px;background:rgba(239,68,68,.10);border:1px solid rgba(248,113,113,.28);color:#fca5a5;font-size:13px}
+        .edit-customer-group{margin-bottom:20px}
+        .edit-customer-group label{display:block;margin-bottom:9px;color:#d9d2ed;font-size:12px;font-weight:700}
+        .edit-customer-group input,.edit-customer-group textarea{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid rgba(180,164,220,.19);border-radius:11px;background:#0d0b19;color:#f4efff;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+        .edit-customer-group input:focus,.edit-customer-group textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.13)}
+        .edit-customer-group input:invalid:not(:placeholder-shown){border-color:rgba(248,113,113,.55)}
+        .edit-customer-group textarea{min-height:115px;resize:vertical;line-height:1.6}
+        .edit-customer-group input::placeholder,.edit-customer-group textarea::placeholder{color:#77708f}
+        .edit-customer-actions{display:flex;gap:12px;margin-top:27px}
+        .edit-customer-save,.edit-customer-cancel{flex:1;min-height:47px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+        .edit-customer-save{border:0;background:linear-gradient(135deg,#c084fc 0%,#8b5cf6 48%,#6366f1 100%);color:#fff;box-shadow:0 7px 20px rgba(139,92,246,.2)}
+        .edit-customer-save:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(139,92,246,.3)}
+        .edit-customer-cancel{border:1px solid rgba(180,164,220,.2);background:transparent;color:#c7bddf}
+        .edit-customer-cancel:hover{background:rgba(168,85,247,.09);color:#fff}
+        .edit-customer-footer{text-align:center;margin-top:25px;color:#77708f;font-size:10px;letter-spacing:1.3px}
+        @media(max-width:850px){.edit-customer-topbar{margin:12px 12px 0;padding:0 17px}.edit-customer-page{width:calc(100% - 24px);margin-top:28px}}
+        @media(max-width:600px){.edit-customer-topbar{min-height:62px}.edit-customer-brand{font-size:14px}.edit-customer-heading h1{font-size:25px}.edit-customer-card{padding:23px 18px}.edit-customer-actions{flex-direction:column}}
     </style>
 </head>
 
-<body>
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
 
-<div class="navbar">
+<header class="edit-customer-topbar">
+    <div class="edit-customer-brand">Advance Billing System</div>
+    <a href="{% url 'customer_list' %}">Back to Customers</a>
+</header>
 
-    <h2>
-        Advance Billing System
-    </h2>
+<main class="edit-customer-page">
+    <div class="edit-customer-crumb"><a href="{% url 'customer_list' %}">Customers</a> / Edit Customer</div>
 
-    <a href="{% url 'customer_list' %}">
-        Back to Customers
-    </a>
-
-</div>
-
-<div class="container">
-
-    <div class="page-header">
-
+    <section class="edit-customer-heading">
+        <div class="edit-customer-eyebrow">Customer Management</div>
         <h1>Edit Customer</h1>
+        <p>Update customer information below.</p>
+    </section>
 
-        <p>
-            Update customer information below.
-        </p>
-
-    </div>
-
-    <div class="form-card">
+    <section class="edit-customer-card">
+        <h2>Customer Information</h2>
+        <p class="edit-customer-sub">Update the customer's contact and address details.</p>
 
         {% if error %}
-
-            <div class="error-message">
-                {{ error }}
-            </div>
-
+            <div class="edit-customer-error">{{ error }}</div>
         {% endif %}
 
         <form method="POST">
-
             {% csrf_token %}
 
-            <div class="form-group">
-
-                <label for="name">
-                    Customer Name
-                </label>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ customer.name }}"
-                    minlength="2"
-                    pattern="[A-Za-z ]+"
-                    required
-                >
-
+            <div class="edit-customer-group">
+                <label for="name">Customer Name *</label>
+                <input type="text" id="name" name="name" value="{{ customer.name }}" minlength="2" pattern="[A-Za-z ]+" required>
             </div>
 
-            <div class="form-group">
-
-                <label for="email">
-                    Email Address
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ customer.email }}"
-                    required
-                >
-
+            <div class="edit-customer-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" value="{{ customer.email }}" required>
             </div>
 
-            <div class="form-group">
-
-                <label for="phone">
-                    Phone Number
-                </label>
-
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value="{{ customer.phone }}"
-                    minlength="10"
-                    maxlength="10"
-                    pattern="[0-9]{10}"
-                    inputmode="numeric"
-                    required
-                >
-
+            <div class="edit-customer-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" value="{{ customer.phone }}" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
             </div>
 
-            <div class="form-group">
-
-                <label for="address">
-                    Address
-                </label>
-
-                <textarea
-                    id="address"
-                    name="address"
-                    required
-                >{{ customer.address }}</textarea>
-
+            <div class="edit-customer-group">
+                <label for="address">Address *</label>
+                <textarea id="address" name="address" required>{{ customer.address }}</textarea>
             </div>
 
-            <div class="button-row">
-
-                <button
-                    type="submit"
-                    class="save-btn"
-                >
-                    Save Changes
-                </button>
-
-                <a
-                    href="{% url 'customer_list' %}"
-                    class="cancel-btn"
-                >
-                    Cancel
-                </a>
-
+            <div class="edit-customer-actions">
+                <button type="submit" class="edit-customer-save">Save Changes</button>
+                <a href="{% url 'customer_list' %}" class="edit-customer-cancel">Cancel</a>
             </div>
-
         </form>
+    </section>
 
-    </div>
-
-</div>
-
+    <footer class="edit-customer-footer">ADVANCE BILLING SYSTEM · CUSTOMER WORKSPACE</footer>
+</main>
 </body>
-
 </html>

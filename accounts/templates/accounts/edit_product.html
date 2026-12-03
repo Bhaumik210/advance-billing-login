@@ -1,71 +1,122 @@
-﻿<!DOCTYPE html>
+﻿{% load static %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Product | Advance Billing</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f8f6;color:#18352b;font-family:Arial,sans-serif}
-.nav{height:76px;background:#fff;border-bottom:1px solid #e5eee9;display:flex;align-items:center;justify-content:space-between;padding:0 7%;box-shadow:0 3px 15px #173b2910}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
-.logo{width:42px;height:42px;background:#087b52;color:#fff;border-radius:12px;display:grid;place-items:center;font-size:22px}
-.brand small{display:block;font-size:11px;color:#82958b;font-weight:500;margin-top:4px}
-.nav a,.back{color:#087b52;text-decoration:none;font-weight:700}
-.container{max-width:850px;width:92%;margin:42px auto}
-.crumb{font-size:13px;color:#819188;margin-bottom:18px}
-.crumb a{color:#087b52;text-decoration:none}
-.heading h1{margin:0;font-size:30px;color:#173b2d}
-.heading p{color:#7b8d84;margin:8px 0 24px;font-size:14px}
-.card{background:#fff;border:1px solid #e5eee9;border-radius:18px;padding:30px;box-shadow:0 10px 35px #173b2909}
-.card h2{font-size:18px;margin:0 0 6px}
-.sub{font-size:13px;color:#829188;margin:0 0 25px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.group{margin-bottom:20px}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:9px;color:#304b3e}
-input,textarea{width:100%;padding:13px 14px;border:1px solid #dce8e1;border-radius:10px;font-size:14px;color:#18352b;background:#fff;outline:none;transition:.2s}
-input:focus,textarea:focus{border-color:#159568;box-shadow:0 0 0 3px #15956818}
-textarea{min-height:105px;resize:vertical}
-.help{font-size:11px;color:#899990;margin-top:7px}
-.actions{display:flex;gap:12px;margin-top:8px}
-button,.back{border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-button{background:#087b52;color:white}
-button:hover{background:#066642}
-.back{background:#eff5f1;color:#426153}
-.success,.error{padding:13px 15px;border-radius:9px;margin-bottom:16px;font-size:13px}
-.success{background:#e9f8ef;color:#167044}
-.error{background:#fff0ef;color:#b33a34}
-.footer{text-align:center;color:#9aa9a1;font-size:12px;margin:30px}
-@media(max-width:600px){.nav{padding:0 4%;height:68px}.brand{font-size:15px}.container{margin:25px auto}.card{padding:20px}.grid{grid-template-columns:1fr;gap:0}.heading h1{font-size:25px}.actions{flex-direction:column}.actions>*{text-align:center}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | Advance Billing System</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261203' %}">
+
+    <style>
+        .edit-product-topbar{min-height:72px;margin:18px 28px 0;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(18,16,34,.88);border:1px solid rgba(192,132,252,.15);border-radius:16px;color:#f2f0ff}
+        .edit-product-brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:750}
+        .edit-product-logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#c084fc,#6366f1);color:white;font-size:17px}
+        .edit-product-brand small{display:block;font-size:9px;color:#9d97b8;font-weight:600;letter-spacing:1px;margin-top:4px}
+        .edit-product-topbar>a{color:#c084fc;text-decoration:none;font-size:12px;font-weight:700}
+        .edit-product-page{width:calc(100% - 48px);max-width:1000px;margin:38px auto 30px;padding:8px 0 30px;color:#f4efff}
+        .edit-product-crumb{font-size:12px;color:#9d97b8;margin-bottom:25px}
+        .edit-product-crumb a{color:#c084fc;text-decoration:none}
+        .edit-product-heading{margin-bottom:25px}
+        .edit-product-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:#c084fc;font-weight:750;margin-bottom:10px}
+        .edit-product-heading h1{font-size:30px;letter-spacing:-.8px;margin:0 0 8px;color:#f4efff}
+        .edit-product-heading p{font-size:14px;color:#a39bbd;margin:0}
+        .edit-product-card{background:linear-gradient(145deg,rgba(23,20,42,.98),rgba(16,14,30,.98));border:1px solid rgba(192,132,252,.17);border-radius:20px;padding:32px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+        .edit-product-card h2{font-size:18px;margin:0 0 7px;color:#f4efff}
+        .edit-product-sub{font-size:13px;color:#9d97b8;margin:0 0 25px}
+        .edit-product-error{padding:13px 15px;border-radius:11px;margin-bottom:18px;background:rgba(239,68,68,.10);border:1px solid rgba(248,113,113,.28);color:#fca5a5;font-size:13px}
+        .edit-product-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+        .edit-product-group{min-width:0;margin-bottom:20px}
+        .edit-product-group.full{grid-column:1/-1}
+        .edit-product-group label{display:block;margin-bottom:9px;color:#d9d2ed;font-size:12px;font-weight:700}
+        .edit-product-group input,.edit-product-group textarea{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid rgba(180,164,220,.19);border-radius:11px;background:#0d0b19;color:#f4efff;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+        .edit-product-group input::placeholder,.edit-product-group textarea::placeholder{color:#77708f}
+        .edit-product-group input:focus,.edit-product-group textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.13)}
+        .edit-product-group textarea{min-height:110px;resize:vertical;line-height:1.6}
+        .edit-product-help{font-size:11px;color:#8981a5;margin-top:7px}
+        .edit-product-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:4px}
+        .edit-product-submit{border:0;border-radius:10px;padding:13px 22px;background:linear-gradient(135deg,#c084fc 0%,#8b5cf6 48%,#6366f1 100%);color:#fff;font-size:13px;font-weight:750;cursor:pointer;box-shadow:0 7px 20px rgba(139,92,246,.2);transition:transform .2s,box-shadow .2s}
+        .edit-product-submit:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(139,92,246,.3)}
+        .edit-product-cancel{padding:12px 18px;border:1px solid rgba(180,164,220,.2);border-radius:10px;color:#c7bddf;text-decoration:none;font-size:13px;font-weight:650}
+        .edit-product-cancel:hover{background:rgba(168,85,247,.09);color:#fff}
+        .edit-product-footer{text-align:center;margin-top:25px;color:#77708f;font-size:10px;letter-spacing:1.3px}
+        @media(max-width:850px){.edit-product-topbar{margin:12px 12px 0;padding:0 17px}.edit-product-page{width:calc(100% - 24px);margin-top:28px}}
+        @media(max-width:600px){.edit-product-topbar{min-height:62px}.edit-product-brand{font-size:14px}.edit-product-brand small{font-size:8px}.edit-product-heading h1{font-size:25px}.edit-product-card{padding:23px 18px}.edit-product-form{grid-template-columns:1fr;gap:0}.edit-product-group.full,.edit-product-actions{grid-column:1}.edit-product-actions{flex-wrap:wrap}.edit-product-submit{flex:1}}
+    </style>
 </head>
-<body>
-<header class="nav">
-<div class="brand"><div class="logo">P</div><div>Advance Billing<small>SMART BILLING & QR MANAGEMENT</small></div></div>
-<a href="{% url 'product_list' %}">Products</a>
+
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
+
+<header class="edit-product-topbar">
+    <div class="edit-product-brand">
+        <div class="edit-product-logo">P</div>
+        <div>Advance Billing<small>SMART BILLING & QR MANAGEMENT</small></div>
+    </div>
+    <a href="{% url 'product_list' %}">Products</a>
 </header>
-<main class="container">
-<div class="crumb"><a href="{% url 'product_list' %}">Products</a> / Edit Product</div>
-<div class="heading"><h1>Edit Product</h1><p>Update the information for this inventory item.</p></div>
-<section class="card">
-<h2>Update product information</h2>
-<p class="sub">Make your changes and save the updated product details.</p>
-{% include "accounts/partials/toast_messages.html" %}
-{% if error %}<div class="error">{{ error }}</div>{% endif %}
-<form method="POST" action="{% url 'edit_product' product.id %}">
-{% csrf_token %}
-<div class="group"><label for="name">Product name *</label><input type="text" id="name" name="name" value="{{ form_data.name }}" placeholder="Enter product name" required minlength="2"></div>
-<div class="group"><label for="category">Category *</label><input type="text" id="category" name="category" value="{{ form_data.category }}" placeholder="Enter product category" required></div>
-<div class="grid">
-<div class="group"><label for="price">Price (INR) *</label><input type="number" id="price" name="price" value="{{ form_data.price }}" placeholder="0.00" min="0.01" step="0.01" required><div class="help">Price must be greater than 0.</div></div>
-<div class="group"><label for="stock">Available stock *</label><input type="number" id="stock" name="stock" value="{{ form_data.stock }}" placeholder="0" min="0" step="1" required><div class="help">Stock cannot be negative.</div></div>
-</div>
-<div class="group"><label for="gst_rate">GST rate (%) *</label><input type="number" id="gst_rate" name="gst_rate" value="{{ form_data.gst_rate }}" placeholder="Example: 18" min="0" max="100" step="0.01" required></div>
-<div class="group"><label for="description">Description</label><textarea id="description" name="description" placeholder="Enter product description (optional)">{{ form_data.description }}</textarea></div>
-<div class="actions"><button type="submit">Save Changes</button><a class="back" href="{% url 'product_list' %}">Cancel</a></div>
-</form>
-</section>
-<footer class="footer">Advance Billing System with QR</footer>
+
+<main class="edit-product-page">
+    <div class="edit-product-crumb"><a href="{% url 'product_list' %}">Products</a> / Edit Product</div>
+
+    <section class="edit-product-heading">
+        <div class="edit-product-eyebrow">Inventory Management</div>
+        <h1>Edit Product</h1>
+        <p>Update the information for this inventory item.</p>
+    </section>
+
+    <section class="edit-product-card">
+        <h2>Update Product Information</h2>
+        <p class="edit-product-sub">Make your changes and save the updated product details.</p>
+
+        {% include "accounts/partials/toast_messages.html" %}
+        {% if error %}<div class="edit-product-error">{{ error }}</div>{% endif %}
+
+        <form method="POST" action="{% url 'edit_product' product.id %}" class="edit-product-form">
+            {% csrf_token %}
+
+            <div class="edit-product-group full">
+                <label for="name">Product Name *</label>
+                <input type="text" id="name" name="name" value="{{ form_data.name }}" placeholder="Enter product name" required minlength="2">
+            </div>
+
+            <div class="edit-product-group full">
+                <label for="category">Category *</label>
+                <input type="text" id="category" name="category" value="{{ form_data.category }}" placeholder="Enter product category" required>
+            </div>
+
+            <div class="edit-product-group">
+                <label for="price">Price (INR) *</label>
+                <input type="number" id="price" name="price" value="{{ form_data.price }}" placeholder="0.00" min="0.01" step="0.01" required>
+                <div class="edit-product-help">Price must be greater than 0.</div>
+            </div>
+
+            <div class="edit-product-group">
+                <label for="stock">Available Stock *</label>
+                <input type="number" id="stock" name="stock" value="{{ form_data.stock }}" placeholder="0" min="0" step="1" required>
+                <div class="edit-product-help">Stock cannot be negative.</div>
+            </div>
+
+            <div class="edit-product-group full">
+                <label for="gst_rate">GST Rate (%) *</label>
+                <input type="number" id="gst_rate" name="gst_rate" value="{{ form_data.gst_rate }}" placeholder="Example: 18" min="0" max="100" step="0.01" required>
+            </div>
+
+            <div class="edit-product-group full">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Enter product description (optional)">{{ form_data.description }}</textarea>
+            </div>
+
+            <div class="edit-product-actions">
+                <button type="submit" class="edit-product-submit">Save Changes</button>
+                <a class="edit-product-cancel" href="{% url 'product_list' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+
+    <footer class="edit-product-footer">ADVANCE BILLING SYSTEM · INVENTORY WORKSPACE</footer>
 </main>
 </body>
 </html>

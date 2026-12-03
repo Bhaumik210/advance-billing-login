@@ -1,3 +1,4 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,147 +12,109 @@
 
     <title>Distributor Registration</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f7fb;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-        }
-
-        .register-wrapper {
-            width: 100%;
-            max-width: 480px;
-        }
-
-        .brand {
-            text-align: center;
-            margin-bottom: 22px;
-        }
-
-        .brand h1 {
-            font-size: 28px;
-            color: #1f2937;
-            margin-bottom: 6px;
-        }
-
-        .brand p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .register-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 32px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .register-header {
-            margin-bottom: 24px;
-        }
-
-        .register-header h2 {
-            color: #111827;
-            font-size: 24px;
-            margin-bottom: 6px;
-        }
-
-        .register-header p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .error-message {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-            padding: 11px 12px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
-            display: block;
-            color: #374151;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 7px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
-        }
-
-        .help-text {
-            display: block;
-            margin-top: 6px;
-            color: #6b7280;
-            font-size: 12px;
-            line-height: 1.4;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .login-link {
-            margin-top: 22px;
-            text-align: center;
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .login-link a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 18px;
-            color: #9ca3af;
-            font-size: 12px;
-        }
-    </style>
+    <style id="TRAIL_DISTRIBUTOR_REGISTER">
+:root{--bg:#090812;--panel:#17142a;--line:rgba(196,181,253,.16);--text:#f2efff;--muted:#a49bbd;--violet:#8b5cf6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif!important;background:radial-gradient(circle at 10% 10%,rgba(109,40,217,.2),transparent 32%),radial-gradient(circle at 90% 90%,rgba(99,102,241,.15),transparent 30%),#090812!important;color:var(--text)!important;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 22px}
+.register-wrapper{width:100%;max-width:1050px!important;display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:0;background:#141122!important;border:1px solid var(--line)!important;border-radius:25px!important;overflow:hidden;box-shadow:0 25px 75px rgba(0,0,0,.35)!important}
+.brand{grid-column:1;grid-row:1;margin:0!important;padding:65px 42px;min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:left!important;background:radial-gradient(circle at 80% 15%,rgba(192,132,252,.2),transparent 35%),linear-gradient(145deg,#24173f,#17132b 65%,#11101e)!important;position:relative;overflow:hidden}
+.brand:before,.brand:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;width:270px;height:270px;right:-105px;top:-85px}
+.brand:after{width:190px;height:190px;right:-55px;top:auto;bottom:-75px}
+.brand h1{color:#fff!important;font-size:34px!important;line-height:1.25;font-weight:800;margin-bottom:15px!important;position:relative;z-index:1}
+.brand p{color:#d8c9ef!important;font-size:15px!important;line-height:1.8;position:relative;z-index:1}
+.register-card{grid-column:2;grid-row:1;border:0!important;border-radius:0!important;box-shadow:none!important;padding:48px 50px!important;background:radial-gradient(ellipse at 90% 5%,rgba(109,40,217,.14),transparent 42%),linear-gradient(160deg,#1b1730,#12101f)!important}
+.register-header{margin-bottom:27px!important}
+.register-header h2{color:#fff!important;font-size:27px!important;font-weight:800;letter-spacing:-.5px;margin-bottom:9px!important}
+.register-header p{color:var(--muted)!important;font-size:14px}
+.error-message{background:rgba(239,68,68,.1)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.25)!important;border-radius:11px!important;padding:13px 15px!important;margin-bottom:18px;font-size:13px}
+.form-group{margin-bottom:19px!important}
+label{display:block;color:#ded6ed!important;font-size:13px!important;font-weight:700!important;margin-bottom:8px!important}
+input{width:100%;min-height:48px;padding:12px 15px!important;border:1px solid rgba(196,181,253,.2)!important;border-radius:10px!important;background:#0c0a17!important;color:#f2efff!important;font-size:14px!important;transition:.2s}
+input::placeholder{color:#817894!important}
+input:focus{border-color:#a78bfa!important;background:#100d1d!important;box-shadow:0 0 0 4px rgba(139,92,246,.14)!important;outline:none}
+.help-text{display:block;color:#a49bbd!important;font-size:12px!important;line-height:1.6;margin-top:8px!important}
+button[type="submit"]{width:100%;min-height:50px;margin-top:7px;border:0;border-radius:11px!important;background:linear-gradient(110deg,#c084fc,#8b5cf6 60%,#6366f1)!important;color:#fff!important;font-size:15px!important;font-weight:800!important;box-shadow:0 8px 20px rgba(139,92,246,.2)!important;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
+button[type="submit"]:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 11px 24px rgba(139,92,246,.3)!important}
+.login-link{margin-top:23px!important;color:var(--muted)!important;text-align:center;font-size:13px!important}
+.login-link a{color:#c4b5fd!important;font-weight:700!important;text-decoration:none}
+.login-link a:hover{color:#e9d5ff!important;text-decoration:underline}
+.footer{grid-column:1/-1;margin:0!important;padding:15px;background:#100e1d!important;border-top:1px solid var(--line)!important;color:#817894!important;text-align:center;font-size:11px!important}
+.register-card .form-group div[style*="position: relative"]{position:relative}
+.register-card .form-group button:not([type="submit"]){color:#c4b5fd!important;background:transparent!important}
+:focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+@media(max-width:760px){body{padding:18px!important;align-items:flex-start}.register-wrapper{max-width:520px!important;grid-template-columns:1fr;border-radius:19px!important}.brand{grid-column:1;grid-row:1;min-height:155px;padding:30px 27px}.brand h1{font-size:26px!important}.brand p{font-size:13px!important}.register-card{grid-column:1;grid-row:2;padding:30px 25px!important}.footer{grid-column:1}}
+@media(max-width:380px){.register-card{padding:25px 18px!important}.register-header h2{font-size:23px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*:after{transition:none!important;animation:none!important}}
+</style>
+<style id="TRAIL_DISTRIBUTOR_REGISTER">
+:root{--bg:#090812;--panel:#17142a;--line:rgba(196,181,253,.16);--text:#f2efff;--muted:#a49bbd;--violet:#8b5cf6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif!important;background:radial-gradient(circle at 10% 10%,rgba(109,40,217,.2),transparent 32%),radial-gradient(circle at 90% 90%,rgba(99,102,241,.15),transparent 30%),#090812!important;color:var(--text)!important;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 22px}
+.register-wrapper{width:100%;max-width:1050px!important;display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:0;background:#141122!important;border:1px solid var(--line)!important;border-radius:25px!important;overflow:hidden;box-shadow:0 25px 75px rgba(0,0,0,.35)!important}
+.brand{grid-column:1;grid-row:1;margin:0!important;padding:65px 42px;min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:left!important;background:radial-gradient(circle at 80% 15%,rgba(192,132,252,.2),transparent 35%),linear-gradient(145deg,#24173f,#17132b 65%,#11101e)!important;position:relative;overflow:hidden}
+.brand:before,.brand:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;width:270px;height:270px;right:-105px;top:-85px}
+.brand:after{width:190px;height:190px;right:-55px;top:auto;bottom:-75px}
+.brand h1{color:#fff!important;font-size:34px!important;line-height:1.25;font-weight:800;margin-bottom:15px!important;position:relative;z-index:1}
+.brand p{color:#d8c9ef!important;font-size:15px!important;line-height:1.8;position:relative;z-index:1}
+.register-card{grid-column:2;grid-row:1;border:0!important;border-radius:0!important;box-shadow:none!important;padding:48px 50px!important;background:radial-gradient(ellipse at 90% 5%,rgba(109,40,217,.14),transparent 42%),linear-gradient(160deg,#1b1730,#12101f)!important}
+.register-header{margin-bottom:27px!important}
+.register-header h2{color:#fff!important;font-size:27px!important;font-weight:800;letter-spacing:-.5px;margin-bottom:9px!important}
+.register-header p{color:var(--muted)!important;font-size:14px}
+.error-message{background:rgba(239,68,68,.1)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.25)!important;border-radius:11px!important;padding:13px 15px!important;margin-bottom:18px;font-size:13px}
+.form-group{margin-bottom:19px!important}
+label{display:block;color:#ded6ed!important;font-size:13px!important;font-weight:700!important;margin-bottom:8px!important}
+input{width:100%;min-height:48px;padding:12px 15px!important;border:1px solid rgba(196,181,253,.2)!important;border-radius:10px!important;background:#0c0a17!important;color:#f2efff!important;font-size:14px!important;transition:.2s}
+input::placeholder{color:#817894!important}
+input:focus{border-color:#a78bfa!important;background:#100d1d!important;box-shadow:0 0 0 4px rgba(139,92,246,.14)!important;outline:none}
+.help-text{display:block;color:#a49bbd!important;font-size:12px!important;line-height:1.6;margin-top:8px!important}
+button[type="submit"]{width:100%;min-height:50px;margin-top:7px;border:0;border-radius:11px!important;background:linear-gradient(110deg,#c084fc,#8b5cf6 60%,#6366f1)!important;color:#fff!important;font-size:15px!important;font-weight:800!important;box-shadow:0 8px 20px rgba(139,92,246,.2)!important;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
+button[type="submit"]:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 11px 24px rgba(139,92,246,.3)!important}
+.login-link{margin-top:23px!important;color:var(--muted)!important;text-align:center;font-size:13px!important}
+.login-link a{color:#c4b5fd!important;font-weight:700!important;text-decoration:none}
+.login-link a:hover{color:#e9d5ff!important;text-decoration:underline}
+.footer{grid-column:1/-1;margin:0!important;padding:15px;background:#100e1d!important;border-top:1px solid var(--line)!important;color:#817894!important;text-align:center;font-size:11px!important}
+.register-card .form-group div[style*="position: relative"]{position:relative}
+.register-card .form-group button:not([type="submit"]){color:#c4b5fd!important;background:transparent!important}
+:focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+@media(max-width:760px){body{padding:18px!important;align-items:flex-start}.register-wrapper{max-width:520px!important;grid-template-columns:1fr;border-radius:19px!important}.brand{grid-column:1;grid-row:1;min-height:155px;padding:30px 27px}.brand h1{font-size:26px!important}.brand p{font-size:13px!important}.register-card{grid-column:1;grid-row:2;padding:30px 25px!important}.footer{grid-column:1}}
+@media(max-width:380px){.register-card{padding:25px 18px!important}.register-header h2{font-size:23px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*:after{transition:none!important;animation:none!important}}
+</style>
+<style id="TRAIL_DISTRIBUTOR_REGISTER">
+:root{--bg:#090812;--panel:#17142a;--line:rgba(196,181,253,.16);--text:#f2efff;--muted:#a49bbd;--violet:#8b5cf6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif!important;background:radial-gradient(circle at 10% 10%,rgba(109,40,217,.2),transparent 32%),radial-gradient(circle at 90% 90%,rgba(99,102,241,.15),transparent 30%),#090812!important;color:var(--text)!important;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 22px}
+.register-wrapper{width:100%;max-width:1050px!important;display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:0;background:#141122!important;border:1px solid var(--line)!important;border-radius:25px!important;overflow:hidden;box-shadow:0 25px 75px rgba(0,0,0,.35)!important}
+.brand{grid-column:1;grid-row:1;margin:0!important;padding:65px 42px;min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:left!important;background:radial-gradient(circle at 80% 15%,rgba(192,132,252,.2),transparent 35%),linear-gradient(145deg,#24173f,#17132b 65%,#11101e)!important;position:relative;overflow:hidden}
+.brand:before,.brand:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;width:270px;height:270px;right:-105px;top:-85px}
+.brand:after{width:190px;height:190px;right:-55px;top:auto;bottom:-75px}
+.brand h1{color:#fff!important;font-size:34px!important;line-height:1.25;font-weight:800;margin-bottom:15px!important;position:relative;z-index:1}
+.brand p{color:#d8c9ef!important;font-size:15px!important;line-height:1.8;position:relative;z-index:1}
+.register-card{grid-column:2;grid-row:1;border:0!important;border-radius:0!important;box-shadow:none!important;padding:48px 50px!important;background:radial-gradient(ellipse at 90% 5%,rgba(109,40,217,.14),transparent 42%),linear-gradient(160deg,#1b1730,#12101f)!important}
+.register-header{margin-bottom:27px!important}
+.register-header h2{color:#fff!important;font-size:27px!important;font-weight:800;letter-spacing:-.5px;margin-bottom:9px!important}
+.register-header p{color:var(--muted)!important;font-size:14px}
+.error-message{background:rgba(239,68,68,.1)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.25)!important;border-radius:11px!important;padding:13px 15px!important;margin-bottom:18px;font-size:13px}
+.form-group{margin-bottom:19px!important}
+label{display:block;color:#ded6ed!important;font-size:13px!important;font-weight:700!important;margin-bottom:8px!important}
+input{width:100%;min-height:48px;padding:12px 15px!important;border:1px solid rgba(196,181,253,.2)!important;border-radius:10px!important;background:#0c0a17!important;color:#f2efff!important;font-size:14px!important;transition:.2s}
+input::placeholder{color:#817894!important}
+input:focus{border-color:#a78bfa!important;background:#100d1d!important;box-shadow:0 0 0 4px rgba(139,92,246,.14)!important;outline:none}
+.help-text{display:block;color:#a49bbd!important;font-size:12px!important;line-height:1.6;margin-top:8px!important}
+button[type="submit"]{width:100%;min-height:50px;margin-top:7px;border:0;border-radius:11px!important;background:linear-gradient(110deg,#c084fc,#8b5cf6 60%,#6366f1)!important;color:#fff!important;font-size:15px!important;font-weight:800!important;box-shadow:0 8px 20px rgba(139,92,246,.2)!important;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
+button[type="submit"]:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 11px 24px rgba(139,92,246,.3)!important}
+.login-link{margin-top:23px!important;color:var(--muted)!important;text-align:center;font-size:13px!important}
+.login-link a{color:#c4b5fd!important;font-weight:700!important;text-decoration:none}
+.login-link a:hover{color:#e9d5ff!important;text-decoration:underline}
+.footer{grid-column:1/-1;margin:0!important;padding:15px;background:#100e1d!important;border-top:1px solid var(--line)!important;color:#817894!important;text-align:center;font-size:11px!important}
+.register-card .form-group div[style*="position: relative"]{position:relative}
+.register-card .form-group button:not([type="submit"]){color:#c4b5fd!important;background:transparent!important}
+:focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+@media(max-width:760px){body{padding:18px!important;align-items:flex-start}.register-wrapper{max-width:520px!important;grid-template-columns:1fr;border-radius:19px!important}.brand{grid-column:1;grid-row:1;min-height:155px;padding:30px 27px}.brand h1{font-size:26px!important}.brand p{font-size:13px!important}.register-card{grid-column:1;grid-row:2;padding:30px 25px!important}.footer{grid-column:1}}
+@media(max-width:380px){.register-card{padding:25px 18px!important}.register-header h2{font-size:23px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*:after{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
 </head>
 
 <body>
@@ -292,5 +255,58 @@
 
 </div>
 
+
+<script id="AUTO_SHOW_HIDE_PASSWORD_SCRIPT">
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+        if (input.dataset.showHideAdded === "true") return;
+
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
+        wrapper.style.width = "100%";
+
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        input.style.width = "100%";
+        input.style.boxSizing = "border-box";
+        input.style.paddingRight = "76px";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-label", "Show password");
+        toggle.style.position = "absolute";
+        toggle.style.right = "10px";
+        toggle.style.top = "50%";
+        toggle.style.transform = "translateY(-50%)";
+        toggle.style.width = "auto";
+        toggle.style.margin = "0";
+        toggle.style.padding = "5px 8px";
+        toggle.style.border = "0";
+        toggle.style.background = "transparent";
+        toggle.style.color = "#4F46E5";
+        toggle.style.fontSize = "12px";
+        toggle.style.fontWeight = "600";
+        toggle.style.cursor = "pointer";
+        toggle.style.zIndex = "2";
+
+        wrapper.appendChild(toggle);
+        input.dataset.showHideAdded = "true";
+
+        toggle.addEventListener("click", function () {
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            toggle.textContent = isPassword ? "Hide" : "Show";
+            toggle.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    });
+});
+</script>
+
 </body>
 </html>
+

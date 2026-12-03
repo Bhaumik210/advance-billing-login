@@ -1,1 +1,95 @@
-<!DOCTYPE html><html><head><title>Login</title></head><body><h2>Login</h2>{% if error %}<p>{{ error }}</p>{% endif %}<form method="POST">{% csrf_token %}<label>Username</label><input type="text" name="username" required><br><br><label>Password</label><input type="password" name="password" required><br><br><button type="submit">Login</button></form></body></html>
+﻿<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Login - Advance Billing System</title>
+<style id="TRAIL_LOGIN_VIOLET">
+:root{--bg:#090812;--panel:#17142a;--line:rgba(196,181,253,.17);--text:#f2efff;--muted:#a49bbd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 10% 15%,rgba(139,92,246,.2),transparent 32%),radial-gradient(circle at 90% 85%,rgba(99,102,241,.16),transparent 30%),#090812;color:var(--text)}
+.login-card{width:100%;max-width:440px;padding:39px 36px;background:linear-gradient(155deg,#1c1831,#12101f);border:1px solid var(--line);border-radius:22px;box-shadow:0 25px 75px #0008;position:relative;overflow:hidden}
+.login-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#c084fc,#8b5cf6,#6366f1)}
+h2{margin:0 0 27px;font-size:27px;font-weight:800;letter-spacing:-.6px;color:#f5f1ff}
+label{display:block;margin:18px 0 8px;font-size:13px;font-weight:700;color:#ded6ed}
+input{display:block;width:100%;min-height:48px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0c0a17;color:#f2efff;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#817894}
+input:focus{border-color:#a78bfa;background:#100d1d;box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+button[type="submit"]{width:100%;margin-top:26px;padding:14px;border:0;border-radius:10px;background:linear-gradient(120deg,#c084fc,#8b5cf6 60%,#6366f1);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #8b5cf633;transition:transform .2s,filter .2s}
+button[type="submit"]:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.error-message{padding:12px 14px;margin-bottom:16px;border:1px solid rgba(248,113,113,.3);border-radius:9px;background:rgba(239,68,68,.1);color:#fca5a5;font-size:13px}
+.login-card form div[style*="position: relative"]{position:relative}
+.login-card form button:not([type="submit"]){color:#c4b5fd!important;background:transparent!important}
+:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+@media(max-width:480px){.login-card{padding:30px 23px;border-radius:18px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+</head>
+<body>
+<div class="login-card">
+    <h2>Login to Your Account</h2>
+    {% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script id="AUTO_SHOW_HIDE_PASSWORD_SCRIPT">
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+        if (input.dataset.showHideAdded === "true") return;
+
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
+        wrapper.style.width = "100%";
+
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        input.style.width = "100%";
+        input.style.boxSizing = "border-box";
+        input.style.paddingRight = "76px";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-label", "Show password");
+        toggle.style.position = "absolute";
+        toggle.style.right = "10px";
+        toggle.style.top = "50%";
+        toggle.style.transform = "translateY(-50%)";
+        toggle.style.width = "auto";
+        toggle.style.margin = "0";
+        toggle.style.padding = "5px 8px";
+        toggle.style.border = "0";
+        toggle.style.background = "transparent";
+        toggle.style.color = "#4F46E5";
+        toggle.style.fontSize = "12px";
+        toggle.style.fontWeight = "600";
+        toggle.style.cursor = "pointer";
+        toggle.style.zIndex = "2";
+
+        wrapper.appendChild(toggle);
+        input.dataset.showHideAdded = "true";
+
+        toggle.addEventListener("click", function () {
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            toggle.textContent = isPassword ? "Hide" : "Show";
+            toggle.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+﻿{% load static %}
+<aside class="trail-sidebar" aria-label="Primary navigation">
+
+    <a class="trail-brand" href="{% url 'dashboard' %}">
+        <span class="trail-brand-mark">AB</span>
+        <span class="trail-brand-name">
+            <strong>Advance</strong>
+            <b>Billing System</b>
+            <small>&#10022; BUSINESS WORKSPACE</small>
+        </span>
+    </a>
+
+    <div class="trail-nav-label">OVERVIEW</div>
+    <nav class="trail-nav">
+        <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <span>&#9632;</span> Dashboard
+        </a>
+    </nav>
+
+    <div class="trail-nav-label">MANAGEMENT</div>
+    <nav class="trail-nav">
+        <a href="{% url 'product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' or request.resolver_match.url_name == 'add_product' or request.resolver_match.url_name == 'edit_product' %}active{% endif %}">
+            <span>&#9636;</span> Products
+        </a>
+        <a href="{% url 'customer_list' %}" class="{% if request.resolver_match.url_name == 'customer_list' or request.resolver_match.url_name == 'add_customer' or request.resolver_match.url_name == 'edit_customer' %}active{% endif %}">
+            <span>&#9823;</span> Customers
+        </a>
+    </nav>
+
+    <div class="trail-nav-label">BILLING</div>
+    <nav class="trail-nav">
+        <a href="{% url 'invoice_list' %}" class="{% if request.resolver_match.url_name == 'invoice_list' or request.resolver_match.url_name == 'invoice_detail' or request.resolver_match.url_name == 'invoice_payments' %}active{% endif %}">
+            <span>&#9635;</span> Invoices
+        </a>
+        <a href="{% url 'create_invoice' %}" class="{% if request.resolver_match.url_name == 'create_invoice' %}active{% endif %}">
+            <span>&#43;</span> New Invoice
+        </a>
+    </nav>
+
+    <div class="trail-nav-label">TOOLS &amp; ANALYTICS</div>
+    <nav class="trail-nav">
+        <a href="{% url 'qr_scanner' %}" class="{% if request.resolver_match.url_name == 'qr_scanner' %}active{% endif %}">
+            <span>&#9638;</span> QR Scanner
+        </a>
+        <a href="{% url 'admin_reports' %}" class="{% if request.resolver_match.url_name == 'admin_reports' %}active{% endif %}">
+            <span>&#9633;</span> Reports
+        </a>
+    </nav>
+
+    <div class="trail-sidebar-bottom">
+        <a href="{% url 'distributor_profile' %}">
+            <span>&#9881;</span> Business Profile
+        </a>
+        <a href="{% url 'logout' %}">
+            <span>&#10162;</span> Sign out
+        </a>
+        <div class="trail-sidebar-footnote">ADVANCE BILLING &#183; WORKSPACE</div>
+    </div>
+</aside>

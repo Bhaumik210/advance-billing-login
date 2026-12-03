@@ -530,7 +530,8 @@ def create_invoice(request):
                     subtotal=subtotal,
                     discount_amount=total_discount,
                     gst_amount=gst_amount,
-                    grand_total=grand_total
+                    grand_total=grand_total,
+                    status="UNPAID"
                 )
 
                 invoice_items = []
@@ -561,20 +562,36 @@ def create_invoice(request):
             from django.core.files.base import ContentFile
             from django.urls import reverse
 
-            qr_payload = request.build_absolute_uri(
-                reverse("invoice_detail", args=[invoice.pk])
-            )
+            qr_buffer = None
 
-            qr_image = qrcode.make(qr_payload)
-            qr_buffer = BytesIO()
-            qr_image.save(qr_buffer, format="PNG")
+            try:
+                qr_payload = request.build_absolute_uri(
+                    reverse("invoice_detail", args=[invoice.pk])
+                )
 
-            invoice.qr_code.save(
-                f"{invoice.invoice_number}.png",
-                ContentFile(qr_buffer.getvalue()),
-                save=True,
-            )
-            qr_buffer.close()
+                qr_image = qrcode.make(qr_payload)
+                qr_buffer = BytesIO()
+                qr_image.save(qr_buffer, format="PNG")
+
+                invoice.qr_code.save(
+                    f"{invoice.invoice_number}.png",
+                    ContentFile(qr_buffer.getvalue()),
+                    save=True,
+                )
+
+            except Exception:
+                messages.warning(
+                    request,
+                    (
+                        f"Invoice {invoice.invoice_number} was created "
+                        "successfully, but its QR code could not be generated. "
+                        "You can still open the invoice from the invoice list."
+                    )
+                )
+
+            finally:
+                if qr_buffer is not None:
+                    qr_buffer.close()
 
             created_invoice_ids = request.session.get(
                 "created_invoice_ids",
@@ -657,7 +674,12 @@ def invoice_detail(request, invoice_id):
 
     balance = invoice.grand_total - paid_amount
 
+    profile = DistributorProfile.objects.filter(
+        user=request.user
+    ).first()
+
     context = {
+        "profile": profile,
         "invoice": invoice,
         "invoice_items": invoice_items,
         "payment_history": payment_history,
@@ -670,187 +692,31 @@ def invoice_detail(request, invoice_id):
 
 @distributor_required
 def download_invoice_pdf(request, invoice_id):
-    """Generate a branded PDF for an invoice created in this session."""
+    """Generate an HTML/CSS styled invoice PDF with QR code."""
 
+    import os
+    import tempfile
     from io import BytesIO
-    from pathlib import Path
-    from xml.sax.saxutils import escape
-
+    from decimal import Decimal
     from django.conf import settings
-    from django.http import Http404, HttpResponse
+    from django.http import HttpResponse
+    from django.template.loader import render_to_string
+    from django.urls import reverse
+    from xhtml2pdf import pisa
+    import qrcode
 
-    from reportlab.lib import colors
-    from reportlab.lib.enums import TA_CENTER, TA_RIGHT
-    from reportlab.lib.pagesizes import A4
-    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-    from reportlab.lib.units import mm
-
-    from reportlab.graphics import renderPDF
-    from reportlab.graphics.barcode import qr as reportlab_qr
-    from reportlab.graphics.shapes import Drawing
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import (
-        Flowable,
-        Image as ReportLabImage,
-        Paragraph,
-        SimpleDocTemplate,
-        Spacer,
-        Table,
-        TableStyle,
-    )
-
-    class InvoiceQRFlowable(Flowable):
-        def __init__(self, value, size=24 * mm):
-            super().__init__()
-
-            qr_widget = reportlab_qr.QrCodeWidget(value)
-            x1, y1, x2, y2 = qr_widget.getBounds()
-
-            qr_width = x2 - x1
-            qr_height = y2 - y1
-
-            if qr_width <= 0 or qr_height <= 0:
-                raise ValueError("Could not generate invoice QR code.")
-
-            scale_x = size / qr_width
-            scale_y = size / qr_height
-
-            self.drawing = Drawing(
-                size,
-                size,
-                transform=[
-                    scale_x, 0, 0, scale_y,
-                    -x1 * scale_x, -y1 * scale_y,
-                ],
-            )
-            self.drawing.add(qr_widget)
-
-            self.width = size
-            self.height = size
-
-        def draw(self):
-            renderPDF.draw(self.drawing, self.canv, 0, 0)
     invoice = get_object_or_404(
         Invoice.objects.select_related("customer").prefetch_related(
-            "items__product"
+            "items__product",
+            "payments",
         ),
-        pk=invoice_id, distributor=request.user.distributor_profile
+        pk=invoice_id,
+        distributor=request.user.distributor_profile,
     )
 
     profile = DistributorProfile.objects.filter(
         user=request.user
     ).first()
-
-    # Use an available Unicode font where possible.
-    font_regular = "Helvetica"
-    font_bold = "Helvetica-Bold"
-
-    font_candidates = [
-        Path("C:/Windows/Fonts/Nirmala.ttf"),
-        Path("C:/Windows/Fonts/arial.ttf"),
-        Path("/usr/share/fonts/truetype/noto/NotoSansGujarati-Regular.ttf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-        Path(settings.BASE_DIR) / "static/fonts/NotoSansGujarati-Regular.ttf",
-    ]
-
-    for font_path in font_candidates:
-        if font_path.exists():
-            try:
-                pdfmetrics.registerFont(
-                    TTFont("InvoiceUnicode", str(font_path))
-                )
-                font_regular = "InvoiceUnicode"
-                font_bold = "InvoiceUnicode"
-                break
-            except Exception:
-                continue
-
-    styles = getSampleStyleSheet()
-
-    styles.add(ParagraphStyle(
-        name="PdfBrand",
-        parent=styles["Normal"],
-        fontName=font_bold,
-        fontSize=17,
-        leading=21,
-        textColor=colors.HexColor("#1D4D40"),
-        spaceAfter=3
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfSmall",
-        parent=styles["Normal"],
-        fontName=font_regular,
-        fontSize=9,
-        leading=13,
-        textColor=colors.HexColor("#53645D")
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfTitle",
-        parent=styles["Normal"],
-        fontName=font_bold,
-        fontSize=16,
-        leading=19,
-        alignment=TA_RIGHT,
-        textColor=colors.HexColor("#1D4D40")
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfSection",
-        parent=styles["Normal"],
-        fontName=font_bold,
-        fontSize=9,
-        leading=12,
-        textColor=colors.HexColor("#1D4D40"),
-        spaceAfter=6
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfCell",
-        parent=styles["Normal"],
-        fontName=font_regular,
-        fontSize=9,
-        leading=12
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfRight",
-        parent=styles["Normal"],
-        fontName=font_regular,
-        fontSize=9,
-        leading=12,
-        alignment=TA_RIGHT
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfHeader",
-        parent=styles["Normal"],
-        fontName=font_bold,
-        fontSize=8.5,
-        leading=11,
-        alignment=TA_CENTER,
-        textColor=colors.white
-    ))
-
-    styles.add(ParagraphStyle(
-        name="PdfGrand",
-        parent=styles["Normal"],
-        fontName=font_bold,
-        fontSize=11,
-        leading=14,
-        textColor=colors.HexColor("#1D4D40")
-    ))
-
-    def safe(value):
-        return escape(
-            str(value or "")
-        ).replace("\r\n", "<br/>").replace("\n", "<br/>")
-
-    def money(value):
-        amount = Decimal(str(value or "0"))
-        return f"INR {amount:,.2f}"
 
     business_name = (
         profile.business_name.strip()
@@ -862,145 +728,9 @@ def download_invoice_pdf(request, invoice_id):
         )
     )
 
-    business_address = profile.business_address if profile else ""
-    business_phone = profile.phone if profile else ""
-    business_gstin = profile.gstin if profile else ""
+    line_items = []
 
-    brand_details = []
-
-    if business_address:
-        brand_details.append(business_address)
-
-    if business_phone:
-        brand_details.append(f"Phone: {business_phone}")
-
-    if request.user.email:
-        brand_details.append(f"Email: {request.user.email}")
-
-    if business_gstin:
-        brand_details.append(f"GSTIN: {business_gstin}")
-
-    brand_info = [
-        Paragraph(safe(business_name), styles["PdfBrand"]),
-        Paragraph(
-            "<br/>".join(safe(value) for value in brand_details) or " ",
-            styles["PdfSmall"]
-        )
-    ]
-
-    # Load the uploaded company logo if available.
-    logo_element = Paragraph(" ", styles["PdfSmall"])
-
-    if profile and profile.logo:
-        try:
-            profile.logo.open("rb")
-            logo_data = BytesIO(profile.logo.read())
-            profile.logo.close()
-            logo_data.seek(0)
-
-            logo_element = ReportLabImage(
-                logo_data,
-                width=28 * mm,
-                height=22 * mm,
-                kind="proportional"
-            )
-        except Exception:
-            try:
-                profile.logo.close()
-            except Exception:
-                pass
-
-    story = []
-
-    invoice_heading = (
-        "DRAFT INVOICE"
-        if invoice.status == "DRAFT"
-        else "TAX INVOICE"
-    )
-
-    header_table = Table(
-        [[
-            logo_element,
-            brand_info,
-            Paragraph(safe(invoice_heading), styles["PdfTitle"])
-        ]],
-        colWidths=[30 * mm, 99 * mm, 45 * mm]
-    )
-
-    header_table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F1F6F3")),
-        ("BOX", (0, 0), (-1, -1), 0.7, colors.HexColor("#D6E3DC")),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("ALIGN", (2, 0), (2, 0), "RIGHT"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 8),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-        ("TOPPADDING", (0, 0), (-1, -1), 12),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 12),
-    ]))
-
-    story.append(header_table)
-    story.append(Spacer(1, 16))
-
-    # Customer information.
-    customer_lines = [
-        f"<b>{safe(invoice.customer.name)}</b>"
-    ]
-
-    if invoice.customer.address:
-        customer_lines.append(safe(invoice.customer.address))
-
-    if invoice.customer.phone:
-        customer_lines.append(f"Phone: {safe(invoice.customer.phone)}")
-
-    if invoice.customer.email:
-        customer_lines.append(f"Email: {safe(invoice.customer.email)}")
-
-    bill_to = [
-        Paragraph("BILL TO", styles["PdfSection"]),
-        Paragraph("<br/>".join(customer_lines), styles["PdfSmall"])
-    ]
-
-    invoice_lines = [
-        f"<b>Invoice No:</b> {safe(invoice.invoice_number)}",
-        f"<b>Date:</b> {safe(invoice.invoice_date.strftime('%d %b %Y'))}",
-        f"<b>Status:</b> {safe(invoice.get_status_display())}"
-    ]
-
-    invoice_details = [
-        Paragraph("INVOICE DETAILS", styles["PdfSection"]),
-        Paragraph("<br/>".join(invoice_lines), styles["PdfSmall"])
-    ]
-
-    details_table = Table(
-        [[bill_to, invoice_details]],
-        colWidths=[87 * mm, 87 * mm]
-    )
-
-    details_table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAF9")),
-        ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#D6E3DC")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#E1E8E4")),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 9),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-        ("TOPPADDING", (0, 0), (-1, -1), 11),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 11),
-    ]))
-
-    story.append(details_table)
-    story.append(Spacer(1, 18))
-
-    # Product and tax details.
-    item_rows = [[
-        Paragraph("PRODUCT", styles["PdfHeader"]),
-        Paragraph("QTY", styles["PdfHeader"]),
-        Paragraph("UNIT PRICE", styles["PdfHeader"]),
-        Paragraph("DISCOUNT", styles["PdfHeader"]),
-        Paragraph("GST", styles["PdfHeader"]),
-        Paragraph("LINE TOTAL", styles["PdfHeader"]),
-    ]]
-
-    for item in invoice.items.all():
+    for item in invoice.items.select_related("product").all():
         original_total = Decimal(str(item.line_total))
         discount_amount = Decimal(str(item.discount_amount))
         discount_rate = Decimal(str(item.discount_rate))
@@ -1012,59 +742,20 @@ def download_invoice_pdf(request, invoice_id):
             taxable_amount * gst_rate / Decimal("100")
         ).quantize(
             Decimal("0.01"),
-            rounding=ROUND_HALF_UP
+            rounding=ROUND_HALF_UP,
         )
 
         final_line_total = taxable_amount + line_gst
 
-        item_rows.append([
-            Paragraph(safe(item.product.name), styles["PdfCell"]),
-            Paragraph(str(item.quantity), styles["PdfRight"]),
-            Paragraph(money(item.unit_price), styles["PdfRight"]),
-            Paragraph(
-                f"{discount_rate:.2f}%<br/>{money(discount_amount)}",
-                styles["PdfRight"]
-            ),
-            Paragraph(f"{gst_rate:.2f}%", styles["PdfRight"]),
-            Paragraph(money(final_line_total), styles["PdfRight"]),
-        ])
-
-    if len(item_rows) == 1:
-        item_rows.append([
-            Paragraph("No items recorded.", styles["PdfCell"]),
-            "", "", "", "", ""
-        ])
-
-    items_table = Table(
-        item_rows,
-        colWidths=[
-            60 * mm,
-            15 * mm,
-            24 * mm,
-            30 * mm,
-            17 * mm,
-            28 * mm
-        ],
-        repeatRows=1
-    )
-
-    items_table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1D4D40")),
-        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#D9E2DD")),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [
-            colors.white,
-            colors.HexColor("#F7FAF8")
-        ]),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("ALIGN", (1, 1), (-1, -1), "RIGHT"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 10),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
-    ]))
-
-    story.append(items_table)
-    story.append(Spacer(1, 16))
+        line_items.append({
+            "product_name": item.product.name,
+            "quantity": item.quantity,
+            "unit_price": f"{Decimal(str(item.unit_price)):,.2f}",
+            "discount_rate": f"{discount_rate:.2f}",
+            "discount_amount": f"{discount_amount:,.2f}",
+            "gst_rate": f"{gst_rate:.2f}",
+            "final_line_total": f"{final_line_total:,.2f}",
+        })
 
     subtotal = Decimal(str(invoice.subtotal))
     discount_total = Decimal(str(invoice.discount_amount))
@@ -1072,156 +763,128 @@ def download_invoice_pdf(request, invoice_id):
     gst_total = Decimal(str(invoice.gst_amount))
     grand_total = Decimal(str(invoice.grand_total))
 
-    totals_rows = [
-        [
-            Paragraph("Subtotal", styles["PdfCell"]),
-            Paragraph(money(subtotal), styles["PdfRight"])
-        ],
-        [
-            Paragraph("Discount", styles["PdfCell"]),
-            Paragraph(money(discount_total), styles["PdfRight"])
-        ],
-        [
-            Paragraph("Taxable Amount", styles["PdfCell"]),
-            Paragraph(money(taxable_total), styles["PdfRight"])
-        ],
-        [
-            Paragraph("GST", styles["PdfCell"]),
-            Paragraph(money(gst_total), styles["PdfRight"])
-        ],
-        [
-            Paragraph("GRAND TOTAL", styles["PdfGrand"]),
-            Paragraph(money(grand_total), styles["PdfGrand"])
-        ],
-    ]
-
-    totals_table = Table(
-        totals_rows,
-        colWidths=[42 * mm, 38 * mm],
-        hAlign="RIGHT"
+    payment_history = invoice.payments.order_by(
+        "-payment_date", "-id"
     )
 
-    totals_table.setStyle(TableStyle([
-        ("LINEABOVE", (0, -1), (-1, -1), 1.1, colors.HexColor("#1D4D40")),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#EAF3EE")),
-        ("LEFTPADDING", (0, 0), (-1, -1), 9),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-        ("TOPPADDING", (0, 0), (-1, -1), 8),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-    ]))
+    paid_amount = sum(
+        (Decimal(str(payment.amount)) for payment in payment_history),
+        Decimal("0.00"),
+    )
 
-    story.append(totals_table)
-    story.append(Spacer(1, 10))
+    balance = grand_total - paid_amount
 
-    # Dynamically retrieve invoice items and product details.
-    invoice_items = invoice.items.select_related("product").all()
+    payment_rows = []
 
-    product_summary = []
-    for index, item in enumerate(invoice_items, start=1):
-        product_name = " ".join(str(item.product.name).split())
-        product_summary.append(
-            f"{index}. {product_name} | "
-            f"Qty: {item.quantity} | "
-            f"Line Total: INR {item.line_total:.2f}"
-        )
+    for payment in payment_history:
+        payment_rows.append({
+            "date": payment.payment_date.strftime("%d %b %Y"),
+            "amount": f"{Decimal(str(payment.amount)):,.2f}",
+            "method": payment.get_payment_method_display(),
+            "reference": payment.reference or "-",
+        })
 
-    # Generate a direct URL to the invoice detail page.
-    from django.urls import reverse
     qr_payload = request.build_absolute_uri(
-        reverse("invoice_detail", args=[invoice.id])
+        reverse("invoice_detail", args=[invoice.pk])
     )
 
-    qr_details = [
-        Paragraph(
-            "SCAN FOR INVOICE SUMMARY",
-            styles["PdfSection"],
-        ),
-        Paragraph(
-            "Scan this QR code with your phone camera or QR scanner "
-            "to read the invoice details.",
-            styles["PdfSmall"],
-        ),
-        Spacer(1, 4),
-        Paragraph(
-            f"<b>Invoice No:</b> {safe(invoice.invoice_number)}",
-            styles["PdfSmall"],
-        ),
-    ]
+    qr_image_path = None
+    pdf_buffer = BytesIO()
 
-    qr_card = Table(
-        [[
-            InvoiceQRFlowable(qr_payload, size=24 * mm),
-            qr_details,
-        ]],
-        colWidths=[38 * mm, 136 * mm],
-        hAlign="LEFT",
-    )
+    try:
+        qr = qrcode.make(qr_payload)
 
-    qr_card.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAF9")),
-        ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#D6E3DC")),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
-    ]))
+        with tempfile.NamedTemporaryFile(
+            suffix=".png",
+            delete=False,
+        ) as qr_file:
+            qr_image_path = qr_file.name
 
-    story.append(qr_card)
-    story.append(Spacer(1, 12))
+        qr.save(qr_image_path)
 
-    story.append(Paragraph(
-        "Thank you for your business.",
-        styles["PdfSection"]
-    ))
+        logo_url = ""
+        if profile and profile.logo:
+            try:
+                logo_url = profile.logo.url
+            except Exception:
+                logo_url = ""
 
-    story.append(Paragraph(
-        "This is a computer-generated invoice.",
-        styles["PdfSmall"]
-    ))
+        context = {
+            "invoice": invoice,
+            "profile": profile,
+            "business_name": business_name,
+            "business_address": profile.business_address if profile else "",
+            "business_phone": profile.phone if profile else "",
+            "business_email": request.user.email,
+            "business_gstin": profile.gstin if profile else "",
+            "logo_url": logo_url,
+            "invoice_heading": (
+                "DRAFT INVOICE"
+                if invoice.status == "DRAFT"
+                else "TAX INVOICE"
+            ),
+            "line_items": line_items,
+            "subtotal": f"{subtotal:,.2f}",
+            "discount_total": f"{discount_total:,.2f}",
+            "taxable_total": f"{taxable_total:,.2f}",
+            "gst_total": f"{gst_total:,.2f}",
+            "grand_total": f"{grand_total:,.2f}",
+            "paid_amount": f"{paid_amount:,.2f}",
+            "balance": f"{balance:,.2f}",
+            "payment_rows": payment_rows,
+            "qr_image_url": qr_image_path,
+        }
 
-    buffer = BytesIO()
-
-    def draw_footer(canvas, document):
-        canvas.saveState()
-        canvas.setStrokeColor(colors.HexColor("#D6E3DC"))
-        canvas.setLineWidth(0.5)
-        canvas.line(18 * mm, 13 * mm, A4[0] - 18 * mm, 13 * mm)
-        canvas.setFont(font_regular, 7)
-        canvas.setFillColor(colors.HexColor("#64736C"))
-        canvas.drawString(18 * mm, 8 * mm, business_name[:80])
-        canvas.drawRightString(
-            A4[0] - 18 * mm,
-            8 * mm,
-            f"Page {document.page}"
+        html = render_to_string(
+            "accounts/invoice_pdf.html",
+            context,
+            request=request,
         )
-        canvas.restoreState()
 
-    document = SimpleDocTemplate(
-        buffer,
-        pagesize=A4,
-        rightMargin=18 * mm,
-        leftMargin=18 * mm,
-        topMargin=15 * mm,
-        bottomMargin=20 * mm,
-        title=f"Invoice {invoice.invoice_number}",
-        author=business_name
-    )
+        def link_callback(uri, rel):
+            if not uri:
+                return uri
 
-    document.build(
-        story,
-        onFirstPage=draw_footer,
-        onLaterPages=draw_footer
-    )
+            if os.path.isabs(uri) and os.path.exists(uri):
+                return uri
 
-    response = HttpResponse(
-        buffer.getvalue(),
-        content_type="application/pdf"
-    )
+            media_url = settings.MEDIA_URL
+            if uri.startswith(media_url):
+                relative_path = uri[len(media_url):].lstrip("/\\")
+                local_path = os.path.join(
+                    str(settings.MEDIA_ROOT),
+                    relative_path,
+                )
+                if os.path.exists(local_path):
+                    return local_path
 
-    response["Content-Disposition"] = (
-        f'attachment; filename="{invoice.invoice_number}.pdf"'
-    )
+            return uri
 
-    buffer.close()
-    return response
+        pdf_result = pisa.CreatePDF(
+            html,
+            dest=pdf_buffer,
+            link_callback=link_callback,
+            encoding="UTF-8",
+        )
+
+        if pdf_result.err:
+            raise RuntimeError(
+                "HTML-to-PDF conversion failed."
+            )
+
+        response = HttpResponse(
+            pdf_buffer.getvalue(),
+            content_type="application/pdf",
+        )
+
+        response["Content-Disposition"] = (
+            f'attachment; filename="{invoice.invoice_number}.pdf"'
+        )
+
+        return response
+
+    finally:
+        pdf_buffer.close()
+
+        if qr_image_path and os.path.exists(qr_image_path):
+            os.remove(qr_image_path)

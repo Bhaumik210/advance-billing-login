@@ -163,6 +163,7 @@ def admin_reports(request):
     status_counts = {
         "PAID": invoices.filter(status="PAID").count(),
         "UNPAID": invoices.filter(status="UNPAID").count(),
+        "PARTIAL": invoices.filter(status="PARTIAL").count(),
         "DRAFT": invoices.filter(status="DRAFT").count(),
         "CANCELLED": invoices.filter(status="CANCELLED").count(),
     }

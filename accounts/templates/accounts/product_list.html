@@ -1,113 +1,182 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Products | Advance Billing</title>
+<title>Products | Advance Billing System</title>
+
+<link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css' %}?v=20261203">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f8f6;color:#18352b;font-family:Arial,sans-serif}
-.nav{min-height:76px;background:#fff;border-bottom:1px solid #e5eee9;display:flex;align-items:center;justify-content:space-between;padding:12px 6%;gap:15px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
-.logo{width:42px;height:42px;background:#087b52;color:#fff;border-radius:12px;display:grid;place-items:center;font-size:22px}
-.brand small{display:block;font-size:11px;color:#82958b;font-weight:500;margin-top:4px}
-.add{background:#087b52;color:white;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;font-size:13px}
-.add:hover{background:#066642}
-.container{max-width:1250px;width:92%;margin:38px auto}
-.header{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
-.eyebrow{color:#087b52;text-transform:uppercase;font-size:11px;letter-spacing:1.5px;font-weight:800;margin-bottom:9px}
-h1{font-size:30px;margin:0;color:#173b2d}
-.desc{color:#829188;font-size:14px;margin:8px 0 0}
-.search{background:white;border:1px solid #e5eee9;border-radius:15px;padding:17px;margin-bottom:20px}
-.search form{display:flex;gap:10px}
-.search input{flex:1;min-width:0;padding:13px 15px;border:1px solid #dce8e1;border-radius:9px;font-size:14px;outline:none}
-.search input:focus{border-color:#159568;box-shadow:0 0 0 3px #15956818}
-.search button,.clear{border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer}
-.search button{background:#087b52;color:#fff}
-.clear{background:#eff5f1;color:#426153;display:inline-flex;align-items:center}
-.search-info{font-size:13px;color:#65796e;margin:0 0 15px}
-.table-card{background:white;border:1px solid #e5eee9;border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #173b2908}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th{text-align:left;background:#f5f9f6;color:#667b70;font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:16px 18px}
-td{padding:17px 18px;border-top:1px solid #edf2ee;font-size:13px;color:#52675b}
-.product-name{font-weight:750;color:#203e30}
-.category{background:#edf7f1;color:#087b52;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
-.price{font-weight:750;color:#173b2d}
-.stock-low{background:#fff1e8;color:#b85b24;padding:6px 10px;border-radius:20px;font-weight:700}
-.stock-ok{background:#e9f8ef;color:#167044;padding:6px 10px;border-radius:20px;font-weight:700}
-.description{max-width:210px}
-.edit,.delete{display:inline-block;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
-.edit{background:#edf7f1;color:#087b52;border:1px solid #d5ebdd}
-.delete{background:#fff0f0;color:#c62828;border:1px solid #f2c4c4}
-.delete-form{display:inline;margin-left:5px}
-.empty{text-align:center;padding:55px 20px;color:#829188;font-size:14px}
-.empty-icon{font-size:35px;margin-bottom:12px;color:#087b52}
-.pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:24px 0 10px}
-.page-link{padding:9px 13px;border:1px solid #dce8e1;border-radius:8px;text-decoration:none;color:#426153;font-size:12px;background:white}
-.page-current{background:#087b52;color:white;border-color:#087b52}
-.page-info{text-align:center;color:#899990;font-size:12px}
-.footer{text-align:center;color:#9aa9a1;font-size:12px;margin:32px}
-@media(max-width:650px){.nav{padding:12px 4%}.brand{font-size:15px}.container{margin:25px auto}.header{align-items:start;flex-direction:column;gap:15px}h1{font-size:25px}.search form{flex-wrap:wrap}.search input{flex-basis:100%}.search button,.clear{justify-content:center;flex:1}.add{font-size:12px;padding:10px 12px}}
+.product-page{width:calc(100% - 48px);max-width:1500px;margin:0 auto 35px;padding:10px 0 30px;color:#f4efff}
+.product-topbar{min-height:72px;margin:18px 24px 28px;padding:13px 22px;border:1px solid rgba(186,156,255,.16);border-radius:16px;background:rgba(25,18,43,.82);display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 12px 35px #0003;backdrop-filter:blur(16px)}
+.product-brand{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;font-weight:800}
+.product-brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#c084fc,#7c3aed);color:#1b1030;font-weight:900}
+.product-brand small{display:block;margin-top:4px;color:#9d91b8;font-size:9px;font-weight:600;letter-spacing:1.2px}
+.product-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border:1px solid #b69aff44;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:800;transition:.2s}
+.product-add:hover{transform:translateY(-2px);box-shadow:0 8px 24px #8b5cf644}
+.product-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 22px}
+.product-eyebrow{margin-bottom:9px;color:#b69aff;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.product-heading h1{margin:0;color:#f4efff;font-size:29px;font-weight:800;letter-spacing:-.7px}
+.product-heading p{margin:8px 0 0;color:#a99fbd;font-size:13px}
+.product-search{margin-bottom:18px;padding:17px;border:1px solid rgba(186,156,255,.15);border-radius:15px;background:linear-gradient(145deg,#19142a,#12101f);box-shadow:0 12px 30px #0002}
+.product-search form{display:flex;gap:10px}
+.product-search input{flex:1;min-width:0;padding:13px 15px;border:1px solid #413456;border-radius:10px;outline:none;background:#0e0b19;color:#f4efff;font-size:13px}
+.product-search input::placeholder{color:#817793}
+.product-search input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa20}
+.product-search button,.product-clear{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid #a78bfa35;border-radius:10px;background:#8b5cf6;color:#fff;text-decoration:none;font-size:12px;font-weight:800;cursor:pointer}
+.product-clear{background:#211a32;color:#c9b9ec}
+.product-search button:hover,.product-clear:hover{filter:brightness(1.15)}
+.product-search-info{margin:0 0 14px;color:#a99fbd;font-size:12px}
+.product-search-info strong{color:#e5d9ff}
+.product-table-card{overflow:hidden;border:1px solid rgba(186,156,255,.16);border-radius:16px;background:linear-gradient(145deg,#19142a,#11101e);box-shadow:0 15px 40px #0003}
+.product-table-scroll{overflow-x:auto}
+.product-table{width:100%;min-width:850px;border-collapse:collapse}
+.product-table th{padding:15px 17px;background:#211a32;color:#a99bbf;text-align:left;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.product-table td{padding:16px 17px;border-top:1px solid rgba(186,156,255,.09);color:#c8bfd8;font-size:12px;vertical-align:middle}
+.product-table tbody tr{transition:background .2s}
+.product-table tbody tr:hover{background:#a78bfa0b}
+.product-name{color:#f4efff!important;font-weight:750}
+.product-category{display:inline-flex;padding:6px 10px;border:1px solid #a78bfa30;border-radius:20px;background:#8b5cf61c;color:#cbb7ff;font-size:10px;font-weight:750}
+.product-price{color:#e1d2ff!important;font-weight:800;white-space:nowrap}
+.product-stock{display:inline-flex;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+.product-stock-low{border:1px solid #fb923c35;background:#f9731618;color:#fdba74}
+.product-stock-ok{border:1px solid #34d39930;background:#10b98116;color:#6ee7b7}
+.product-description{max-width:220px;color:#a99fbd!important;line-height:1.5}
+.product-edit,.product-delete{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border-radius:8px;font-size:11px;font-weight:750;text-decoration:none;cursor:pointer;white-space:nowrap}
+.product-edit{border:1px solid #a78bfa35;background:#8b5cf61a;color:#cbb7ff}
+.product-edit:hover{background:#8b5cf633;color:#fff}
+.product-delete{border:1px solid #fb718535;background:#ef444418;color:#fda4af}
+.product-delete:hover{background:#ef44442b;color:#fff}
+.product-delete-form{display:inline;margin-left:5px}
+.product-empty{text-align:center;padding:65px 20px;color:#a99fbd;font-size:13px}
+.product-empty-icon{width:55px;height:55px;margin:0 auto 15px;display:grid;place-items:center;border:1px solid #a78bfa35;border-radius:17px;background:#8b5cf61c;color:#c4a7ff;font-size:24px}
+.product-pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:23px 0 10px}
+.product-page-link{padding:9px 13px;border:1px solid #403451;border-radius:8px;background:#19142a;color:#c8bfd8;text-decoration:none;font-size:11px}
+.product-page-link:hover{border-color:#a78bfa;color:#fff}
+.product-page-current{border-color:#8b5cf6;background:#8b5cf6;color:#fff}
+.product-page-info{text-align:center;color:#8e83a4;font-size:11px}
+.product-footer{text-align:center;margin:30px 0 5px;color:#766b89;font-size:10px;letter-spacing:.5px}
+@media(max-width:850px){.product-topbar{margin:12px 12px 22px}.product-page{width:calc(100% - 24px)}}
+@media(max-width:600px){.product-topbar{padding:11px 13px}.product-brand{font-size:13px}.product-brand-mark{width:35px;height:35px}.product-add{padding:10px 12px;font-size:11px}.product-heading h1{font-size:25px}.product-search form{flex-wrap:wrap}.product-search input{flex-basis:100%}.product-search button,.product-clear{flex:1}.product-table th,.product-table td{padding:13px}}
 </style>
 </head>
-<body>
-<header class="nav">
-<div class="brand"><div class="logo">P</div><div>Advance Billing<small>SMART BILLING & QR MANAGEMENT</small></div></div>
-<a href="{% url 'add_product' %}" class="add">Add Product</a>
+
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
+
+<header class="product-topbar">
+    <div class="product-brand">
+        <span class="product-brand-mark">AB</span>
+        <span>Advance Billing<small>BUSINESS WORKSPACE</small></span>
+    </div>
+    <a href="{% url 'add_product' %}" class="product-add"><span>+</span> Add Product</a>
 </header>
-<main class="container">
-<section class="header"><div><div class="eyebrow">Inventory management</div><h1>Products</h1><p class="desc">View, search and manage your product records.</p></div></section>
-<section class="search">
-<form method="GET" action="{% url 'product_list' %}">
-<input type="text" name="search" value="{{ search_query }}" placeholder="Search by product name, category or description" aria-label="Search products">
-<button type="submit">Search Products</button>
-{% if search_query %}<a href="{% url 'product_list' %}" class="clear">Clear search</a>{% endif %}
-</form>
-</section>
-{% if search_query %}<div class="search-info">Search results for: <strong>{{ search_query }}</strong></div>{% endif %}
-<section class="table-card">
-{% if page_obj.object_list %}
-<div class="table-scroll"><table>
-<thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>GST Rate</th><th>Description</th><th>Actions</th></tr></thead>
-<tbody>
-{% for product in page_obj %}
-<tr>
-<td class="product-name">{{ product.name }}</td>
-<td><span class="category">{{ product.category }}</span></td>
-<td class="price">INR {{ product.price }}</td>
-<td>{% if product.stock <= 5 %}<span class="stock-low">{{ product.stock }} ? Low</span>{% else %}<span class="stock-ok">{{ product.stock }}</span>{% endif %}</td>
-<td>{{ product.gst_rate }}%</td>
-<td class="description">{{ product.description|default:"-" }}</td>
-<td><a href="{% url 'edit_product' product.id %}" class="edit">Edit</a>
-<form method="POST" action="{% url 'delete_product' product.id %}" class="delete-form" onsubmit="return confirm('Are you sure you want to delete this product?');">
-{% csrf_token %}<button type="submit" class="delete">Delete</button></form></td>
-</tr>
-{% endfor %}
-</tbody></table></div>
-{% else %}
-<div class="empty"><div class="empty-icon">P</div>{% if search_query %}No products found for "<strong>{{ search_query }}</strong>".{% else %}No products found. Add your first product to get started.{% endif %}</div>
-{% endif %}
-</section>
-{% if page_obj.paginator.num_pages > 1 %}
-<nav class="pagination" aria-label="Product pagination">
-{% if page_obj.has_previous %}
-<a href="?search={{ search_query|urlencode }}&amp;page=1" class="page-link">First</a>
-<a href="?search={{ search_query|urlencode }}&amp;page={{ page_obj.previous_page_number }}" class="page-link">Previous</a>
-{% endif %}
-{% for page_number in page_obj.paginator.page_range %}
-{% if page_number == page_obj.number %}<span class="page-link page-current" aria-current="page">{{ page_number }}</span>
-{% else %}<a href="?search={{ search_query|urlencode }}&amp;page={{ page_number }}" class="page-link">{{ page_number }}</a>{% endif %}
-{% endfor %}
-{% if page_obj.has_next %}
-<a href="?search={{ search_query|urlencode }}&amp;page={{ page_obj.next_page_number }}" class="page-link">Next</a>
-<a href="?search={{ search_query|urlencode }}&amp;page={{ page_obj.paginator.num_pages }}" class="page-link">Last</a>
-{% endif %}
-</nav>
-<div class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div>
-{% endif %}
-<footer class="footer">Advance Billing System with QR</footer>
+
+<main class="product-page">
+    <section class="product-heading">
+        <div>
+            <div class="product-eyebrow">Inventory Management</div>
+            <h1>Products</h1>
+            <p>View, search and manage your product records.</p>
+        </div>
+    </section>
+
+    <section class="product-search">
+        <form method="GET" action="{% url 'product_list' %}">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Search by product name, category or description" aria-label="Search products">
+            <button type="submit">Search Products</button>
+            {% if search_query %}
+            <a href="{% url 'product_list' %}" class="product-clear">Clear Search</a>
+            {% endif %}
+        </form>
+    </section>
+
+    {% if search_query %}
+    <div class="product-search-info">Search results for: <strong>{{ search_query }}</strong></div>
+    {% endif %}
+
+    <section class="product-table-card">
+        {% if page_obj.object_list %}
+        <div class="product-table-scroll">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>GST Rate</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in page_obj %}
+                    <tr>
+                        <td class="product-name">{{ product.name }}</td>
+                        <td><span class="product-category">{{ product.category }}</span></td>
+                        <td class="product-price">INR {{ product.price }}</td>
+                        <td>
+                            {% if product.stock <= 5 %}
+                            <span class="product-stock product-stock-low">{{ product.stock }} · Low Stock</span>
+                            {% else %}
+                            <span class="product-stock product-stock-ok">{{ product.stock }} · In Stock</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ product.gst_rate }}%</td>
+                        <td class="product-description">{{ product.description|default:"-" }}</td>
+                        <td>
+                            <a href="{% url 'edit_product' product.id %}" class="product-edit">Edit</a>
+                            <form method="POST" action="{% url 'delete_product' product.id %}" class="product-delete-form" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                {% csrf_token %}
+                                <button type="submit" class="product-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="product-empty">
+            <div class="product-empty-icon">▦</div>
+            {% if search_query %}
+            No products found for "<strong>{{ search_query }}</strong>".
+            {% else %}
+            No products found. Add your first product to get started.
+            {% endif %}
+        </div>
+        {% endif %}
+    </section>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="product-pagination" aria-label="Product pagination">
+        {% if page_obj.has_previous %}
+        <a href="?search={{ search_query|urlencode }}&amp;page=1" class="product-page-link">First</a>
+        <a href="?search={{ search_query|urlencode }}&amp;page={{ page_obj.previous_page_number }}" class="product-page-link">Previous</a>
+        {% endif %}
+
+        {% for page_number in page_obj.paginator.page_range %}
+            {% if page_number == page_obj.number %}
+            <span class="product-page-link product-page-current" aria-current="page">{{ page_number }}</span>
+            {% else %}
+            <a href="?search={{ search_query|urlencode }}&amp;page={{ page_number }}" class="product-page-link">{{ page_number }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?search={{ search_query|urlencode }}&amp;page={{ page_obj.next_page_number }}" class="product-page-link">Next</a>
+        <a href="?search={{ search_query|urlencode }}&amp;page={{ page_obj.paginator.num_pages }}" class="product-page-link">Last</a>
+        {% endif %}
+    </nav>
+    <div class="product-page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div>
+    {% endif %}
+
+    <footer class="product-footer">ADVANCE BILLING SYSTEM · INVENTORY WORKSPACE</footer>
 </main>
 </body>
 </html>

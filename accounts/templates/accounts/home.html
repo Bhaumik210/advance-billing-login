@@ -1,0 +1,512 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4338ca">
+<meta name="description" content="Advance Billing - Smart billing, inventory and business management in one place.">
+<title>Advance Billing | Smart Business Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<style id="TRAIL_HOME_VIOLET">
+:root{--indigo:#a78bfa;--indigo-dark:#8b5cf6;--indigo-light:#211a38;--ink:#f2efff;--muted:#aaa2c1;--line:rgba(196,181,253,.15);--paper:#17142a;--soft:#0c0a16}
+html{scroll-padding-top:95px}
+body{background:#090812!important;color:var(--ink)!important}
+.site-header{background:rgba(12,10,22,.94)!important;border-bottom:1px solid var(--line)!important}
+.brand-name{color:#f2efff!important}.brand-name span{color:#c4b5fd!important}.brand-caption{color:#9d95b8!important}
+.brand-logo{background:#17142a!important}
+.brand-fallback{background:linear-gradient(145deg,#c084fc,#6366f1)!important}
+.nav-links>a,.nav-dropdown summary,.nav-login{color:#c2bad8!important}
+.nav-links>a:hover,.nav-dropdown summary:hover{color:#c4b5fd!important}
+.dropdown-menu{background:#17142a!important;border-color:var(--line)!important;box-shadow:0 20px 50px #0008!important}
+.dropdown-menu a{color:#c2bad8!important}.dropdown-menu a:hover{background:#292044!important;color:#e9d5ff!important}
+.dropdown-heading{color:#c4b5fd!important}
+.nav-cta,.btn-primary{background:linear-gradient(120deg,#c084fc,#8b5cf6 60%,#6366f1)!important;color:#fff!important;box-shadow:0 8px 22px #8b5cf633!important}
+.nav-cta:hover,.btn-primary:hover{background:linear-gradient(120deg,#d8b4fe,#8b5cf6)!important}
+.menu-toggle{background:#17142a!important;color:#f2efff!important;border-color:var(--line)!important}
+.hero{background:radial-gradient(ellipse at 82% 22%,rgba(124,90,220,.2),transparent 38%),radial-gradient(ellipse at 5% 85%,rgba(99,102,241,.12),transparent 35%),#0c0a16!important}
+.hero:before{border-color:#a78bfa25!important}
+.eyebrow{background:#211a38!important;color:#d8b4fe!important;border-color:#a78bfa30!important}
+.hero h1{color:#f5f1ff!important}.hero h1 span{color:#c4b5fd!important}
+.hero-copy{color:#aaa2c1!important}
+.btn-secondary{background:#17142a!important;border-color:var(--line)!important;color:#e3dcf5!important}
+.btn-secondary:hover{background:#211a38!important;border-color:#a78bfa!important}
+.hero-note{color:#a49bbd!important}.hero-note i{color:#6ee7b7!important}
+.dashboard-window{background:#17142a!important;border-color:var(--line)!important;box-shadow:0 28px 75px #0008!important}
+.window-top{border-color:var(--line)!important}.window-dots i{background:#625878!important}
+.window-label{color:#b8aecf!important}.window-profile{background:#292044!important;color:#d8b4fe!important}
+.dash-heading h3{color:#f2efff!important}.dash-heading p,.stat-title,.chart-subtitle{color:#a49bbd!important}
+.dash-period{background:#211a38!important;border-color:var(--line)!important;color:#d2c8e8!important}
+.stat-card,.chart-card{background:#100e1d!important;border-color:var(--line)!important}
+.stat-icon{background:#292044!important;color:#c4b5fd!important}
+.stat-trend{color:#6ee7b7!important}.stat-value,.chart-title{color:#f2efff!important}
+.chart-bars span{background:linear-gradient(180deg,#c084fc,#6366f1)!important}
+.float-chip{background:#211a38!important;border-color:var(--line)!important;box-shadow:0 12px 35px #0007!important}
+.float-chip strong{color:#f2efff!important}.float-chip small{color:#aaa2c1!important}
+.float-icon{background:#12352d!important;color:#6ee7b7!important}
+.trust-strip{background:#100e1d!important;border-color:var(--line)!important}
+.trust-item{color:#b7aecb!important}.trust-item i{color:#c4b5fd!important}
+.section{background:#090812!important}
+.section-heading h2,.about-copy h2{color:#f2efff!important}
+.section-heading p,.about-copy p{color:#aaa2c1!important}
+.section-kicker{color:#c4b5fd!important}
+.feature-card{background:#17142a!important;border-color:var(--line)!important}
+.feature-card:hover{border-color:#a78bfa70!important;box-shadow:0 18px 42px #0006!important}
+.feature-icon{background:#292044!important;color:#c4b5fd!important}
+.feature-card h3{color:#f2efff!important}.feature-card p{color:#aaa2c1!important}
+.feature-link{color:#c4b5fd!important}
+.about-section{background:#100e1d!important}
+.about-visual{background:radial-gradient(circle at 50% 50%,#6d45b8,#292044 72%,#17142a)!important}
+.about-emblem{background:#ffffff12!important;border-color:#ffffff35!important}
+.benefit{color:#ded6ed!important}.benefit i{background:#12352d!important;color:#6ee7b7!important}
+.cta-panel{background:linear-gradient(115deg,#30204f,#6d45b8 62%,#5144a5)!important}
+.cta-copy p{color:#e3d7f8!important}
+.cta-button{background:#f2eaff!important;color:#4c347c!important}
+.site-footer{background:#07060d!important;border-top:1px solid var(--line)!important}
+.footer-brand .brand-name{color:#f2efff!important}
+.footer-brand .brand-caption{color:#9d95b8!important}
+.footer-about,.footer-col a{color:#aaa2c1!important}
+.footer-col h4{color:#f2efff!important}
+.footer-col a:hover{color:#d8b4fe!important}
+.footer-bottom{border-color:var(--line)!important;color:#9188a9!important}
+.footer-bottom a{color:#d8b4fe!important}
+:focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+@media(max-width:760px){
+.nav-links{background:#100e1d!important;border-color:var(--line)!important;box-shadow:0 18px 30px #0008!important}
+.dropdown-menu{background:#17142a!important}
+}
+@media(max-width:480px){
+.hero h1{color:#f5f1ff!important}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* HOMEPAGE VIOLET OVERRIDE FIX */
+body:has(.site-header){background:#090812!important;color:#f2efff!important}
+.site-header .nav-links a,.site-header .nav-dropdown summary{color:#c2bad8!important}
+.site-header .nav-links a:hover,.site-header .nav-dropdown summary:hover{color:#c4b5fd!important}
+.site-header .nav-cta,.hero .btn-primary{background:linear-gradient(120deg,#c084fc,#8b5cf6 60%,#6366f1)!important;color:#fff!important;box-shadow:0 8px 22px #8b5cf633!important}
+.site-header .nav-cta:hover,.hero .btn-primary:hover{background:linear-gradient(120deg,#d8b4fe,#8b5cf6)!important}
+.site-header .dropdown-menu{background:#17142a!important;border-color:rgba(196,181,253,.15)!important}
+.site-header .dropdown-menu a:hover{background:#292044!important;color:#e9d5ff!important}
+.site-footer{background:#07060d!important;color:#f2efff!important}
+
+/* TRAIL_HOME_LAYOUT_REPAIR */
+*{box-sizing:border-box}
+.site-header{position:sticky;top:0;z-index:1000;width:100%;backdrop-filter:blur(16px)}
+.site-header .navbar{width:min(1180px,92%);min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:26px}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-links>a,.nav-dropdown summary,.nav-login{text-decoration:none;white-space:nowrap}
+.nav-dropdown{position:relative}
+.nav-dropdown summary{cursor:pointer;list-style:none}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.dropdown-menu{position:absolute;top:calc(100% + 14px);left:0;min-width:210px;padding:10px;border:1px solid var(--line);border-radius:14px;display:none;z-index:1100}
+.nav-dropdown[open] .dropdown-menu{display:grid;gap:4px}
+.dropdown-menu a{display:block;padding:10px 12px;border-radius:9px;text-decoration:none}
+.nav-cta,.btn-primary,.btn-secondary,.cta-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:12px;padding:13px 20px;font-weight:700;transition:transform .2s,background .2s}
+.nav-cta:hover,.btn-primary:hover,.btn-secondary:hover,.cta-button:hover{transform:translateY(-2px)}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.hero{position:relative;overflow:hidden;padding:90px 0 100px;min-height:590px}
+.hero-grid{width:min(1180px,92%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:65px}
+.hero-content{position:relative;z-index:2;max-width:570px}
+.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.1;letter-spacing:-2px;margin:20px 0}
+.hero-copy{font-size:17px;line-height:1.8;max-width:540px}
+.eyebrow{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.7px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hero-note{display:flex;align-items:center;gap:9px;margin-top:24px;font-size:13px}
+.dashboard-scene{position:relative;min-width:0;padding:15px}
+.dashboard-window{position:relative;width:100%;max-width:570px;margin:auto;border:1px solid;border-radius:20px;overflow:hidden}
+.window-top{height:52px;padding:0 17px;display:flex;align-items:center;gap:14px;border-bottom:1px solid}
+.window-dots{display:flex;gap:6px}
+.window-dots i{width:9px;height:9px;border-radius:50%}
+.window-label{font-size:10px;letter-spacing:1px;font-weight:700}
+.window-profile{margin-left:auto;padding:7px 11px;border-radius:20px;font-size:10px}
+.dash-content{padding:22px}
+.dash-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.dash-heading h3{font-size:18px;margin:0 0 5px}
+.dash-heading p{font-size:11px;margin:0}
+.dash-period{padding:8px 10px;border:1px solid;border-radius:8px;font-size:10px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat-card{padding:15px;border:1px solid;border-radius:12px;min-width:0}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px}
+.stat-trend{font-size:9px}
+.stat-value{font-size:17px;font-weight:800;margin-top:13px}
+.stat-title{font-size:10px;margin-top:4px}
+.chart-card{margin-top:14px;padding:16px;border:1px solid;border-radius:12px}
+.chart-title{font-size:13px;font-weight:700}
+.chart-subtitle{font-size:10px;margin-top:5px}
+.chart-bars{height:65px;display:flex;align-items:flex-end;gap:9px;margin-top:15px}
+.chart-bars span{flex:1;border-radius:5px 5px 2px 2px;min-height:12px}
+.chart-bars span:nth-child(1){height:35%}.chart-bars span:nth-child(2){height:55%}.chart-bars span:nth-child(3){height:43%}.chart-bars span:nth-child(4){height:72%}.chart-bars span:nth-child(5){height:50%}.chart-bars span:nth-child(6){height:85%}.chart-bars span:nth-child(7){height:65%}.chart-bars span:nth-child(8){height:95%}.chart-bars span:nth-child(9){height:76%}
+.float-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid;border-radius:13px}
+.float-chip.one{left:-12px;bottom:65px}.float-chip.two{right:-15px;top:65px}
+.float-chip strong,.float-chip small{display:block}.float-chip strong{font-size:11px}.float-chip small{font-size:9px;margin-top:4px}
+.float-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.trust-strip{padding:23px 0;border-top:1px solid;border-bottom:1px solid}
+.trust-inner{width:min(1180px,92%);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600}
+.section{padding:90px 0}
+.section>.container,.section .container,.cta-section .container,.site-footer>.container{width:min(1180px,92%);margin:auto}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 42px}
+.section-heading h2,.about-copy h2{font-size:clamp(29px,4vw,42px);line-height:1.2;letter-spacing:-1px;margin:12px 0}
+.section-heading p,.about-copy p{line-height:1.8;font-size:15px}
+.section-kicker{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feature-card{padding:26px;border:1px solid;border-radius:17px;transition:transform .2s,border-color .2s}
+.feature-card:hover{transform:translateY(-5px)}
+.feature-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:19px;margin-bottom:20px}
+.feature-card h3{font-size:17px;margin:0 0 10px}
+.feature-card p{font-size:13px;line-height:1.75;min-height:46px}
+.feature-link{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700;text-decoration:none}
+.about-section{padding:90px 0}
+.about-grid{width:min(1100px,92%);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+.about-visual{min-height:330px;border-radius:24px;display:grid;place-items:center}
+.about-emblem{width:150px;height:150px;border:1px solid;border-radius:35px;display:grid;place-items:center;font-size:65px}
+.benefit-list{display:grid;gap:15px;margin-top:24px}
+.benefit{display:flex;align-items:center;gap:12px;font-size:13px}
+.benefit i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center}
+.cta-section{padding:20px 0 90px}
+.cta-panel{padding:50px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.cta-copy h2{font-size:clamp(26px,4vw,38px);margin:0 0 12px}
+.cta-copy p{font-size:14px;line-height:1.7}
+.cta-button{flex-shrink:0}
+.site-footer{padding:65px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;padding-bottom:40px}
+.footer-brand .brand-name{font-size:19px}
+.footer-about{font-size:12px;line-height:1.8;max-width:270px;margin-top:15px}
+.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer-col h4{font-size:13px;margin:0 0 5px}
+.footer-col a{font-size:12px;text-decoration:none}
+.footer-bottom{border-top:1px solid;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px}
+@media(max-width:1000px){
+.site-header .navbar{gap:14px}.nav-links{gap:14px}.nav-actions{gap:10px}
+.hero-grid{gap:30px}.float-chip.one{left:-5px}.float-chip.two{right:-5px}
+.features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+.site-header .navbar{min-height:68px;flex-wrap:wrap;position:relative}
+.menu-toggle{display:inline-flex;margin-left:auto}
+.nav-actions{margin-left:0}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;padding:18px;flex-direction:column;align-items:stretch;gap:5px;border:1px solid;border-radius:14px}
+.nav-links.active,.nav-links.show{display:flex}
+.nav-links>a,.nav-dropdown summary{display:block;padding:11px}
+.nav-dropdown .dropdown-menu{position:static;width:100%;margin-top:5px;box-shadow:none}
+.hero{padding:65px 0 75px}
+.hero-grid{grid-template-columns:1fr;gap:45px}
+.hero-content{max-width:100%}.hero h1{font-size:clamp(36px,9vw,52px)}
+.dashboard-scene{width:100%;max-width:570px;margin:auto}
+.trust-inner{justify-content:center}
+.trust-item{width:calc(50% - 12px)}
+.section,.about-section{padding:65px 0}
+.about-grid{grid-template-columns:1fr;gap:35px}
+.about-visual{min-height:250px}
+.cta-panel{padding:32px;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+.site-header .navbar{width:94%}.nav-actions{gap:8px}.nav-login{font-size:12px}
+.nav-cta{padding:10px 12px;font-size:11px}
+.hero-grid,.trust-inner,.section>.container,.section .container,.cta-section .container,.site-footer>.container{width:92%}
+.hero-buttons{flex-direction:column;align-items:stretch}
+.hero-buttons a{width:100%}
+.dashboard-scene{padding:5px}
+.dash-content{padding:13px}
+.stat-card{padding:11px}
+.stat-value{font-size:14px}
+.float-chip{padding:9px}.float-chip.one{left:-3px;bottom:45px}.float-chip.two{right:-3px;top:45px}
+.float-chip strong{font-size:9px}.float-chip small{font-size:8px}
+.trust-item{font-size:10px}
+.features-grid{grid-template-columns:1fr}
+.feature-card{padding:22px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+.footer-grid>div:first-child{grid-column:1/-1}
+.cta-panel{padding:25px}
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+ <div class="container navbar">
+  <a href="{% url 'home' %}" class="brand" aria-label="Advance Billing home">
+   <img class="brand-logo" src="{% static 'accounts/images/logo.png' %}" alt="Advance Billing logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+   <span class="brand-fallback" style="display:none"><i class="fa-solid fa-receipt"></i></span>
+   <span class="brand-name">Advance<span>Billing</span><small class="brand-caption">SMART BUSINESS PLATFORM</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+   <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <nav class="nav-links" id="mainNav">
+   <a href="{% url 'home' %}">Home</a>
+   <a href="{% url 'home' %}#features">Features</a>
+   <a href="{% url 'home' %}#about">About</a>
+   <a href="{% url 'home' %}#contact">Contact</a>
+
+   <details class="nav-dropdown">
+    <summary>Account <i class="fa-solid fa-chevron-down"></i></summary>
+    <div class="dropdown-menu">
+     <span class="dropdown-heading">Distributor</span>
+     <a href="{% url 'distributor_login' %}">Distributor Login</a>
+     <a href="{% url 'distributor_register' %}">Distributor Registration</a>
+     <a href="{% url 'forgot_password' %}">Forgot Password</a>
+     <span class="dropdown-heading">Administrator</span>
+     <a href="{% url 'admin_login' %}">Admin Login</a>
+     <a href="{% url 'admin_register' %}">Admin Registration</a>
+     <a href="{% url 'admin_forgot_password' %}">Admin Forgot Password</a>
+    </div>
+   </details>
+
+   <details class="nav-dropdown">
+    <summary>Workspace <i class="fa-solid fa-chevron-down"></i></summary>
+    <div class="dropdown-menu">
+     <a href="{% url 'dashboard' %}">Dashboard</a>
+     <a href="{% url 'product_list' %}">Products</a>
+     <a href="{% url 'add_product' %}">Add Product</a>
+     <a href="{% url 'customer_list' %}">Customers</a>
+     <a href="{% url 'add_customer' %}">Add Customer</a>
+     <a href="{% url 'create_invoice' %}">Create Invoice</a>
+     <a href="{% url 'invoice_list' %}">Invoice List</a>
+     <a href="{% url 'distributor_profile' %}">My Profile</a>
+     <a href="{% url 'edit_distributor_profile' %}">Edit Profile</a>
+    </div>
+   </details>
+  </nav>
+
+  <div class="nav-actions">
+   <a class="nav-login" href="{% url 'distributor_login' %}">Sign in</a>
+   <a class="nav-cta" href="{% url 'distributor_register' %}">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+
+   <h1>Run Your Business.<br><span>Not the Paperwork.</span></h1>
+   <p class="hero-copy">Take control of your daily operations with one smart platform. Manage products, customers and invoices with a smoother, more organized billing experience.</p>
+   <div class="hero-buttons">
+    <a href="{% url 'distributor_register' %}" class="btn-primary">Create Your Account <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="{% url 'home' %}#features" class="btn-secondary"><i class="fa-solid fa-grid-2"></i> Explore Features</a>
+   </div>
+   <div class="hero-note"><i class="fa-solid fa-circle-check"></i> Organized billing Â· Easy access Â· Smarter workflow</div>
+  </div>
+
+  <div class="dashboard-scene reveal">
+   <div class="dashboard-window">
+    <div class="window-top">
+     <div class="window-dots"><i></i><i></i><i></i></div>
+     <span class="window-label">ADVANCE BILLING / OVERVIEW</span>
+     <span class="window-profile"><i class="fa-solid fa-user"></i></span>
+    </div>
+    <div class="dash-content">
+     <div class="dash-heading">
+      <div><h3>Business Overview</h3><p>Your workspace at a glance</p></div>
+      <span class="dash-period">Overview <i class="fa-solid fa-chevron-down"></i></span>
+     </div>
+     <div class="stat-grid">
+      <div class="stat-card">
+       <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-box"></i></span><span class="stat-trend">Organized</span></div>
+       <div class="stat-value">Products</div><div class="stat-title">Inventory management</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-users"></i></span><span class="stat-trend">Managed</span></div>
+       <div class="stat-value">Customers</div><div class="stat-title">Customer records</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-file-invoice"></i></span><span class="stat-trend">Ready</span></div>
+       <div class="stat-value">Invoices</div><div class="stat-title">Billing records</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-chart-line"></i></span><span class="stat-trend">Insights</span></div>
+       <div class="stat-value">Reports</div><div class="stat-title">Business overview</div>
+      </div>
+     </div>
+     <div class="chart-card">
+      <div class="chart-title">A more organized workflow</div>
+      <div class="chart-subtitle">Your essential business tools, together</div>
+      <div class="chart-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+     </div>
+    </div>
+   </div>
+   <div class="float-chip one"><span class="float-icon"><i class="fa-solid fa-file-circle-check"></i></span><span><strong>Invoice Management</strong><small>Keep billing organized</small></span></div>
+   <div class="float-chip two"><span class="float-icon"><i class="fa-solid fa-layer-group"></i></span><span><strong>All in one place</strong><small>Your business workspace</small></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="trust-strip">
+ <div class="container trust-inner">
+  <div class="trust-item"><i class="fa-solid fa-boxes-stacked"></i> Product Management</div>
+  <div class="trust-item"><i class="fa-solid fa-address-book"></i> Customer Records</div>
+  <div class="trust-item"><i class="fa-solid fa-file-invoice-dollar"></i> Smart Billing</div>
+  <div class="trust-item"><i class="fa-solid fa-chart-pie"></i> Business Overview</div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <div class="container">
+  <div class="section-heading">
+   <span class="section-kicker">Everything in one workspace</span>
+   <h2>Tools That Keep Business Moving</h2>
+   <p>Spend less time switching between tasks. Keep your essential business information organized with practical tools designed for everyday work.</p>
+  </div>
+  <div class="features-grid">
+   <article class="feature-card">
+    <div class="feature-icon"><i class="fa-solid fa-box-open"></i></div>
+    <h3>Product Management</h3>
+    <p>Maintain product information and keep your catalog organized and easy to access.</p>
+    <a class="feature-link" href="{% url 'distributor_login' %}">Explore workspace <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+   <article class="feature-card">
+    <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+    <h3>Customer Management</h3>
+    <p>Keep customer details and important records together for a smoother workflow.</p>
+    <a class="feature-link" href="{% url 'distributor_login' %}">Explore workspace <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+   <article class="feature-card">
+    <div class="feature-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+    <h3>Invoice Generation</h3>
+    <p>Create and manage billing records while keeping your invoice information organized.</p>
+    <a class="feature-link" href="{% url 'distributor_login' %}">Explore workspace <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+   <article class="feature-card">
+    <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+    <h3>QR & Quick Access</h3>
+    <p>Access the available QR-related tools in your billing workspace with ease.</p>
+    <a class="feature-link" href="{% url 'distributor_login' %}">Explore workspace <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+   <article class="feature-card">
+    <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+    <h3>Business Reports</h3>
+    <p>Keep track of business information with the reporting tools available in your system.</p>
+    <a class="feature-link" href="{% url 'distributor_login' %}">Explore workspace <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+   <article class="feature-card">
+    <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+    <h3>Account Access</h3>
+    <p>Dedicated access points for distributors and administrators to manage their work.</p>
+    <a class="feature-link" href="{% url 'distributor_login' %}">Sign in <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section about-section" id="about">
+ <div class="container about-grid">
+  <div class="about-visual">
+   <div class="about-emblem"><i class="fa-solid fa-receipt"></i></div>
+  </div>
+  <div class="about-copy">
+   <span class="section-kicker">A smarter way to work</span>
+   <h2>Less Clutter.<br>More Control.</h2>
+   <p>Advance Billing brings important business activities into one convenient workspace. From maintaining product and customer records to handling invoices, the experience is designed to make everyday tasks easier to manage.</p>
+   <div class="benefit-list">
+    <div class="benefit"><i class="fa-solid fa-check"></i> Essential business tools in one place</div>
+    <div class="benefit"><i class="fa-solid fa-check"></i> Clear and organized billing workflow</div>
+    <div class="benefit"><i class="fa-solid fa-check"></i> Separate distributor and admin access</div>
+   </div>
+   <a href="{% url 'distributor_register' %}" class="btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+ </div>
+</section>
+
+<section class="cta-section" id="contact">
+ <div class="container">
+  <div class="cta-panel">
+   <div class="cta-copy">
+    <h2>Make Your Next Business Day Simpler.</h2>
+    <p>Bring your billing and business records together with Advance Billing.</p>
+   </div>
+   <a href="{% url 'distributor_register' %}" class="cta-button">Start Your Journey <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="site-footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <div class="footer-brand">
+     <img class="brand-logo" src="{% static 'accounts/images/logo.png' %}" alt="Advance Billing logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+     <span class="brand-fallback" style="display:none"><i class="fa-solid fa-receipt"></i></span>
+     <span class="brand-name">Advance<span>Billing</span><small class="brand-caption">SMART BUSINESS PLATFORM</small></span>
+    </div>
+    <p class="footer-about">A smarter and more organized way to manage everyday billing, products and customer information.</p>
+   </div>
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'home' %}#features">Features</a>
+    <a href="{% url 'home' %}#about">About Us</a>
+    <a href="{% url 'home' %}#contact">Contact</a>
+   </div>
+   <div class="footer-col">
+    <h4>Account Access</h4>
+    <a href="{% url 'distributor_login' %}">Distributor Login</a>
+    <a href="{% url 'distributor_register' %}">Distributor Registration</a>
+    <a href="{% url 'admin_login' %}">Admin Login</a>
+    <a href="{% url 'admin_register' %}">Admin Registration</a>
+   </div>
+   <div class="footer-col">
+    <h4>Workspace</h4>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'product_list' %}">Products</a>
+    <a href="{% url 'customer_list' %}">Customers</a>
+    <a href="{% url 'invoice_list' %}">Invoices</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>&copy; 2026 Advance Billing. All rights reserved.</span>
+   <span>Designed for a smarter business workflow.</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ const toggle=document.getElementById('menuToggle');
+ const nav=document.getElementById('mainNav');
+ if(toggle&&nav){
+  toggle.addEventListener('click',function(){
+   const open=nav.classList.toggle('open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+  });
+  nav.querySelectorAll('a').forEach(function(link){
+   link.addEventListener('click',function(){
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+   });
+  });
+ }
+ document.querySelectorAll('.nav-dropdown').forEach(function(item){
+  item.addEventListener('toggle',function(){
+   if(item.open){
+    document.querySelectorAll('.nav-dropdown').forEach(function(other){
+     if(other!==item)other.open=false;
+    });
+   }
+  });
+ });
+})();
+</script>
+</body>
+</html>
+
+
+
+

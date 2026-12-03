@@ -12,6 +12,7 @@ from .auth_views import (
     forgot_password,
     _get_application_admin,
     admin_generate_otp,
+    admin_verify_otp,
     admin_forgot_password,
     distributor_profile,
     edit_distributor_profile,

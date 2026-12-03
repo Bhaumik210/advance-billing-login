@@ -1,131 +1,157 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All Invoices | Advance Billing System</title>
+<link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#1f2937}
-.navbar{background:#fff;padding:20px 7%;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.navbar h2{margin:0;font-size:21px}
-.nav-links{display:flex;gap:18px;flex-wrap:wrap}
-.nav-links a{color:#374151;text-decoration:none;font-size:14px;font-weight:600}
-.nav-links a:hover,.nav-links .active{color:#0f766e}
-.container{width:86%;max-width:1400px;margin:35px auto}
-.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-.header h1{margin:0 0 7px;font-size:27px}
-.subtitle{color:#6b7280;margin:0;font-size:14px}
-.btn{background:#0f766e;color:white;padding:12px 18px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:600}
-.download-btn{display:inline-block;background:#0f766e;color:#fff;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}.download-btn:hover{background:#115e59}
-.summary,.table-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px}
-.summary{padding:18px 22px;margin-bottom:20px}
-.summary span{color:#6b7280;font-size:13px}
-.summary strong{display:block;font-size:24px;margin-top:7px}
-.table-card{overflow:hidden}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:750px}
-th,td{padding:16px 18px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:14px}
-th{background:#f9fafb;color:#4b5563;font-size:12px;text-transform:uppercase}
-tbody tr:hover{background:#f9fafb}
-.invoice-number{color:#0f766e;font-weight:700}
-.amount{font-weight:700;white-space:nowrap}
-.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#f3f4f6;color:#374151;font-size:12px;font-weight:600}
-.empty{text-align:center;padding:55px 20px;color:#6b7280}
-.empty h3{color:#374151}
-.pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:22px}
-.pagination a,.pagination span{padding:9px 13px;border:1px solid #e5e7eb;border-radius:6px;text-decoration:none;color:#374151;font-size:13px}
-.pagination a:hover,.pagination .current{background:#0f766e;color:white;border-color:#0f766e}
-.pagination .disabled{color:#9ca3af;background:#f9fafb}
-@media(max-width:650px){.navbar{padding:17px 5%}.container{width:92%;margin:25px auto}.header h1{font-size:23px}}
+.invoice-workspace{margin-left:264px;min-height:100vh;padding:34px 38px 55px;color:#f2f0ff;background:radial-gradient(ellipse at 80% 0%,rgba(139,92,246,.12),transparent 35%),#090814}
+.invoice-topbar{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px;padding:0 0 20px;border-bottom:1px solid rgba(180,160,255,.12)}
+.invoice-brand{font-size:14px;font-weight:750;color:#e9e4ff;letter-spacing:.2px}
+.invoice-brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:11px;background:linear-gradient(135deg,#c084fc,#6366f1);color:white}
+.invoice-top-links{display:flex;gap:9px;flex-wrap:wrap}
+.invoice-top-links a{padding:9px 13px;border:1px solid transparent;border-radius:9px;color:#aaa3c5;text-decoration:none;font-size:12px;font-weight:650}
+.invoice-top-links a:hover,.invoice-top-links a.active{background:rgba(139,92,246,.13);border-color:rgba(167,139,250,.2);color:#d8c7ff}
+.invoice-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.invoice-heading h1{margin:0 0 8px;font-size:29px;letter-spacing:-.8px;font-weight:800;color:#f4f0ff}
+.invoice-subtitle{margin:0;color:#9992b4;font-size:13px}
+.invoice-create-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#6366f1);box-shadow:0 7px 22px rgba(124,58,237,.2);color:white;text-decoration:none;font-size:12px;font-weight:750;transition:.2s}
+.invoice-create-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.invoice-summary{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:125px;padding:23px 27px;margin-bottom:23px;border:1px solid rgba(192,132,252,.2);border-radius:16px;background:linear-gradient(115deg,rgba(91,33,182,.3),rgba(49,46,129,.23)),#151126;box-shadow:0 12px 35px rgba(0,0,0,.16)}
+.invoice-summary:after{content:"";position:absolute;width:190px;height:190px;right:35px;top:-115px;border-radius:50%;background:rgba(168,85,247,.13);filter:blur(12px)}
+.invoice-summary-label{display:block;color:#bcb2df;font-size:12px;font-weight:650}
+.invoice-summary strong{display:block;margin-top:9px;color:#fff;font-size:32px;letter-spacing:-1px}
+.invoice-summary-icon{z-index:1;width:53px;height:53px;display:grid;place-items:center;border:1px solid rgba(216,180,254,.2);border-radius:15px;background:rgba(192,132,252,.13);color:#d8b4fe;font-size:25px}
+.invoice-table-card{overflow:hidden;border:1px solid rgba(180,160,255,.13);border-radius:16px;background:rgba(19,17,35,.92);box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.invoice-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 23px;border-bottom:1px solid rgba(180,160,255,.12)}
+.invoice-card-heading h2{margin:0;color:#eee9ff;font-size:15px;font-weight:750}
+.invoice-card-heading span{color:#9189ad;font-size:11px}
+.invoice-table-wrap{width:100%;overflow-x:auto}
+.invoice-table{width:100%;min-width:900px;border-collapse:collapse}
+.invoice-table th,.invoice-table td{padding:16px 17px;text-align:left;border-bottom:1px solid rgba(180,160,255,.09);font-size:12px;white-space:nowrap}
+.invoice-table th{background:rgba(139,92,246,.07);color:#a69cbe;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.7px}
+.invoice-table tbody tr{transition:background .18s}
+.invoice-table tbody tr:hover{background:rgba(139,92,246,.07)}
+.invoice-table tbody tr:last-child td{border-bottom:0}
+.invoice-number{color:#c4a5fd;font-weight:800}
+.invoice-customer{color:#e4def6;font-weight:650}
+.invoice-date{color:#aaa3bd}
+.invoice-amount{color:#f0eaff;font-weight:800}
+.invoice-status{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid rgba(52,211,153,.2);border-radius:20px;background:rgba(16,185,129,.1);color:#6ee7b7;font-size:10px;font-weight:750}
+.invoice-action{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(167,139,250,.2);border-radius:8px;background:rgba(139,92,246,.1);color:#c4b5fd;text-decoration:none;font-size:11px;font-weight:750;transition:.2s}
+.invoice-action:hover{background:rgba(139,92,246,.22);color:#fff}
+.invoice-payment-action{margin-left:5px;border-color:rgba(52,211,153,.18);background:rgba(16,185,129,.08);color:#6ee7b7}
+.invoice-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:21px;border-top:1px solid rgba(180,160,255,.1)}
+.invoice-pagination a,.invoice-pagination span{padding:9px 12px;border:1px solid rgba(180,160,255,.17);border-radius:8px;color:#b9b0d1;text-decoration:none;font-size:11px;font-weight:650}
+.invoice-pagination a:hover,.invoice-pagination .current{border-color:#8b5cf6;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white}
+.invoice-pagination .disabled{background:rgba(255,255,255,.02);color:#625d76}
+.invoice-empty{text-align:center;padding:65px 20px}
+.invoice-empty-icon{width:65px;height:65px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid rgba(167,139,250,.2);border-radius:19px;background:rgba(139,92,246,.12);color:#c4b5fd;font-size:27px}
+.invoice-empty h3{margin:0 0 9px;color:#f0eaff;font-size:18px}
+.invoice-empty p{margin:0 0 22px;color:#9992b4;font-size:12px}
+@media(max-width:900px){.invoice-workspace{margin-left:0;padding:25px 20px 40px}}
+@media(max-width:600px){.invoice-workspace{padding:20px 14px 35px}.invoice-topbar{align-items:flex-start;flex-direction:column}.invoice-top-links{width:100%}.invoice-heading h1{font-size:25px}.invoice-heading .invoice-create-btn{width:100%}.invoice-summary{padding:19px}.invoice-card-heading{padding:17px;align-items:flex-start;flex-direction:column}}
 </style>
 </head>
-<body>
-<div class="navbar">
-<h2>Advance Billing System</h2>
-<div class="nav-links">
-<a href="{% url 'dashboard' %}">Dashboard</a>
-<a href="{% url 'customer_list' %}">Customers</a>
-<a href="{% url 'create_invoice' %}">Create Invoice</a>
-<a href="{% url 'invoice_list' %}" class="active">Invoices</a>
-</div>
-</div>
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
+<main class="invoice-workspace">
+    <nav class="invoice-topbar">
+        <div class="invoice-brand"><span>&#8377;</span> Advance Billing System</div>
+        <div class="invoice-top-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'customer_list' %}">Customers</a>
+            <a href="{% url 'create_invoice' %}">Create Invoice</a>
+            <a href="{% url 'invoice_list' %}" class="active">Invoices</a>
+        </div>
+    </nav>
 
-<main class="container">
-<div class="header">
-<div>
-<h1>All Invoices</h1>
-<p class="subtitle">View all existing invoice records.</p>
-</div>
-<a href="{% url 'create_invoice' %}" class="btn">+ Create Invoice</a>
-</div>
+    <header class="invoice-heading">
+        <div>
+            <h1>All Invoices</h1>
+            <p class="invoice-subtitle">Manage, track and download your billing records.</p>
+        </div>
+        <a href="{% url 'create_invoice' %}" class="invoice-create-btn"><span>+</span> Create New Invoice</a>
+    </header>
 
-<div class="summary">
-<span>Total Invoices</span>
-<strong>{{ page_obj.paginator.count }}</strong>
-</div>
+    <section class="invoice-summary">
+        <div>
+            <span class="invoice-summary-label">Total Invoices</span>
+            <strong>{{ page_obj.paginator.count }}</strong>
+        </div>
+        <div class="invoice-summary-icon">&#128196;</div>
+    </section>
 
-<div class="table-card">
-{% if page_obj.object_list %}
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Invoice Number</th>
-<th>Customer</th>
-<th>Date</th>
-<th>Product Count</th>
-<th>Total Amount</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-{% for invoice in page_obj %}
-<tr>
-<td class="invoice-number">{{ invoice.invoice_number }}</td>
-<td>{{ invoice.customer.name }}</td>
-<td>{{ invoice.invoice_date|date:"d M Y" }}</td>
-<td>{{ invoice.items.all|length }}</td>
-<td class="amount">₹{{ invoice.grand_total|floatformat:2 }}</td>
-<td><span class="status">{{ invoice.get_status_display }}</span></td>
-<td><a class="download-btn" href="{% url 'download_invoice_pdf' invoice.id %}">Download PDF</a></td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
+    <section class="invoice-table-card">
+        {% if page_obj.object_list %}
+        <div class="invoice-card-heading">
+            <h2>Invoice Records</h2>
+            <span>All your billing transactions</span>
+        </div>
+        <div class="invoice-table-wrap">
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Product Count</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invoice in page_obj %}
+                    <tr>
+                        <td class="invoice-number">{{ invoice.invoice_number }}</td>
+                        <td class="invoice-customer">{{ invoice.customer.name }}</td>
+                        <td class="invoice-date">{{ invoice.invoice_date|date:"d M Y" }}</td>
+                        <td>{{ invoice.items.all|length }}</td>
+                        <td class="invoice-amount">&#8377;{{ invoice.grand_total|floatformat:2 }}</td>
+                        <td><span class="invoice-status">{{ invoice.get_status_display }}</span></td>
+                        <td>
+                            <a class="invoice-action" href="{% url 'download_invoice_pdf' invoice.id %}">&#8595; Download PDF</a>
+                            <a class="invoice-action invoice-payment-action" href="{% url 'invoice_payments' invoice.id %}">&#8377; Payments</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-{% if page_obj.paginator.num_pages > 1 %}
-<div class="pagination">
-{% if page_obj.has_previous %}
-<a href="?page=1">First</a>
-<a href="?page={{ page_obj.previous_page_number }}">Previous</a>
-{% else %}
-<span class="disabled">First</span>
-<span class="disabled">Previous</span>
-{% endif %}
-
-<span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-
-{% if page_obj.has_next %}
-<a href="?page={{ page_obj.next_page_number }}">Next</a>
-<a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
-{% else %}
-<span class="disabled">Next</span>
-<span class="disabled">Last</span>
-{% endif %}
-</div>
-{% endif %}
-
-{% else %}
-<div class="empty">
-<h3>No invoices found</h3>
-<p>You haven't created any invoices yet.</p>
-<a href="{% url 'create_invoice' %}" class="btn">Create Your First Invoice</a>
-</div>
-{% endif %}
-</div>
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="invoice-pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">First</a>
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% else %}
+                <span class="disabled">First</span>
+                <span class="disabled">Previous</span>
+            {% endif %}
+            <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+            {% else %}
+                <span class="disabled">Next</span>
+                <span class="disabled">Last</span>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="invoice-empty">
+            <div class="invoice-empty-icon">&#128196;</div>
+            <h3>No invoices found</h3>
+            <p>You haven't created any invoices yet. Create your first invoice to get started.</p>
+            <a href="{% url 'create_invoice' %}" class="invoice-create-btn">+ Create Your First Invoice</a>
+        </div>
+        {% endif %}
+    </section>
 </main>
 </body>
 </html>

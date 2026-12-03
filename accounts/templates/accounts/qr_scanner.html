@@ -5,66 +5,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QR Code Scanner | Advance Billing</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f8f5;color:#18352a}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#064e3b;color:white;padding:28px 18px;flex-shrink:0}
-.brand{text-align:center;font-size:21px;font-weight:700;margin:15px 0 40px}
-.nav a{display:block;text-decoration:none;color:#d1fae5;padding:14px 16px;border-radius:9px;margin:7px 0;font-size:14px}
-.nav a:hover,.nav a.active{background:#10b981;color:white}
-.main{flex:1;padding:35px;min-width:0}
-.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
-.header h1{font-size:27px;color:#064e3b}
-.header p{color:#718078;font-size:14px;margin-top:7px}
-.back{background:#065f46;color:white;text-decoration:none;padding:12px 18px;border-radius:9px;font-size:13px}
+<style id="TRAIL_QR_SCANNER">
+*{box-sizing:border-box}
+body.workspace-body{margin:0!important;background:radial-gradient(ellipse at 75% 0%,rgba(109,40,217,.16),transparent 42%),#090812!important;color:#f2efff!important;font-family:Inter,Segoe UI,Arial,sans-serif!important}
+.layout{display:flex;min-height:100vh;background:transparent!important}
+.main{flex:1;min-width:0;padding:34px!important;margin-left:0!important}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:27px}
+.header h1{font-size:29px;color:#fff!important;letter-spacing:-.7px}
+.header p{color:#a49bbd!important;font-size:14px;margin-top:8px}
+.back{background:linear-gradient(135deg,#c084fc,#8b5cf6 52%,#6366f1)!important;color:white!important;text-decoration:none;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.panel{background:white;border:1px solid #e4eee8;border-radius:16px;padding:25px;box-shadow:0 4px 18px #00000008}
-.panel h2{font-size:19px;color:#065f46;margin-bottom:9px}
-.desc{font-size:13px;color:#718078;line-height:1.6;margin-bottom:20px}
-.camera-box{background:#10251d;border-radius:12px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.panel{background:linear-gradient(145deg,#17142a,#11101e)!important;border:1px solid rgba(196,181,253,.14)!important;border-radius:17px!important;padding:25px!important;box-shadow:0 12px 35px rgba(0,0,0,.16)!important;color:#f2efff!important}
+.panel h2{font-size:19px;color:#e9ddff!important;margin-bottom:9px}
+.desc{font-size:13px;color:#a49bbd!important;line-height:1.7;margin-bottom:20px}
+.camera-box{background:#090812!important;border:1px solid rgba(167,139,250,.2);border-radius:13px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 #video{width:100%;max-height:360px;object-fit:cover;display:none}
-.camera-placeholder{color:#d1fae5;text-align:center;padding:25px}
+.camera-placeholder{color:#d8b4fe!important;text-align:center;padding:25px}
 .camera-placeholder span{font-size:42px;display:block;margin-bottom:12px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-.btn{border:0;background:#065f46;color:white;padding:12px 18px;border-radius:9px;font-weight:600;cursor:pointer}
-.btn:hover{background:#047857}
-.btn.secondary{background:#e8f5ed;color:#065f46}
+.btn{border:0;background:linear-gradient(135deg,#c084fc,#8b5cf6 52%,#6366f1)!important;color:white!important;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn.secondary{background:rgba(139,92,246,.15)!important;border:1px solid rgba(167,139,250,.22)!important;color:#d8b4fe!important}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.upload-box{border:2px dashed #a7cbb5;background:#f7fcf8;border-radius:12px;padding:35px 15px;text-align:center}
-.upload-box span{font-size:38px;display:block;margin-bottom:12px}
-.upload-box p{font-size:13px;color:#718078;margin-bottom:16px}
-input[type=file]{max-width:100%;font-size:13px}
-.result{margin-top:22px;background:#f0fdf4;border:1px solid #bbebca;padding:18px;border-radius:12px;display:none}
-.result h3{color:#065f46;font-size:15px;margin-bottom:10px}
-.result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;color:#18352a}
-.error{margin-top:15px;padding:13px;background:#fff1f0;color:#b42318;border-radius:9px;font-size:13px}
-.status{font-size:13px;color:#64756b;margin-top:13px;line-height:1.5}
-.footer{margin-top:35px;color:#829087;font-size:12px}
+.upload-box{border:2px dashed rgba(167,139,250,.35)!important;background:rgba(139,92,246,.055)!important;border-radius:13px;padding:35px 15px;text-align:center}
+.upload-box span{font-size:38px;display:block;margin-bottom:12px;color:#c084fc}
+.upload-box p{font-size:13px;color:#a49bbd!important;margin-bottom:16px}
+input[type=file]{max-width:100%;font-size:13px;color:#d8d0ed}
+.result{margin-top:22px;background:rgba(16,185,129,.08)!important;border:1px solid rgba(52,211,153,.25)!important;padding:18px;border-radius:12px}
+.result h3{color:#6ee7b7!important;font-size:15px;margin-bottom:10px}
+.result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7;color:#d1fae5!important}
+.error{margin-top:15px;padding:13px;background:rgba(239,68,68,.1)!important;border:1px solid rgba(248,113,113,.2);color:#fca5a5!important;border-radius:9px;font-size:13px}
+.status{font-size:13px;color:#b9add2!important;margin-top:13px;line-height:1.6}
+.footer{margin-top:35px;color:#716987!important;font-size:12px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:16px}.brand{margin:5px 0 15px}.nav{display:flex;flex-wrap:wrap;gap:5px}.nav a{padding:10px;font-size:12px;margin:0}.main{padding:20px}.header h1{font-size:22px}}
+@media(max-width:650px){.layout{display:block}.main{padding:20px!important}.header h1{font-size:23px}}
 </style>
+<link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}?v=20261201">
 </head>
-<body>
+<body class="workspace-body">
 <div class="layout">
-<aside class="sidebar">
-<div class="brand">ADVANCE BILLING</div>
-<nav class="nav">
-<a href="{% url 'dashboard' %}">Dashboard</a>
-<a href="{% url 'customer_list' %}">Customers</a>
-<a href="{% url 'product_list' %}">Products</a>
-<a href="{% url 'create_invoice' %}">Create Invoice</a>
-<a href="{% url 'invoice_list' %}">Invoices</a>
-<a href="{% url 'qr_scanner' %}" class="active">QR Scanner</a>
-</nav>
-</aside>
+{% include 'accounts/partials/workspace_sidebar.html' %}
 <main class="main">
 <header class="header">
 <div>
 <h1>QR Code Scanner</h1>
 <p>Scan invoice QR codes using your camera or upload an image.</p>
 </div>
-<a class="back" href="{% url 'dashboard' %}">← Dashboard</a>
+<a class="back" href="{% url 'dashboard' %}">Ã¢â€ Â Dashboard</a>
 </header>
 
 <div class="grid">
@@ -74,7 +62,7 @@ input[type=file]{max-width:100%;font-size:13px}
 <div class="camera-box">
 <video id="video" playsinline></video>
 <div class="camera-placeholder" id="placeholder">
-<span>▦</span>
+<span>Ã¢â€“Â¦</span>
 Camera preview will appear here
 </div>
 </div>
@@ -91,7 +79,7 @@ Camera preview will appear here
 <form method="post" enctype="multipart/form-data">
 {% csrf_token %}
 <div class="upload-box">
-<span>▧</span>
+<span>Ã¢â€“Â§</span>
 <p>Choose a QR code image from your device</p>
 <input type="file" name="qr_image" accept="image/*" required>
 </div>
@@ -106,6 +94,21 @@ Camera preview will appear here
 <div class="result" style="display:block">
 <h3>Scanned QR Data</h3>
 <pre>{{ qr_data }}</pre>
+{% if invoice_info %}
+<h3>Invoice Details</h3>
+<table style="width:100%;border-collapse:collapse;text-align:left">
+<tr><th>Invoice ID</th><td>{{ invoice_info.invoice_id }}</td></tr>
+<tr><th>Invoice Number</th><td>{{ invoice_info.invoice_number }}</td></tr>
+<tr><th>Invoice Date</th><td>{{ invoice_info.invoice_date }}</td></tr>
+<tr><th>Customer</th><td>{{ invoice_info.customer_name }}</td></tr>
+<tr><th>Subtotal</th><td>?{{ invoice_info.subtotal }}</td></tr>
+<tr><th>GST</th><td>?{{ invoice_info.gst_amount }}</td></tr>
+<tr><th>Grand Total</th><td>?{{ invoice_info.grand_total }}</td></tr>
+<tr><th>Paid Amount</th><td>?{{ invoice_info.paid_amount }}</td></tr>
+<tr><th>Balance</th><td>?{{ invoice_info.balance }}</td></tr>
+<tr><th>Status</th><td>{{ invoice_info.status }}</td></tr>
+</table>
+{% endif %}
 </div>
 {% endif %}
 </section>
@@ -114,8 +117,9 @@ Camera preview will appear here
 <div class="result" id="liveResult">
 <h3>Live Camera Scan Result</h3>
 <pre id="liveData"></pre>
+<div id="liveInvoiceDetails"></div>
 </div>
-<div class="footer">Advance Billing System · QR Scanner</div>
+<div class="footer">Advance Billing System Ã‚Â· QR Scanner</div>
 </main>
 </div>
 
@@ -133,6 +137,86 @@ let scanFrameId=null;
 let scanning=false;
 const canvas=document.createElement("canvas");
 const ctx=canvas.getContext("2d");
+const liveInvoiceDetails=document.getElementById("liveInvoiceDetails");
+
+function renderInvoiceDetails(target, invoice){
+    target.replaceChildren();
+
+    const heading=document.createElement("h3");
+    heading.textContent="Invoice Details";
+    target.appendChild(heading);
+
+    const rows=[
+        ["Invoice ID",invoice.invoice_id],
+        ["Invoice Number",invoice.invoice_number],
+        ["Invoice Date",invoice.invoice_date],
+        ["Customer",invoice.customer_name],
+        ["Subtotal","Ã¢â€šÂ¹"+invoice.subtotal],
+        ["GST","Ã¢â€šÂ¹"+invoice.gst_amount],
+        ["Grand Total","Ã¢â€šÂ¹"+invoice.grand_total],
+        ["Paid Amount","Ã¢â€šÂ¹"+invoice.paid_amount],
+        ["Balance","Ã¢â€šÂ¹"+invoice.balance],
+        ["Status",invoice.status]
+    ];
+
+    const table=document.createElement("table");
+    table.style.width="100%";
+    table.style.borderCollapse="collapse";
+    table.style.textAlign="left";
+
+    rows.forEach(([label,value])=>{
+        const row=table.insertRow();
+        const headingCell=row.insertCell();
+        const valueCell=row.insertCell();
+        headingCell.textContent=label;
+        valueCell.textContent=value ?? "";
+        headingCell.style.padding="8px";
+        valueCell.style.padding="8px";
+        headingCell.style.fontWeight="600";
+    });
+
+    target.appendChild(table);
+}
+
+async function lookupInvoice(qrValue){
+    liveInvoiceDetails.replaceChildren();
+
+    const loading=document.createElement("p");
+    loading.textContent="Looking up invoice...";
+    liveInvoiceDetails.appendChild(loading);
+
+    try{
+        const csrfInput=document.querySelector('input[name="csrfmiddlewaretoken"]');
+        const formData=new FormData();
+        formData.append("qr_data",qrValue);
+
+        const response=await fetch(window.location.href,{
+            method:"POST",
+            body:formData,
+            headers:{
+                "X-CSRFToken":csrfInput ? csrfInput.value : "",
+                "X-Requested-With":"XMLHttpRequest"
+            },
+            credentials:"same-origin"
+        });
+
+        const result=await response.json();
+
+        if(!response.ok || !result.success){
+            throw new Error(result.error || "Invoice lookup failed.");
+        }
+
+        renderInvoiceDetails(liveInvoiceDetails,result.invoice);
+        statusText.textContent="Invoice details loaded successfully.";
+    }catch(error){
+        liveInvoiceDetails.replaceChildren();
+        const errorMessage=document.createElement("p");
+        errorMessage.className="error";
+        errorMessage.textContent=error.message || "Unable to load invoice details.";
+        liveInvoiceDetails.appendChild(errorMessage);
+        statusText.textContent="Invoice lookup failed.";
+    }
+}
 
 async function startCamera(){
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
@@ -177,8 +261,9 @@ function scanFrame(){
     if(code){
         liveData.textContent=code.data;
         liveResult.style.display="block";
-        statusText.textContent="QR code detected successfully.";
         stopCameraStream();
+        statusText.textContent="QR detected. Looking up invoice...";
+        lookupInvoice(code.data);
         return;
     }
     scanFrameId=requestAnimationFrame(scanFrame);
@@ -220,6 +305,9 @@ window.addEventListener("pagehide",stopCameraStream);
 </script>
 </body>
 </html>
+
+
+
 
 
 

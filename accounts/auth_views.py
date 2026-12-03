@@ -1,4 +1,4 @@
-import secrets
+﻿import secrets
 from django.db import IntegrityError
 from django.views.decorators.http import require_POST
 from django.contrib.auth.password_validation import validate_password
@@ -36,6 +36,7 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from .models import (
     OTPVerification,
+    OTPResendLimit,
     DistributorProfile,
     Customer,
     Product,
@@ -58,6 +59,15 @@ def admin_register(request):
 @require_POST
 def admin_register_api(request):
     """Create a normal application Admin user account."""
+    if (
+        not request.user.is_authenticated
+        or not request.user.is_superuser
+        or DistributorProfile.objects.filter(user=request.user).exists()
+    ):
+        return JsonResponse(
+            {"success": False, "message": "Only authorized administrators can create Admin accounts."},
+            status=403
+        )
     if request.content_type == "application/json":
         try:
             data = json.loads(request.body or "{}")
@@ -131,130 +141,89 @@ def admin_register_api(request):
 
 
 def admin_login(request):
-
     if request.method == "POST":
+        identifier = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
 
-        username = request.POST.get(
-            "username",
-            ""
-        ).strip()
-
-        password = request.POST.get(
-            "password",
-            ""
+        admin_users = User.objects.filter(
+            Q(email__iexact=identifier) | Q(username__iexact=identifier),
+            is_superuser=True,
         )
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        authenticated_user = None
 
-        if (
-            user is not None
-            and not DistributorProfile.objects.filter(user=user).exists()
-        ):
-
-            login(
+        for admin_candidate in admin_users:
+            authenticated_user = authenticate(
                 request,
-                user
+                username=admin_candidate.username,
+                password=password,
             )
 
-            return redirect(
-                "dashboard"
-            )
+            if authenticated_user is not None and authenticated_user.is_superuser:
+                break
+
+            authenticated_user = None
+
+        if authenticated_user is not None:
+            login(request, authenticated_user)
+            return redirect("dashboard")
 
         return render(
             request,
             "accounts/admin_login.html",
-            {
-                "error": "Invalid username or password"
-            }
+            {"error": "Invalid username or password"},
         )
 
-    return render(
-        request,
-        "accounts/admin_login.html"
-    )
-
+    return render(request, "accounts/admin_login.html")
 
 @never_cache
 @ensure_csrf_cookie
 def distributor_login(request):
-
     if request.method == "POST":
+        login_value = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
 
-        login_value = request.POST.get(
-            "username",
-            ""
-        ).strip()
-
-        password = request.POST.get(
-            "password",
-            ""
-        )
-
-        username = login_value
-
-        try:
-
-            user_by_email = User.objects.get(
-                email__iexact=login_value
-            )
-
-            username = user_by_email.username
-
-        except User.DoesNotExist:
-            pass
-
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
-
-        if (
-            user is not None
-            and DistributorProfile.objects.filter(user=user).exists()
+        candidates = list(User.objects.filter(
+            username__iexact=login_value, is_active=True
+        ))
+        for candidate in User.objects.filter(
+            email__iexact=login_value, is_active=True
         ):
+            if candidate.pk not in {u.pk for u in candidates}:
+                candidates.append(candidate)
 
-            login(
-                request,
-                user
+        authenticated_user = None
+        for candidate in candidates:
+            checked_user = authenticate(
+                request, username=candidate.username, password=password
             )
+            if (
+                checked_user is not None
+                and checked_user.is_active
+                and DistributorProfile.objects.filter(user=checked_user).exists()
+            ):
+                authenticated_user = checked_user
+                break
 
-            return redirect(
-                "distributor_profile"
-            )
+        if authenticated_user is not None:
+            login(request, authenticated_user)
+            request.session.set_expiry(60 * 60 * 24 * 30)
+            request.session.save()
+            return redirect("distributor_profile")
 
-        return render(
-            request,
-            "accounts/distributor_login.html",
-            {
-                "error": "Invalid username or password"
-            }
-        )
+        return render(request, "accounts/distributor_login.html", {
+            "error": "Login failed. Check your username/email and password, and confirm this account is registered as a Distributor."
+        })
 
-    return render(
-        request,
-        "accounts/distributor_login.html"
-    )
+    return render(request, "accounts/distributor_login.html")
+
 
 
 @require_POST
 def user_logout(request):
-    is_distributor = (
-        request.user.is_authenticated
-        and DistributorProfile.objects.filter(user=request.user).exists()
-    )
-
     auth_logout(request)
     messages.success(request, "You have been logged out successfully.")
-
-    if is_distributor:
-        return redirect("distributor_login")
-
-    return redirect("admin_login")
+    return redirect("home")
 
 def distributor_register(request):
 
@@ -467,62 +436,132 @@ def distributor_register(request):
     )
 
 
+def _check_otp_resend_limit(email, purpose):
+    """Allow at most 5 OTP emails per hour, with a 60-second cooldown."""
+    now = timezone.now()
+    limit, _ = OTPResendLimit.objects.get_or_create(
+        email=email,
+        purpose=purpose,
+        defaults={"window_started_at": now},
+    )
+
+    if now - limit.window_started_at >= timedelta(hours=1):
+        limit.window_started_at = now
+        limit.request_count = 0
+        limit.last_sent_at = None
+        limit.save(update_fields=[
+            "window_started_at", "request_count", "last_sent_at"
+        ])
+
+    if limit.request_count >= 5:
+        return False, "OTP request limit reached. Please try again later."
+
+    if limit.last_sent_at:
+        elapsed = (now - limit.last_sent_at).total_seconds()
+        if elapsed < 60:
+            wait = max(1, int(60 - elapsed))
+            return False, f"Please wait {wait} seconds before requesting another OTP."
+
+    return True, None
+
+
+def _record_otp_send(email, purpose):
+    """Record an OTP request only after the email is sent successfully."""
+    now = timezone.now()
+    limit, _ = OTPResendLimit.objects.get_or_create(
+        email=email,
+        purpose=purpose,
+        defaults={"window_started_at": now},
+    )
+
+    if now - limit.window_started_at >= timedelta(hours=1):
+        limit.window_started_at = now
+        limit.request_count = 0
+
+    limit.request_count += 1
+    limit.last_sent_at = now
+    limit.save(update_fields=[
+        "window_started_at", "request_count", "last_sent_at"
+    ])
+
 def generate_otp(request):
     message = None
     error = None
 
     if request.method == "POST":
-        email = request.POST.get("email", "").strip().lower()
+        entered_email = request.POST.get("email", "").strip().lower()
 
         try:
-            validate_email(email)
+            validate_email(entered_email)
         except ValidationError:
             error = "Please enter a valid email address."
         else:
-            # Avoid revealing whether an account exists.
-            user = User.objects.filter(email__iexact=email).first()
+            user = (
+                User.objects.filter(
+                    email__iexact=entered_email,
+                    distributor_profile__isnull=False
+                ).first()
+                or User.objects.filter(
+                    username__iexact=entered_email,
+                    distributor_profile__isnull=False
+                ).first()
+            )
 
-            if user:
-                OTPVerification.objects.filter(
-                    created_at__lt=timezone.now() - timedelta(minutes=5)
-                ).delete()
-
-                OTPVerification.objects.filter(email__iexact=email).delete()
-
-                otp_code = str(secrets.randbelow(900000) + 100000)
-                record = OTPVerification.objects.create(
-                    email=email,
-                    otp_code=otp_code
-                )
-
-                try:
-                    send_mail(
-                        subject="Password Reset OTP - Advance Billing System",
-                        message=(
-                            f"Your password reset OTP is {otp_code}. "
-                            "It is valid for 5 minutes. "
-                            "If you did not request this, ignore this email."
-                        ),
-                        from_email=None,
-                        recipient_list=[email],
-                        fail_silently=False,
-                    )
-                except Exception:
-                    record.delete()
-                    error = "Unable to send OTP. Please try again later."
-                else:
-                    request.session["otp_email"] = email
-                    request.session.pop("otp_attempts", None)
-                    message = (
-                        "If an account exists with this email, "
-                        "a password reset OTP has been sent. "
-                        "Check your email or development terminal."
-                    )
+            if user is None:
+                message = "If an account exists with this email, a password reset OTP has been sent."
             else:
-                message = (
-                    "If an account exists with this email, "
-                    "a password reset OTP has been sent."
-                )
+                email = user.email.strip().lower()
+
+                if not email:
+                    error = "No registered email address is available for this account."
+                else:
+                    allowed, limit_error = _check_otp_resend_limit(
+                        email, "distributor_reset"
+                    )
+
+                    if not allowed:
+                        error = limit_error
+                    else:
+                        OTPVerification.objects.filter(
+                            created_at__lt=timezone.now() - timedelta(minutes=5)
+                        ).delete()
+
+                        OTPVerification.objects.filter(
+                            email__iexact=email,
+                            purpose="distributor_reset",
+                        ).delete()
+
+                        otp_code = str(secrets.randbelow(900000) + 100000)
+                        record = OTPVerification.objects.create(
+                            email=email,
+                            otp_code=otp_code,
+                            purpose="distributor_reset",
+                        )
+
+                        try:
+                            sent = send_mail(
+                                subject="Password Reset OTP - Advance Billing System",
+                                message=(
+                                    f"Your password reset OTP is {otp_code}. "
+                                    "It is valid for 5 minutes. "
+                                    "If you did not request this, ignore this email."
+                                ),
+                                from_email=None,
+                                recipient_list=[email],
+                                fail_silently=False,
+                            )
+
+                            if sent != 1:
+                                raise Exception("Email backend did not confirm delivery.")
+
+                        except Exception as exc:
+                            print("OTP EMAIL ERROR:", repr(exc))
+                            record.delete()
+                            error = "Unable to send OTP. Please try again later."
+                        else:
+                            _record_otp_send(email, "distributor_reset")
+                            request.session["otp_email"] = email
+                            return redirect("verify_otp")
 
     return render(
         request,
@@ -530,127 +569,96 @@ def generate_otp(request):
         {"message": message, "error": error}
     )
 
-
 def verify_otp(request):
-
     message = None
     error = None
 
     if request.method == "POST":
-
-        otp_code = request.POST.get(
-            "otp",
-            ""
-        ).strip()
-
-        email = request.session.get(
-            "otp_email"
-        )
+        otp_code = request.POST.get("otp", "").strip()
+        email = request.session.get("otp_email")
 
         if not email:
-
-            error = (
-                "Please generate an OTP first."
-            )
-
+            error = "Please generate an OTP first."
+        elif not re.fullmatch(r"[0-9]{6}", otp_code):
+            error = "Enter a valid 6-digit OTP."
         else:
-
             otp_record = (
                 OTPVerification.objects
-                .filter(email=email)
+                .filter(email__iexact=email, purpose="distributor_reset")
                 .order_by("-created_at")
                 .first()
             )
 
             if otp_record is None:
-
-                error = (
-                    "OTP not found. "
-                    "Please generate a new OTP."
-                )
-
-            elif otp_record.is_expired():
-
-                otp_record.delete()
-
-                error = (
-                    "OTP has expired. "
-                    "Please generate a new OTP."
-                )
-
-            elif otp_record.otp_code == otp_code:
-
-                otp_record.delete()
-
-                request.session.pop(
-                    "otp_email",
-                    None
-                )
-
-                message = (
-                    "OTP verified successfully."
-                )
-
-            else:
-
-                error = (
-                    "Invalid OTP."
-                )
-
-    return render(
-        request,
-        "accounts/otp_verify.html",
-        {
-            "message": message,
-            "error": error
-        }
-    )
-
-
-def forgot_password(request):
-    message = None
-    error = None
-
-    if request.method == "POST":
-        email = request.POST.get("email", "").strip().lower()
-        otp_code = request.POST.get("otp", "").strip()
-        new_password = request.POST.get("new_password", "")
-        confirm_password = request.POST.get("confirm_password", "")
-
-        if not all([email, otp_code, new_password, confirm_password]):
-            error = "Please fill in all fields."
-        elif not re.fullmatch(r"[0-9]{6}", otp_code):
-            error = "Enter a valid 6-digit OTP."
-        elif new_password != confirm_password:
-            error = "Passwords do not match."
-        elif request.session.get("otp_email") != email:
-            error = "Please generate a new OTP for this email address."
-        else:
-            user = User.objects.filter(email__iexact=email).first()
-            otp_record = (
-                OTPVerification.objects
-                .filter(email__iexact=email)
-                .order_by("-created_at")
-                .first()
-            )
-
-            if user is None or otp_record is None:
                 error = "OTP not found. Please generate a new OTP."
             elif otp_record.is_expired():
                 otp_record.delete()
                 request.session.pop("otp_email", None)
+                request.session.pop("otp_verified", None)
                 error = "OTP has expired. Please generate a new OTP."
-            elif otp_record.otp_code != otp_code:
-                attempts = request.session.get("otp_attempts", 0) + 1
-                request.session["otp_attempts"] = attempts
-
-                if attempts >= 5:
+            elif otp_record.otp_code == otp_code:
+                request.session["otp_verified"] = True
+                request.session["otp_verified_email"] = email
+                return redirect("forgot_password")
+            else:
+                otp_record.attempts += 1
+                if otp_record.attempts >= 5:
                     otp_record.delete()
                     request.session.pop("otp_email", None)
-                    request.session.pop("otp_attempts", None)
+                    request.session.pop("otp_verified", None)
                     error = "Too many incorrect attempts. Generate a new OTP."
                 else:
-                    error = f"Invalid OTP. Attempts remaining: {5 - attempts}."
+                    otp_record.save(update_fields=["attempts"])
+                    error = (
+                        f"Invalid OTP. Attempts remaining: "
+                        f"{5 - otp_record.attempts}."
+                    )
+
+    return render(
+        request,
+        "accounts/otp_verify.html",
+        {"message": message, "error": error}
+    )
+
+
+def forgot_password(request):
+    error = None
+    email = request.session.get("otp_verified_email")
+
+    if not request.session.get("otp_verified") or not email:
+        return redirect("generate_otp")
+
+    otp_record = (
+        OTPVerification.objects
+        .filter(email__iexact=email, purpose="distributor_reset")
+        .order_by("-created_at")
+        .first()
+    )
+
+    if otp_record is None or otp_record.is_expired():
+        if otp_record is not None:
+            otp_record.delete()
+        request.session.pop("otp_email", None)
+        request.session.pop("otp_verified", None)
+        request.session.pop("otp_verified_email", None)
+        return redirect("generate_otp")
+
+    if request.method == "POST":
+        new_password = request.POST.get("new_password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+
+        if not new_password or not confirm_password:
+            error = "Please fill in both password fields."
+        elif new_password != confirm_password:
+            error = "Passwords do not match."
+        else:
+            user = User.objects.filter(
+                email__iexact=email,
+                distributor_profile__isnull=False
+            ).first()
+
+            if user is None:
+                error = "Distributor account not found."
             else:
                 try:
                     validate_password(new_password, user)
@@ -663,7 +671,10 @@ def forgot_password(request):
                         otp_record.delete()
 
                     request.session.pop("otp_email", None)
+                    request.session.pop("otp_verified", None)
+                    request.session.pop("otp_verified_email", None)
                     request.session.pop("otp_attempts", None)
+    
                     messages.success(
                         request,
                         "Password reset successfully. Please log in with your new password."
@@ -673,17 +684,15 @@ def forgot_password(request):
     return render(
         request,
         "accounts/forgot_password.html",
-        {"error": error, "message": message}
+        {"error": error, "email": email}
     )
 
-
 def _get_application_admin(email):
-    """Return an application Admin account, never a Distributor account."""
-    users = User.objects.filter(email__iexact=email).order_by("id")
-    for user in users:
-        if not DistributorProfile.objects.filter(user=user).exists():
-            return user
-    return None
+    """Return an application Admin account by superuser status."""
+    return User.objects.filter(
+        email__iexact=email,
+        is_superuser=True,
+    ).order_by("id").first()
 
 
 def admin_generate_otp(request):
@@ -698,49 +707,62 @@ def admin_generate_otp(request):
         except ValidationError:
             error = "Please enter a valid email address."
         else:
-            admin_user = _get_application_admin(email)
+            allowed, limit_error = _check_otp_resend_limit(
+                email, "admin_reset"
+            )
 
-            if admin_user:
-                OTPVerification.objects.filter(
-                    created_at__lt=timezone.now() - timedelta(minutes=5)
-                ).delete()
-                OTPVerification.objects.filter(
-                    email__iexact=email
-                ).delete()
-
-                otp_code = str(secrets.randbelow(900000) + 100000)
-                record = OTPVerification.objects.create(
-                    email=email,
-                    otp_code=otp_code
-                )
-
-                try:
-                    send_mail(
-                        subject="Admin Password Reset OTP - Advance Billing System",
-                        message=(
-                            f"Your Admin password reset OTP is {otp_code}. "
-                            "It is valid for 5 minutes. "
-                            "If you did not request this, ignore this email."
-                        ),
-                        from_email=None,
-                        recipient_list=[email],
-                        fail_silently=False,
-                    )
-                except Exception:
-                    record.delete()
-                    error = "Unable to send OTP. Please try again later."
-                else:
-                    request.session["admin_otp_email"] = email
-                    request.session.pop("admin_otp_attempts", None)
-                    message = (
-                        "An OTP has been sent if this email belongs to "
-                        "an Admin account. Check your email or development terminal."
-                    )
+            if not allowed:
+                error = limit_error
             else:
-                message = (
-                    "If this email belongs to an Admin account, "
-                    "an OTP has been sent."
-                )
+                admin_user = _get_application_admin(email)
+
+                if admin_user:
+                    OTPVerification.objects.filter(
+                        created_at__lt=timezone.now() - timedelta(minutes=5)
+                    ).delete()
+
+                    OTPVerification.objects.filter(
+                        email__iexact=email,
+                        purpose="admin_reset",
+                    ).delete()
+
+                    otp_code = str(secrets.randbelow(900000) + 100000)
+                    record = OTPVerification.objects.create(
+                        email=email,
+                        otp_code=otp_code,
+                        purpose="admin_reset",
+                    )
+
+                    try:
+                        sent = send_mail(
+                            subject="Admin Password Reset OTP - Advance Billing System",
+                            message=(
+                                f"Your Admin password reset OTP is {otp_code}. "
+                                "It is valid for 5 minutes. "
+                                "If you did not request this, ignore this email."
+                            ),
+                            from_email=None,
+                            recipient_list=[email],
+                            fail_silently=False,
+                        )
+                        if sent != 1:
+                            raise Exception("Email backend did not confirm delivery.")
+                    except Exception as exc:
+                        print("OTP EMAIL ERROR:", repr(exc))
+                        record.delete()
+                        error = "Unable to send OTP. Please try again later."
+                    else:
+                        _record_otp_send(email, "admin_reset")
+                        request.session["admin_otp_email"] = email
+                        request.session.pop("admin_otp_verified", None)
+                        request.session.pop("admin_otp_verified_email", None)
+                        request.session.pop("admin_otp_verified_at", None)
+                        return redirect("admin_verify_otp")
+                else:
+                    message = (
+                        "If this email belongs to an Admin account, "
+                        "an OTP has been sent."
+                    )
 
     return render(
         request,
@@ -749,55 +771,139 @@ def admin_generate_otp(request):
     )
 
 
-def admin_forgot_password(request):
-    message = None
+def admin_verify_otp(request):
+    email = request.session.get("admin_otp_email", "")
     error = None
 
-    if request.method == "POST":
-        email = request.POST.get("email", "").strip().lower()
-        otp_code = request.POST.get("otp", "").strip()
-        new_password = request.POST.get("new_password", "")
-        confirm_password = request.POST.get("confirm_password", "")
+    if not email:
+        messages.error(request, "Please request an Admin OTP first.")
+        return redirect("admin_generate_otp")
 
-        if not all([email, otp_code, new_password, confirm_password]):
-            error = "Please fill in all fields."
-        elif not re.fullmatch(r"[0-9]{6}", otp_code):
+    if request.method == "POST":
+        otp_code = request.POST.get("otp", "").strip()
+
+        if not re.fullmatch(r"[0-9]{6}", otp_code):
             error = "Enter a valid 6-digit OTP."
-        elif new_password != confirm_password:
-            error = "Passwords do not match."
-        elif request.session.get("admin_otp_email") != email:
-            error = "Please generate a new Admin OTP for this email address."
         else:
             admin_user = _get_application_admin(email)
             otp_record = (
                 OTPVerification.objects
-                .filter(email__iexact=email)
+                .filter(email__iexact=email, purpose="admin_reset")
                 .order_by("-created_at")
                 .first()
             )
 
             if admin_user is None:
-                error = "Admin account or OTP not found. Please generate a new OTP."
+                error = "Admin account not found. Please request a new OTP."
             elif otp_record is None:
-                error = "OTP not found. Please generate a new OTP."
+                error = "OTP not found. Please request a new OTP."
             elif otp_record.is_expired():
                 otp_record.delete()
                 request.session.pop("admin_otp_email", None)
-                request.session.pop("admin_otp_attempts", None)
+                request.session.pop("admin_otp_verified", None)
+                request.session.pop("admin_otp_verified_email", None)
                 error = "OTP has expired. Please generate a new OTP."
+            elif otp_record.attempts >= 5:
+                otp_record.delete()
+                request.session.pop("admin_otp_email", None)
+                request.session.pop("admin_otp_verified", None)
+                request.session.pop("admin_otp_verified_email", None)
+                error = "Too many incorrect attempts. Generate a new OTP."
             elif otp_record.otp_code != otp_code:
-                attempts = request.session.get("admin_otp_attempts", 0) + 1
-                request.session["admin_otp_attempts"] = attempts
-
-                if attempts >= 5:
+                otp_record.attempts += 1
+                if otp_record.attempts >= 5:
                     otp_record.delete()
                     request.session.pop("admin_otp_email", None)
-                    request.session.pop("admin_otp_attempts", None)
+                    request.session.pop("admin_otp_verified", None)
+                    request.session.pop("admin_otp_verified_email", None)
                     error = "Too many incorrect attempts. Generate a new OTP."
                 else:
+                    otp_record.save(update_fields=["attempts"])
                     error = (
-                        f"Invalid OTP. Attempts remaining: {5 - attempts}."
+                        f"Invalid OTP. Attempts remaining: "
+                        f"{5 - otp_record.attempts}."
                     )
+            else:
+                request.session["admin_otp_verified"] = True
+                request.session["admin_otp_verified_email"] = email
+                request.session["admin_otp_verified_at"] = timezone.now().timestamp()
+                return redirect("admin_forgot_password")
+
+    return render(
+        request,
+        "accounts/admin_otp_verify.html",
+        {"error": error, "email": email}
+    )
+
+
+def admin_forgot_password(request):
+    email = request.session.get("admin_otp_email", "")
+    verified = (
+        request.session.get("admin_otp_verified") is True
+        and request.session.get("admin_otp_verified_email") == email
+        and bool(email)
+    )
+
+    if not verified:
+        messages.error(request, "Please verify your Admin OTP first.")
+        if email:
+            return redirect("admin_verify_otp")
+        return redirect("admin_generate_otp")
+
+    verified_at = request.session.get("admin_otp_verified_at")
+
+    try:
+        verified_at = float(verified_at)
+    except (TypeError, ValueError):
+        verified_at = None
+
+    current_time = timezone.now().timestamp()
+
+    if (
+        verified_at is None
+        or current_time < verified_at
+        or current_time - verified_at > 300
+    ):
+        request.session.pop("admin_otp_email", None)
+        request.session.pop("admin_otp_verified", None)
+        request.session.pop("admin_otp_verified_email", None)
+        request.session.pop("admin_otp_verified_at", None)
+        messages.error(
+            request,
+            "Verification session expired. Please generate a new OTP."
+        )
+        return redirect("admin_generate_otp")
+
+    error = None
+
+    if request.method == "POST":
+        new_password = request.POST.get("new_password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+
+        if not new_password or not confirm_password:
+            error = "Please fill in both password fields."
+        elif new_password != confirm_password:
+            error = "Passwords do not match."
+        else:
+            admin_user = _get_application_admin(email)
+            otp_record = (
+                OTPVerification.objects
+                .filter(email__iexact=email, purpose="admin_reset")
+                .order_by("-created_at")
+                .first()
+            )
+
+            if admin_user is None:
+                error = "Admin account not found. Please start again."
+            elif otp_record is None:
+                error = "OTP verification expired. Please request a new OTP."
+            elif otp_record.is_expired():
+                otp_record.delete()
+                request.session.pop("admin_otp_email", None)
+                request.session.pop("admin_otp_verified", None)
+                request.session.pop("admin_otp_verified_email", None)
+                request.session.pop("admin_otp_verified_at", None)
+                error = "OTP verification expired. Please request a new OTP."
             else:
                 try:
                     validate_password(new_password, admin_user)
@@ -810,7 +916,11 @@ def admin_forgot_password(request):
                         otp_record.delete()
 
                     request.session.pop("admin_otp_email", None)
+                    request.session.pop("admin_otp_verified", None)
+                    request.session.pop("admin_otp_verified_email", None)
+                    request.session.pop("admin_otp_verified_at", None)
                     request.session.pop("admin_otp_attempts", None)
+
                     messages.success(
                         request,
                         "Admin password reset successfully. Please log in."
@@ -820,12 +930,9 @@ def admin_forgot_password(request):
     return render(
         request,
         "accounts/admin_forgot_password.html",
-        {
-            "error": error,
-            "message": message,
-            "email": request.session.get("admin_otp_email", "")
-        }
+        {"error": error}
     )
+
 
 
 @distributor_required
@@ -976,3 +1083,17 @@ def edit_distributor_profile(request):
             "form_data": form_data,
         }
     )
+
+
+
+
+
+
+
+
+
+
+
+
+
+

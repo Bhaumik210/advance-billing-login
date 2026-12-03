@@ -1,42 +1,99 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Reports | Advance Billing</title>
-<style>
+<style id="TRAIL_REPORTS">
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8f6;color:#24352d}
-header{background:#087f5b;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header h2{margin:0}
-a{color:inherit;text-decoration:none}
-.container{max-width:1200px;margin:30px auto;padding:0 18px}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:22px}
-.btn{display:inline-block;background:#087f5b;color:white;padding:11px 17px;border:0;border-radius:7px;cursor:pointer;font-weight:bold}
-.btn:hover{background:#066747}
-.btn-light{background:#e4f3ec;color:#087f5b}
-.filters,.card,.panel{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #153c2b0d;margin-bottom:20px}
+html{scroll-behavior:smooth}
+body.workspace-body{margin:0!important;background:radial-gradient(ellipse at 78% 0%,rgba(109,40,217,.15),transparent 42%),#090812!important;color:#f2efff!important;font-family:Inter,Segoe UI,Arial,sans-serif!important}
+a{color:#c4b5fd;text-decoration:none;transition:.2s}
+a:hover{color:#e9d5ff}
+header{margin-left:264px;padding:22px 32px!important;background:rgba(18,16,34,.94)!important;border-bottom:1px solid rgba(196,181,253,.13)!important;color:#f2efff!important;box-shadow:0 8px 25px rgba(0,0,0,.12)!important}
+header h2,header a{color:#f2efff!important}
+.container{max-width:none!important;margin:30px 32px 30px 296px!important;padding:0!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.top h1,.top h2,.top h3{color:#fff!important}
+.btn{display:inline-block;padding:11px 18px!important;border:1px solid transparent!important;border-radius:10px!important;background:linear-gradient(135deg,#c084fc,#8b5cf6 52%,#6366f1)!important;color:#fff!important;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-light{background:rgba(139,92,246,.14)!important;color:#d8b4fe!important;border:1px solid rgba(167,139,250,.25)!important}
+.filters,.card,.panel{background:linear-gradient(145deg,#17142a,#11101e)!important;border:1px solid rgba(196,181,253,.14)!important;border-radius:16px!important;padding:21px!important;box-shadow:0 12px 32px rgba(0,0,0,.16)!important;margin-bottom:20px;color:#f2efff!important}
 .filters form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
-.field{display:flex;flex-direction:column;gap:7px}
-input{padding:10px;border:1px solid #d5e1da;border-radius:6px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{color:#c4b5fd!important;font-size:13px;font-weight:600}
+input,select,textarea{padding:11px 13px!important;min-height:42px;background:#0d0b19!important;color:#f2efff!important;border:1px solid rgba(196,181,253,.2)!important;border-radius:9px!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#a78bfa!important;box-shadow:0 0 0 3px rgba(139,92,246,.15)!important}
+input::placeholder{color:#817894!important}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}
-.card small{color:#718078}
-.card h2{margin:12px 0 4px;color:#087f5b}
+.card small{color:#a49bbd!important}
+.card h2,.card h3{margin:12px 0 4px;color:#c4b5fd!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px;border-bottom:1px solid #e8eee9}
-th{background:#eff7f2;color:#315b47}
-.table-wrap{overflow-x:auto}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f5ed;font-size:12px}
-.error{background:#fff0ef;color:#b42318;padding:12px;border-radius:7px;margin-bottom:15px}
-footer{text-align:center;padding:25px;color:#78857e}
-@media(max-width:600px){header{padding:18px}.filters form{display:block}.field{margin-bottom:12px}.filters .btn{margin:5px 4px 0 0}}
+.table-wrap{overflow-x:auto;background:#12101f;border:1px solid rgba(196,181,253,.13);border-radius:14px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;min-width:650px;color:#e9e4f5!important}
+th,td{text-align:left;padding:14px;border-bottom:1px solid rgba(196,181,253,.11)!important}
+th{background:#1b1730!important;color:#d8b4fe!important;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{color:#d7d0e7!important;font-size:13px}
+tr:hover td{background:rgba(139,92,246,.055)}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:rgba(139,92,246,.15)!important;border:1px solid rgba(167,139,250,.2);color:#d8b4fe!important;font-size:12px}
+.error{background:rgba(239,68,68,.1)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.2);padding:12px;border-radius:9px;margin-bottom:15px}
+footer{text-align:center;padding:25px;color:#817894!important}
+@media(max-width:900px){header{margin-left:0;padding:18px 20px!important}.container{margin:22px 20px!important}}
+@media(max-width:600px){.filters form{display:block}.field{margin-bottom:12px}.filters .btn{margin:5px 4px 0 0}.cards,.grid{grid-template-columns:1fr}.container{margin:18px 14px!important}header{padding:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+
+
+
+
+<style id="TRAIL_REPORTS">
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body.workspace-body{margin:0!important;background:radial-gradient(ellipse at 78% 0%,rgba(109,40,217,.15),transparent 42%),#090812!important;color:#f2efff!important;font-family:Inter,Segoe UI,Arial,sans-serif!important}
+a{color:#c4b5fd;text-decoration:none;transition:.2s}
+a:hover{color:#e9d5ff}
+header{margin-left:264px;padding:22px 32px!important;background:rgba(18,16,34,.94)!important;border-bottom:1px solid rgba(196,181,253,.13)!important;color:#f2efff!important;box-shadow:0 8px 25px rgba(0,0,0,.12)!important}
+header h2,header a{color:#f2efff!important}
+.container{max-width:none!important;margin:30px 32px 30px 296px!important;padding:0!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.top h1,.top h2,.top h3{color:#fff!important}
+.btn{display:inline-block;padding:11px 18px!important;border:1px solid transparent!important;border-radius:10px!important;background:linear-gradient(135deg,#c084fc,#8b5cf6 52%,#6366f1)!important;color:#fff!important;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-light{background:rgba(139,92,246,.14)!important;color:#d8b4fe!important;border:1px solid rgba(167,139,250,.25)!important}
+.filters,.card,.panel{background:linear-gradient(145deg,#17142a,#11101e)!important;border:1px solid rgba(196,181,253,.14)!important;border-radius:16px!important;padding:21px!important;box-shadow:0 12px 32px rgba(0,0,0,.16)!important;margin-bottom:20px;color:#f2efff!important}
+.filters form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{color:#c4b5fd!important;font-size:13px;font-weight:600}
+input,select,textarea{padding:11px 13px!important;min-height:42px;background:#0d0b19!important;color:#f2efff!important;border:1px solid rgba(196,181,253,.2)!important;border-radius:9px!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#a78bfa!important;box-shadow:0 0 0 3px rgba(139,92,246,.15)!important}
+input::placeholder{color:#817894!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}
+.card small{color:#a49bbd!important}
+.card h2,.card h3{margin:12px 0 4px;color:#c4b5fd!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.table-wrap{overflow-x:auto;background:#12101f;border:1px solid rgba(196,181,253,.13);border-radius:14px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;min-width:650px;color:#e9e4f5!important}
+th,td{text-align:left;padding:14px;border-bottom:1px solid rgba(196,181,253,.11)!important}
+th{background:#1b1730!important;color:#d8b4fe!important;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{color:#d7d0e7!important;font-size:13px}
+tr:hover td{background:rgba(139,92,246,.055)}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:rgba(139,92,246,.15)!important;border:1px solid rgba(167,139,250,.2);color:#d8b4fe!important;font-size:12px}
+.error{background:rgba(239,68,68,.1)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.2);padding:12px;border-radius:9px;margin-bottom:15px}
+footer{text-align:center;padding:25px;color:#817894!important}
+@media(max-width:900px){header{margin-left:0;padding:18px 20px!important}.container{margin:22px 20px!important}}
+@media(max-width:600px){.filters form{display:block}.field{margin-bottom:12px}.filters .btn{margin:5px 4px 0 0}.cards,.grid{grid-template-columns:1fr}.container{margin:18px 14px!important}header{padding:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}?v=20261201">
 </head>
-<body>
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
 <header>
 <h2>Advance Billing System</h2>
-<a href="{% url 'dashboard' %}">â† Back to Dashboard</a>
+<a href="{% url 'dashboard' %}">Ã¢â€ Â Back to Dashboard</a>
 </header>
 
 <main class="container">
@@ -67,11 +124,11 @@ footer{text-align:center;padding:25px;color:#78857e}
 </section>
 
 <div class="cards">
-<div class="card"><small>Total Sales</small><h2>â‚¹{{ total_sales|floatformat:2 }}</h2></div>
-<div class="card"><small>Paid Amount</small><h2>â‚¹{{ paid_amount|floatformat:2 }}</h2></div>
-<div class="card"><small>Pending Amount</small><h2>â‚¹{{ pending_amount|floatformat:2 }}</h2></div>
-<div class="card"><small>Total GST</small><h2>â‚¹{{ gst_total|floatformat:2 }}</h2></div>
-<div class="card"><small>Draft Amount</small><h2>₹{{ draft_amount|floatformat:2 }}</h2></div>
+<div class="card"><small>Total Sales</small><h2>Ã¢â€šÂ¹{{ total_sales|floatformat:2 }}</h2></div>
+<div class="card"><small>Paid Amount</small><h2>Ã¢â€šÂ¹{{ paid_amount|floatformat:2 }}</h2></div>
+<div class="card"><small>Pending Amount</small><h2>Ã¢â€šÂ¹{{ pending_amount|floatformat:2 }}</h2></div>
+<div class="card"><small>Total GST</small><h2>Ã¢â€šÂ¹{{ gst_total|floatformat:2 }}</h2></div>
+<div class="card"><small>Draft Amount</small><h2>Ã¢â€šÂ¹{{ draft_amount|floatformat:2 }}</h2></div>
 </div>
 
 <section class="grid">
@@ -86,6 +143,7 @@ footer{text-align:center;padding:25px;color:#78857e}
 <div class="grid">
 <div><small>Paid</small><h2>{{ status_counts.PAID }}</h2></div>
 <div><small>Unpaid</small><h2>{{ status_counts.UNPAID }}</h2></div>
+<div><small>Partial</small><h2>{{ status_counts.PARTIAL }}</h2></div>
 <div><small>Draft</small><h2>{{ status_counts.DRAFT }}</h2></div>
 <div><small>Cancelled</small><h2>{{ status_counts.CANCELLED }}</h2></div>
 </div>
@@ -101,7 +159,7 @@ footer{text-align:center;padding:25px;color:#78857e}
 <tr>
 <td>{{ item.invoice_date|date:"d M Y" }}</td>
 <td>{{ item.invoice_count }}</td>
-<td>â‚¹{{ item.total|floatformat:2 }}</td>
+<td>Ã¢â€šÂ¹{{ item.total|floatformat:2 }}</td>
 </tr>
 {% empty %}
 <tr><td colspan="3">No sales records found.</td></tr>
@@ -123,7 +181,7 @@ footer{text-align:center;padding:25px;color:#78857e}
 <td>{{ invoice.customer.name }}</td>
 <td>{{ invoice.invoice_date|date:"d M Y" }}</td>
 <td><span class="status">{{ invoice.get_status_display }}</span></td>
-<td>â‚¹{{ invoice.grand_total|floatformat:2 }}</td>
+<td>Ã¢â€šÂ¹{{ invoice.grand_total|floatformat:2 }}</td>
 </tr>
 {% empty %}
 <tr><td colspan="5">No invoices found.</td></tr>
@@ -165,4 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 </body>
 </html>
+
+
+
 

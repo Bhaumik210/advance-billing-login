@@ -1,0 +1,2459 @@
+:root {
+    --workspace: #F8FAFC;
+    --surface: #FFFFFF;
+    --primary: #3730A3;
+    --primary-hover: #312E81;
+    --accent: #4F46E5;
+    --accent-soft: #EEF2FF;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --border: #E2E8F0;
+    --success: #059669;
+    --warning: #D97706;
+    --danger: #DC2626;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--workspace) !important;
+    color: var(--text-primary) !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    letter-spacing: -.35px;
+}
+
+p, small, .subtitle, .description, .muted {
+    color: var(--text-secondary);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color .2s ease, background .2s ease;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+button, .btn, input[type="submit"],
+.action, .submit-btn, .save-btn,
+.login-btn, .register-btn, .primary-btn {
+    border-radius: 9px !important;
+    font-weight: 650 !important;
+    transition: all .2s ease !important;
+}
+
+button:not(:disabled):hover,
+.btn:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover,
+.action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(55,48,163,.15) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+    background: #fff !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    padding: 10px 13px;
+    max-width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+    outline: none !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+button:disabled, input:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Indigo navigation */
+.sidebar {
+    background: linear-gradient(180deg,#3730A3,#312E81) !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: 5px 0 25px rgba(49,46,129,.10);
+}
+
+.sidebar .brand,
+.topbar-brand {
+    color: #fff !important;
+}
+
+.sidebar .logo {
+    max-width: 145px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.sidebar .nav a,
+.sidebar nav a {
+    color: #E0E7FF !important;
+    border-radius: 9px !important;
+    margin: 4px 0;
+    transition: all .2s ease;
+}
+
+.sidebar .nav a:hover,
+.sidebar .nav a.active,
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: #fff !important;
+    background: rgba(255,255,255,.16) !important;
+    transform: translateX(3px);
+}
+
+.premium-topbar, .topbar, .navbar,
+header, .user, .profile-dropdown {
+    background: #fff !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
+.premium-topbar, .topbar, .navbar {
+    box-shadow: 0 3px 15px rgba(15,23,42,.04) !important;
+}
+
+.brand-mark {
+    background: linear-gradient(135deg,#3730A3,#6366F1) !important;
+    color: white !important;
+    border-radius: 11px;
+}
+
+.menu-toggle {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid #C7D2FE !important;
+}
+
+.profile-avatar {
+    background: linear-gradient(135deg,#3730A3,#6366F1) !important;
+    color: white !important;
+    border-color: #E0E7FF !important;
+}
+
+.profile-dropdown a {
+    color: var(--text-primary) !important;
+}
+
+.profile-dropdown a:hover {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+}
+
+/* Premium card surfaces */
+.card, .panel, .table-card, .form-card,
+.content-card, .section-card, .report-card,
+.profile-card, .login-card, .register-card {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(15,23,42,.05) !important;
+    transform: none;
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.card:hover, .panel:hover {
+    box-shadow: 0 12px 28px rgba(15,23,42,.08) !important;
+}
+
+.card h2, .card h3, .section-title {
+    color: var(--primary) !important;
+}
+
+.main, main, .content, .page-container {
+    background: var(--workspace) !important;
+    color: var(--text-primary);
+}
+
+.welcome {
+    background: linear-gradient(115deg,#3730A3,#6366F1) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 25px rgba(79,70,229,.12) !important;
+}
+
+.welcome h1, .welcome h2, .welcome h3,
+.welcome p {
+    color: #fff !important;
+}
+
+.action, .btn-primary, .submit-btn,
+.save-btn, .login-btn, .register-btn,
+.primary-btn, input[type="submit"] {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.action:hover, .btn-primary:hover {
+    background: var(--primary-hover) !important;
+}
+
+.btn-light, .btn-secondary, .cancel-btn,
+.secondary-btn {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid #C7D2FE !important;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-color: var(--border) !important;
+}
+
+th {
+    background: var(--accent-soft) !important;
+    color: var(--primary) !important;
+    font-weight: 650;
+    text-align: left;
+}
+
+td, th {
+    border-bottom: 1px solid var(--border) !important;
+    padding: 12px 14px;
+}
+
+tbody tr:hover {
+    background: #F8FAFC;
+}
+
+/* Messages and status */
+.alert, .message, .success-message,
+.error-message {
+    border-radius: 9px !important;
+}
+
+.alert-success, .success-message {
+    background: #ECFDF5 !important;
+    color: #047857 !important;
+}
+
+.alert-danger, .error-message {
+    background: #FEF2F2 !important;
+    color: #B91C1C !important;
+}
+
+/* Footer */
+footer, .footer {
+    color: var(--text-secondary) !important;
+    border-color: var(--border);
+    font-size: 13px;
+}
+
+footer a, .footer a {
+    color: var(--primary) !important;
+}
+
+:focus-visible {
+    outline: 3px solid #A5B4FC !important;
+    outline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100% !important;
+    }
+
+    .main {
+        padding: 16px !important;
+        min-width: 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr !important;
+    }
+
+    .premium-topbar {
+        position: relative;
+        top: 0;
+        padding: 12px !important;
+        margin: 8px 0 18px !important;
+        min-height: 60px;
+    }
+
+    .topbar-brand {
+        font-size: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    input, select, textarea {
+        max-width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ADVANCE BILLING DASHBOARD POLISH V1 */
+
+/* Sidebar */
+.layout > .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    overflow-y: auto;
+    width: 260px;
+    padding: 26px 18px;
+    background: linear-gradient(180deg,#3730A3,#312E81) !important;
+    box-shadow: 5px 0 25px rgba(49,46,129,.10);
+}
+
+.layout > .sidebar .logo {
+    width: 132px;
+    height: 76px;
+    margin: 0 auto 18px;
+    border-radius: 13px;
+}
+
+.layout > .sidebar .brand {
+    font-size: 19px;
+    margin-bottom: 30px;
+    color: #fff !important;
+}
+
+.layout > .sidebar .nav a {
+    display: block;
+    padding: 12px 14px;
+    margin: 5px 0;
+    border-radius: 10px !important;
+    font-size: 13px;
+    color: #E0E7FF !important;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.layout > .sidebar .nav a:hover,
+.layout > .sidebar .nav a.active {
+    background: rgba(255,255,255,.17) !important;
+    color: #fff !important;
+    transform: translateX(3px);
+}
+
+/* Main workspace */
+.layout > .main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px clamp(18px,3vw,42px);
+    background: #F8FAFC !important;
+}
+
+/* Top navigation */
+.layout > .main > .premium-topbar {
+    min-height: 72px;
+    padding: 12px 22px;
+    margin-bottom: 28px;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 15px !important;
+    background: #fff !important;
+    box-shadow: 0 4px 18px rgba(15,23,42,.045) !important;
+}
+
+.layout > .main .menu-toggle {
+    width: auto;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 650;
+    border-radius: 10px !important;
+}
+
+/* Page heading */
+.layout > .main > .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 0 2px 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.layout > .main > .top h1 {
+    margin: 0;
+    font-size: clamp(23px,2.5vw,29px);
+    font-weight: 750;
+    color: #0F172A !important;
+}
+
+.layout > .main > .top .user {
+    padding: 10px 16px;
+    border: 1px solid #C7D2FE !important;
+    border-radius: 30px !important;
+    background: #EEF2FF !important;
+    color: #3730A3 !important;
+    box-shadow: none !important;
+}
+
+/* Welcome banner */
+.layout > .main > .welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 34px;
+    margin-bottom: 30px;
+    border: 0 !important;
+    border-radius: 18px !important;
+    background: linear-gradient(115deg,#3730A3,#4F46E5 65%,#6366F1) !important;
+    box-shadow: 0 12px 28px rgba(79,70,229,.15) !important;
+}
+
+.layout > .main > .welcome::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -65px;
+    top: -115px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.layout > .main > .welcome h2 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 9px;
+    font-size: clamp(22px,2.5vw,28px);
+    color: #fff !important;
+}
+
+.layout > .main > .welcome p {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: 0;
+    color: #E0E7FF !important;
+    font-size: 14px;
+}
+
+/* Management cards */
+.layout > .main > .section-title {
+    margin: 28px 0 17px;
+    font-size: 18px;
+    font-weight: 750;
+    color: #1E1B4B !important;
+}
+
+.layout > .main > .cards {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.layout > .main > .cards > .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 145px;
+    padding: 22px;
+    gap: 9px;
+    background: #fff !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 18px rgba(15,23,42,.035) !important;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.layout > .main > .cards > .card:hover {
+    transform: translateY(-4px);
+    border-color: #A5B4FC !important;
+    box-shadow: 0 12px 26px rgba(79,70,229,.09) !important;
+}
+
+.layout > .main > .cards > .card h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+    color: #3730A3 !important;
+}
+
+.layout > .main > .cards > .card p {
+    margin: 0;
+    color: #64748B !important;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Quick actions */
+.layout > .main > .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 5px;
+}
+
+.layout > .main > .actions .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 11px 18px;
+    border-radius: 10px !important;
+    background: #4F46E5 !important;
+    color: #fff !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.layout > .main > .actions .action:hover {
+    background: #4338CA !important;
+}
+
+/* Footer */
+.layout > .main > .footer {
+    margin-top: 38px;
+    padding-top: 18px;
+    border-top: 1px solid #E2E8F0;
+    color: #94A3B8 !important;
+}
+
+/* Responsive dashboard */
+@media(max-width:1050px) {
+    .layout > .main > .cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:650px) {
+    .layout > .sidebar {
+        position: relative;
+        top: auto;
+        height: auto;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .layout > .sidebar .logo {
+        width: 105px;
+        height: 62px;
+        margin-bottom: 10px;
+    }
+
+    .layout > .sidebar .brand {
+        margin-bottom: 15px;
+    }
+
+    .layout > .sidebar .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .layout > .sidebar .nav a {
+        padding: 10px 11px;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .layout > .main {
+        padding: 18px 15px !important;
+    }
+
+    .layout > .main > .premium-topbar {
+        padding: 11px;
+        margin-bottom: 20px;
+    }
+
+    .layout > .main > .cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .layout > .main > .cards > .card {
+        min-height: 120px;
+    }
+
+    .layout > .main > .welcome {
+        padding: 24px 21px;
+    }
+
+    .layout > .main > .top .user {
+        display: none;
+    }
+}
+/* =====================================================
+   ADVANCE BILLING - PRODUCTS & CUSTOMERS UI REDESIGN
+   Indigo SaaS Theme | Frontend only
+===================================================== */
+
+/* PRODUCT LIST */
+body:has(.table-card) {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+body:has(.table-card) .nav,
+body:has(.crumb) .nav {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    box-shadow: 0 4px 18px rgba(15,23,42,.04) !important;
+}
+body:has(.table-card) .logo,
+body:has(.crumb) .logo {
+    background: linear-gradient(135deg,#4F46E5,#6366F1) !important;
+}
+body:has(.table-card) .brand,
+body:has(.crumb) .brand {
+    color: #0F172A !important;
+}
+body:has(.table-card) .brand small,
+body:has(.crumb) .brand small {
+    color: #64748B !important;
+}
+body:has(.table-card) .container,
+body:has(.crumb) .container {
+    max-width: 1320px !important;
+}
+body:has(.table-card) .eyebrow {
+    color: #4F46E5 !important;
+}
+body:has(.table-card) h1,
+body:has(.crumb) h1 {
+    color: #0F172A !important;
+    letter-spacing: -1px !important;
+    font-weight: 750 !important;
+}
+body:has(.table-card) .desc,
+body:has(.crumb) .heading p {
+    color: #64748B !important;
+}
+body:has(.table-card) .add,
+body:has(.table-card) .search button,
+body:has(.crumb) .actions button {
+    background: linear-gradient(135deg,#4F46E5,#6366F1) !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: 0 5px 12px rgba(79,70,229,.18) !important;
+}
+body:has(.table-card) .search,
+body:has(.table-card) .table-card,
+body:has(.crumb) .card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 28px rgba(15,23,42,.045) !important;
+}
+body:has(.table-card) .search input,
+body:has(.crumb) input,
+body:has(.crumb) textarea {
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+}
+body:has(.table-card) .search input:focus,
+body:has(.crumb) input:focus,
+body:has(.crumb) textarea:focus {
+    border-color: #6366F1 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+}
+body:has(.table-card) table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+body:has(.table-card) th {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+    font-size: 11px !important;
+    letter-spacing: .7px !important;
+    padding: 17px 18px !important;
+}
+body:has(.table-card) td {
+    border-top: 1px solid #E2E8F0 !important;
+    color: #475569 !important;
+    padding: 17px 18px !important;
+}
+body:has(.table-card) tbody tr:hover {
+    background: #F8FAFF !important;
+}
+body:has(.table-card) .product-name,
+body:has(.table-card) .price {
+    color: #0F172A !important;
+}
+body:has(.table-card) .category {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+}
+body:has(.table-card) .stock-ok {
+    background: #ECFDF5 !important;
+    color: #047857 !important;
+}
+body:has(.table-card) .stock-low {
+    background: #FFF7ED !important;
+    color: #C2410C !important;
+}
+body:has(.table-card) .edit {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+    border-color: #C7D2FE !important;
+}
+body:has(.table-card) .delete {
+    background: #FEF2F2 !important;
+    color: #DC2626 !important;
+    border-color: #FECACA !important;
+}
+body:has(.table-card) .page-current {
+    background: #4F46E5 !important;
+    border-color: #4F46E5 !important;
+}
+body:has(.table-card) .page-link {
+    border-color: #E2E8F0 !important;
+}
+body:has(.table-card) .empty-icon {
+    color: #4F46E5 !important;
+}
+
+/* PRODUCT ADD / EDIT */
+body:has(.crumb) {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+body:has(.crumb) .card {
+    padding: 34px !important;
+}
+body:has(.crumb) .card h2 {
+    color: #0F172A !important;
+}
+body:has(.crumb) label {
+    color: #334155 !important;
+}
+body:has(.crumb) .nav a {
+    color: #4F46E5 !important;
+}
+body:has(.crumb) .crumb,
+body:has(.crumb) .sub,
+body:has(.crumb) .help {
+    color: #64748B !important;
+}
+body:has(.crumb) .back {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+}
+
+/* CUSTOMER LIST */
+body:has(.search-box) {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+body:has(.search-box) .navbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    box-shadow: 0 4px 18px rgba(15,23,42,.04) !important;
+}
+body:has(.search-box) .navbar h2 {
+    color: #0F172A !important;
+}
+body:has(.search-box) .container {
+    max-width: 1250px !important;
+}
+body:has(.search-box) .page-header h1 {
+    color: #0F172A !important;
+    font-size: 30px !important;
+    font-weight: 750 !important;
+}
+body:has(.search-box) .page-header p {
+    color: #64748B !important;
+}
+body:has(.search-box) .add-btn,
+body:has(.search-box) .search-btn {
+    background: linear-gradient(135deg,#4F46E5,#6366F1) !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+}
+body:has(.search-box) .search-box,
+body:has(.search-box) .card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 28px rgba(15,23,42,.045) !important;
+}
+body:has(.search-box) .search-input {
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+}
+body:has(.search-box) .search-input:focus {
+    border-color: #6366F1 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+}
+body:has(.search-box) table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+body:has(.search-box) th {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+    padding: 16px !important;
+    text-align: left !important;
+}
+body:has(.search-box) td {
+    padding: 16px !important;
+    border-top: 1px solid #E2E8F0 !important;
+    color: #475569 !important;
+}
+body:has(.search-box) tbody tr:hover {
+    background: #F8FAFF !important;
+}
+body:has(.search-box) .edit-btn {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    text-decoration: none !important;
+}
+body:has(.search-box) .delete-btn {
+    background: #FEF2F2 !important;
+    color: #DC2626 !important;
+    border: 1px solid #FECACA !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+}
+body:has(.search-box) .clear-btn {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+    border-color: #E2E8F0 !important;
+}
+
+/* CUSTOMER ADD / EDIT */
+body:has(.form-card) {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+body:has(.form-card) .navbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    box-shadow: 0 4px 18px rgba(15,23,42,.04) !important;
+}
+body:has(.form-card) .navbar h2 {
+    color: #0F172A !important;
+}
+body:has(.form-card) .navbar a,
+body:has(.form-card) .navbar span {
+    color: #4F46E5 !important;
+}
+body:has(.form-card) .container {
+    max-width: 850px !important;
+}
+body:has(.form-card) .page-header h1 {
+    color: #0F172A !important;
+    font-weight: 750 !important;
+}
+body:has(.form-card) .page-header p {
+    color: #64748B !important;
+}
+body:has(.form-card) .form-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 35px rgba(15,23,42,.06) !important;
+}
+body:has(.form-card) label {
+    color: #334155 !important;
+}
+body:has(.form-card) input,
+body:has(.form-card) textarea {
+    width: 100% !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    padding: 13px 14px !important;
+}
+body:has(.form-card) input:focus,
+body:has(.form-card) textarea:focus {
+    border-color: #6366F1 !important;
+    box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+    outline: none !important;
+}
+body:has(.form-card) .submit-btn,
+body:has(.form-card) .save-btn {
+    background: linear-gradient(135deg,#4F46E5,#6366F1) !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    padding: 13px 22px !important;
+}
+body:has(.form-card) .cancel-btn {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+    border-radius: 10px !important;
+    padding: 13px 22px !important;
+    text-decoration: none !important;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+    body:has(.table-card) .container,
+    body:has(.search-box) .container,
+    body:has(.crumb) .container,
+    body:has(.form-card) .container {
+        width: 94% !important;
+        margin: 24px auto !important;
+    }
+    body:has(.table-card) .table-scroll,
+    body:has(.search-box) .card {
+        overflow-x: auto !important;
+    }
+    body:has(.crumb) .card,
+    body:has(.form-card) .form-card {
+        padding: 20px !important;
+    }
+    body:has(.crumb) .grid {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+    body:has(.crumb) .actions,
+    body:has(.form-card) .button-row {
+        flex-wrap: wrap !important;
+    }
+}
+
+/* ADVANCE BILLING - INVOICES AND PAYMENTS REDESIGN V1 */
+
+/* CREATE INVOICE */
+body:has(#invoice-form) {
+    background: #f5f6ff;
+}
+body:has(#invoice-form) .page-container {
+    max-width: 1180px;
+    width: 92%;
+    margin: 36px auto 60px;
+}
+body:has(#invoice-form) .page-header {
+    margin-bottom: 26px;
+}
+body:has(#invoice-form) .page-header h1 {
+    color: #1e1b4b;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+body:has(#invoice-form) .page-header p {
+    color: #777b91;
+}
+body:has(#invoice-form) #invoice-form > .card {
+    background: #fff;
+    border: 1px solid #e7e8f5;
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 22px rgba(43, 39, 100, .045);
+}
+body:has(#invoice-form) .section-title {
+    color: #29245f;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 21px;
+}
+body:has(#invoice-form) .form-group label {
+    display: block;
+    color: #454568;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+body:has(#invoice-form) .form-group input,
+body:has(#invoice-form) .form-group select {
+    width: 100%;
+    min-height: 45px;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    padding: 11px 13px;
+    background: #fff;
+    color: #252447;
+    outline: none;
+}
+body:has(#invoice-form) .form-group input:focus,
+body:has(#invoice-form) .form-group select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .11);
+}
+body:has(#invoice-form) .product-row {
+    background: #fafaff;
+    border: 1px solid #e4e5f5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+body:has(#invoice-form) .row-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+body:has(#invoice-form) .row-heading h3 {
+    color: #373276;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+}
+body:has(#invoice-form) .fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 15px;
+}
+body:has(#invoice-form) .calculation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+body:has(#invoice-form) .calculation-item {
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #e9e9f5;
+    border-radius: 10px;
+    color: #77778e;
+    font-size: 12px;
+}
+body:has(#invoice-form) .calculation-item strong {
+    display: block;
+    color: #302b70;
+    font-size: 15px;
+    margin-top: 7px;
+}
+body:has(#invoice-form) #add-product,
+body:has(#invoice-form) .btn-add {
+    background: #eef0ff;
+    color: #4f46e5;
+    border: 1px solid #d9dcff;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: 750;
+    cursor: pointer;
+}
+body:has(#invoice-form) .btn-remove {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+body:has(#invoice-form) .summary-card {
+    background: #f7f7ff;
+    border: 1px solid #e4e5fa;
+    border-radius: 13px;
+    padding: 18px;
+    max-width: 600px;
+    margin-left: auto;
+}
+body:has(#invoice-form) .summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 2px;
+    color: #696982;
+    border-bottom: 1px solid #e8e8f4;
+}
+body:has(#invoice-form) .summary-row strong {
+    color: #302b70;
+}
+body:has(#invoice-form) .summary-row.total {
+    border: 0;
+    padding-top: 17px;
+    color: #29245f;
+    font-size: 16px;
+    font-weight: 800;
+}
+body:has(#invoice-form) .summary-row.total strong {
+    color: #4f46e5;
+    font-size: 21px;
+}
+body:has(#invoice-form) .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+body:has(#invoice-form) .btn-submit {
+    background: linear-gradient(120deg, #4f46e5, #6366f1);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 25px;
+    font-weight: 800;
+    cursor: pointer;
+}
+body:has(#invoice-form) .empty-message {
+    color: #77778e;
+    background: #f7f7ff;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+/* INVOICE LIST */
+body:has(.invoice-number) {
+    background: #f5f6ff;
+}
+body:has(.invoice-number) .navbar {
+    background: #fff;
+    border-bottom: 1px solid #e8e8f3;
+    padding: 15px 5%;
+}
+body:has(.invoice-number) .brand {
+    color: #29245f;
+    font-weight: 800;
+}
+body:has(.invoice-number) .nav-links a {
+    color: #666782;
+    border-radius: 8px;
+}
+body:has(.invoice-number) .nav-links a.active,
+body:has(.invoice-number) .nav-links a:hover {
+    background: #eef0ff;
+    color: #4f46e5;
+}
+body:has(.invoice-number) .container {
+    max-width: 1200px;
+    width: 92%;
+    margin: 36px auto 60px;
+}
+body:has(.invoice-number) .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+body:has(.invoice-number) .header h1 {
+    color: #29245f;
+    font-size: 30px;
+    font-weight: 800;
+}
+body:has(.invoice-number) .subtitle {
+    color: #777b91;
+}
+body:has(.invoice-number) .btn {
+    background: #4f46e5;
+    color: #fff;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: 750;
+    text-decoration: none;
+}
+body:has(.invoice-number) .summary,
+body:has(.invoice-number) .table-card {
+    background: #fff;
+    border: 1px solid #e7e8f5;
+    border-radius: 15px;
+    box-shadow: 0 5px 22px rgba(43, 39, 100, .04);
+}
+body:has(.invoice-number) .summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 21px 24px;
+    margin-bottom: 22px;
+}
+body:has(.invoice-number) .summary-label {
+    display: block;
+    color: #77778e;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+body:has(.invoice-number) .summary strong {
+    color: #302b70;
+    font-size: 27px;
+}
+body:has(.invoice-number) .summary-icon {
+    background: #eef0ff;
+    color: #4f46e5;
+    border-radius: 12px;
+    padding: 14px;
+}
+body:has(.invoice-number) .table-card {
+    overflow: hidden;
+}
+body:has(.invoice-number) .card-heading {
+    padding: 21px 23px;
+    border-bottom: 1px solid #ededf5;
+}
+body:has(.invoice-number) .card-heading h2 {
+    color: #302b70;
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+body:has(.invoice-number) .card-heading span {
+    color: #85859b;
+    font-size: 12px;
+}
+body:has(.invoice-number) .table-wrap {
+    overflow-x: auto;
+}
+body:has(.invoice-number) table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+body:has(.invoice-number) th {
+    background: #f7f7ff;
+    color: #666582;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+body:has(.invoice-number) th,
+body:has(.invoice-number) td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #ededf5;
+    text-align: left;
+    font-size: 13px;
+}
+body:has(.invoice-number) tbody tr:hover {
+    background: #fafaff;
+}
+body:has(.invoice-number) .invoice-number {
+    color: #4f46e5;
+    font-weight: 800;
+}
+body:has(.invoice-number) .amount {
+    color: #29245f;
+    font-weight: 800;
+}
+body:has(.invoice-number) .status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eef0ff;
+    color: #4f46e5;
+    font-size: 11px;
+    font-weight: 750;
+}
+body:has(.invoice-number) .download-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #eef0ff;
+    color: #4f46e5;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+}
+body:has(.invoice-number) .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+body:has(.invoice-number) .pagination a {
+    color: #4f46e5;
+    background: #f0f0ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+body:has(.invoice-number) .pagination .current {
+    color: #4b4770;
+    font-size: 12px;
+}
+body:has(.invoice-number) .pagination .disabled {
+    color: #aaa;
+    font-size: 12px;
+}
+body:has(.invoice-number) .empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: #77778e;
+}
+
+/* INVOICE DETAIL */
+body:has(.qr-section) {
+    background: #f5f6ff;
+}
+body:has(.qr-section) .container {
+    max-width: 1100px;
+    width: 92%;
+    margin: 38px auto 60px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e7e8f5;
+    border-radius: 17px;
+    box-shadow: 0 5px 22px rgba(43, 39, 100, .045);
+}
+body:has(.qr-section) .container > h2 {
+    color: #29245f;
+    font-size: 27px;
+    font-weight: 800;
+}
+body:has(.qr-section) .container > a {
+    display: inline-block;
+    padding: 11px 17px !important;
+    background: #4f46e5 !important;
+    border-radius: 9px !important;
+    font-weight: 750;
+}
+body:has(.qr-section) .container > .row {
+    display: flex;
+    gap: 8px;
+    padding: 13px 15px;
+    margin: 7px 0;
+    background: #f8f8ff;
+    border: 1px solid #ededf7;
+    border-radius: 9px;
+    color: #53536e;
+}
+body:has(.qr-section) .container h3 {
+    color: #302b70;
+    font-size: 18px;
+    margin: 27px 0 15px;
+}
+body:has(.qr-section) table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+}
+body:has(.qr-section) th {
+    background: #f1f1ff;
+    color: #555477;
+    font-size: 12px;
+}
+body:has(.qr-section) th,
+body:has(.qr-section) td {
+    padding: 13px;
+    border-bottom: 1px solid #e9e9f4;
+    text-align: left;
+    font-size: 13px;
+}
+body:has(.qr-section) .summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 18px;
+    background: #f8f8ff;
+    border: 1px solid #e8e8f5;
+    border-radius: 13px;
+}
+body:has(.qr-section) .summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px;
+    color: #666680;
+}
+body:has(.qr-section) .summary strong {
+    color: #302b70;
+}
+body:has(.qr-section) .summary .grand-total {
+    grid-column: 1 / -1;
+    border-top: 1px solid #dedff1;
+    color: #29245f;
+    font-weight: 800;
+}
+body:has(.qr-section) .summary .grand-total strong {
+    color: #4f46e5;
+    font-size: 20px;
+}
+body:has(.qr-section) .qr-section {
+    text-align: center;
+    padding: 22px;
+    margin: 22px 0;
+    background: #f8f8ff;
+    border: 1px solid #e8e8f5;
+    border-radius: 13px;
+}
+body:has(.qr-section) .qr-section img {
+    max-width: 180px;
+    height: auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e5e5f0;
+    border-radius: 12px;
+}
+
+/* INVOICE PAYMENTS */
+body:has(.card-paid) {
+    background: #f5f6ff !important;
+    color: #252447 !important;
+}
+body:has(.card-paid) .navbar {
+    background: #fff !important;
+    border-bottom: 1px solid #e7e8f5 !important;
+}
+body:has(.card-paid) .brand-icon {
+    background: #eef0ff !important;
+    color: #4f46e5 !important;
+}
+body:has(.card-paid) .nav-links a {
+    color: #666782 !important;
+}
+body:has(.card-paid) .nav-links a:hover,
+body:has(.card-paid) .nav-links a.active {
+    background: #eef0ff !important;
+    color: #4f46e5 !important;
+}
+body:has(.card-paid) .container {
+    max-width: 1200px;
+    width: 92%;
+    margin: 35px auto 60px !important;
+}
+body:has(.card-paid) h1 {
+    color: #29245f !important;
+    font-weight: 800;
+}
+body:has(.card-paid) .subtitle {
+    color: #777b91 !important;
+}
+body:has(.card-paid) .card,
+body:has(.card-paid) .panel {
+    background: #fff !important;
+    border: 1px solid #e7e8f5 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 22px rgba(43, 39, 100, .045) !important;
+}
+body:has(.card-paid) .card-label {
+    color: #77778e !important;
+}
+body:has(.card-paid) .card-value {
+    color: #302b70 !important;
+}
+body:has(.card-paid) .card-paid .card-value {
+    color: #4f46e5 !important;
+}
+body:has(.card-paid) .card-balance .card-value {
+    color: #b45309 !important;
+}
+body:has(.card-paid) .panel h2 {
+    color: #302b70 !important;
+    font-weight: 800;
+}
+body:has(.card-paid) .info-box {
+    background: #f8f8ff !important;
+    border: 1px solid #e9e9f5 !important;
+    border-radius: 10px !important;
+}
+body:has(.card-paid) .info-label {
+    color: #77778e !important;
+}
+body:has(.card-paid) .info-value {
+    color: #302b70 !important;
+}
+body:has(.card-paid) form label {
+    color: #454568 !important;
+}
+body:has(.card-paid) input,
+body:has(.card-paid) select,
+body:has(.card-paid) textarea {
+    border: 1px solid #dedff0 !important;
+    border-radius: 9px !important;
+}
+body:has(.card-paid) input:focus,
+body:has(.card-paid) select:focus,
+body:has(.card-paid) textarea:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .11) !important;
+}
+body:has(.card-paid) .btn {
+    background: #4f46e5 !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+}
+body:has(.card-paid) .btn-secondary {
+    background: #fff !important;
+    color: #4f46e5 !important;
+    border: 1px solid #dedff0 !important;
+}
+body:has(.card-paid) .success {
+    background: #eef0ff !important;
+    color: #3730a3 !important;
+    border: 1px solid #d9dcff;
+}
+body:has(.card-paid) .method {
+    background: #eef0ff !important;
+    color: #4f46e5 !important;
+}
+body:has(.card-paid) th {
+    background: #f7f7ff !important;
+    color: #666582 !important;
+}
+body:has(.card-paid) th,
+body:has(.card-paid) td {
+    border-bottom: 1px solid #ededf5 !important;
+}
+body:has(.card-paid) tr:hover {
+    background: #fafaff;
+}
+
+/* RESPONSIVE INVOICE PAGES */
+@media(max-width:800px) {
+    body:has(#invoice-form) .page-container,
+    body:has(.invoice-number) .container,
+    body:has(.qr-section) .container,
+    body:has(.card-paid) .container {
+        width: 94%;
+        margin-top: 22px;
+    }
+    body:has(.qr-section) .container {
+        padding: 19px;
+    }
+}
+@media(max-width:560px) {
+    body:has(#invoice-form) #invoice-form > .card {
+        padding: 17px;
+    }
+    body:has(#invoice-form) .product-row {
+        padding: 14px;
+    }
+    body:has(#invoice-form) .fields-grid {
+        grid-template-columns: 1fr;
+    }
+    body:has(#invoice-form) .summary-card {
+        max-width: 100%;
+    }
+    body:has(.invoice-number) .header {
+        align-items: flex-start;
+    }
+    body:has(.qr-section) .summary {
+        grid-template-columns: 1fr;
+    }
+    body:has(.qr-section) .summary .grand-total {
+        grid-column: auto;
+    }
+    body:has(.qr-section) .container {
+        padding: 14px;
+    }
+    body:has(.card-paid) .cards,
+    body:has(.card-paid) .layout,
+    body:has(.card-paid) .invoice-info,
+    body:has(.card-paid) .form-row {
+        grid-template-columns: 1fr !important;
+    }
+    body:has(.card-paid) .panel {
+        padding: 17px !important;
+    }
+}
+
+
+/* ADVANCE BILLING - AUTH AND QR REDESIGN V1 */
+
+/* AUTHENTICATION COMMON */
+body:has(.form-side),
+body:has(.register-wrapper),
+body:has(.wrapper),
+body:has(.register-card),
+body:has(main.card) {
+    background: #f5f6ff !important;
+    color: #252447;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body:has(.form-side) .page {
+    width: min(1100px, 94%);
+    min-height: 620px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(43,39,100,.12);
+}
+
+body:has(.form-side) .visual {
+    padding: 45px;
+    background: linear-gradient(145deg,#312e81,#4f46e5) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+body:has(.form-side) .visual .hero h1,
+body:has(.form-side) .visual .hero h1 span {
+    color: #fff !important;
+    font-size: clamp(29px,3vw,42px);
+    line-height: 1.2;
+}
+
+body:has(.form-side) .visual .hero p,
+body:has(.form-side) .visual .feature {
+    color: #e0e7ff !important;
+}
+
+body:has(.form-side) .visual .brand-mark {
+    background: #fff !important;
+    color: #4f46e5 !important;
+    border-radius: 10px;
+}
+
+body:has(.form-side) .form-side {
+    padding: 42px;
+    background: #fff !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body:has(.form-side) .form-heading h2 {
+    color: #29245f;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+body:has(.form-side) .role {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 12px;
+    background: #eef0ff !important;
+    color: #4f46e5 !important;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+body:has(.form-side) .form-group {
+    margin: 16px 0;
+}
+
+body:has(.form-side) .form-group label,
+body:has(.form-side) label {
+    display: block;
+    color: #454568;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+body:has(.form-side) input:not([type=checkbox]) {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    outline: none;
+}
+
+body:has(.form-side) input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+}
+
+body:has(.form-side) .login-btn {
+    width: 100%;
+    min-height: 47px;
+    background: linear-gradient(120deg,#4f46e5,#6366f1) !important;
+    color: white !important;
+    border: 0;
+    border-radius: 9px;
+    font-weight: 750;
+}
+
+body:has(.form-side) .form-options {
+    text-align: right;
+    margin: 12px 0 18px;
+}
+
+body:has(.form-side) .switch,
+body:has(.form-side) .secure {
+    text-align: center;
+    margin-top: 18px;
+    color: #77778e;
+    font-size: 13px;
+}
+
+body:has(.form-side) a {
+    color: #4f46e5;
+    font-weight: 650;
+}
+
+/* ADMIN REGISTRATION */
+body:has(#adminRegisterForm) {
+    background: #f5f6ff !important;
+}
+
+body:has(#adminRegisterForm) .topbar {
+    background: #fff !important;
+    border-bottom: 1px solid #e7e8f5;
+    box-shadow: 0 3px 15px rgba(43,39,100,.04);
+}
+
+body:has(#adminRegisterForm) .main {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(380px,.85fr);
+    gap: 28px;
+    max-width: 1400px;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+body:has(#adminRegisterForm) .hero {
+    background: linear-gradient(145deg,#312e81,#4f46e5);
+    border-radius: 20px;
+    padding: 35px;
+    color: #fff;
+}
+
+body:has(#adminRegisterForm) .hero h1,
+body:has(#adminRegisterForm) .hero h1 span,
+body:has(#adminRegisterForm) .hero p,
+body:has(#adminRegisterForm) .hero strong {
+    color: #fff !important;
+}
+
+body:has(#adminRegisterForm) .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+body:has(#adminRegisterForm) .feature {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    padding: 13px;
+    color: #fff;
+}
+
+body:has(#adminRegisterForm) .feature small {
+    display: block;
+    color: #dfe2ff;
+    margin-top: 5px;
+}
+
+body:has(#adminRegisterForm) .dashboard-scene {
+    background: #fff;
+    color: #302b70;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+body:has(#adminRegisterForm) .form-area {
+    display: flex;
+    align-items: center;
+}
+
+body:has(#adminRegisterForm) .register-card {
+    width: 100%;
+    background: #fff !important;
+    border: 1px solid #e7e8f5;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(43,39,100,.08);
+}
+
+body:has(#adminRegisterForm) .form-heading h2 {
+    color: #29245f;
+    font-weight: 800;
+}
+
+body:has(#adminRegisterForm) .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+body:has(#adminRegisterForm) .field.full {
+    grid-column: 1 / -1;
+}
+
+body:has(#adminRegisterForm) .field label {
+    display: block;
+    color: #454568;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+body:has(#adminRegisterForm) .input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    padding: 0 10px;
+}
+
+body:has(#adminRegisterForm) .input-wrap:focus-within {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.10);
+}
+
+body:has(#adminRegisterForm) .input-wrap input {
+    flex: 1;
+    min-width: 0;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 12px 8px;
+}
+
+body:has(#adminRegisterForm) .register-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(120deg,#4f46e5,#6366f1) !important;
+    color: #fff !important;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 750;
+}
+
+body:has(#adminRegisterForm) .terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 18px 0;
+    color: #666680;
+    font-size: 13px;
+}
+
+body:has(#adminRegisterForm) .terms input {
+    width: auto;
+    margin-top: 3px;
+}
+
+/* DISTRIBUTOR REGISTRATION AND OTP PAGES */
+body:has(.register-wrapper),
+body:has(.wrapper),
+body:has(main.card) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+body:has(.register-wrapper) .register-wrapper,
+body:has(.wrapper) .wrapper {
+    width: min(460px,100%);
+    margin: auto;
+}
+
+body:has(.register-wrapper) .brand,
+body:has(.wrapper) .brand {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+body:has(.register-wrapper) .brand h1,
+body:has(.wrapper) .brand h1 {
+    color: #29245f;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+body:has(.register-wrapper) .register-card,
+body:has(.wrapper) .card,
+body:has(main.card) {
+    width: 100%;
+    background: #fff !important;
+    padding: 30px;
+    border: 1px solid #e7e8f5;
+    border-radius: 17px;
+    box-shadow: 0 12px 35px rgba(43,39,100,.08);
+}
+
+body:has(.register-wrapper) .register-header,
+body:has(.wrapper) .card h2 {
+    text-align: center;
+    color: #29245f;
+}
+
+body:has(.register-wrapper) .form-group,
+body:has(.wrapper) .form-group,
+body:has(.wrapper) .group {
+    margin: 17px 0;
+}
+
+body:has(.register-wrapper) label,
+body:has(.wrapper) label,
+body:has(main.card) label {
+    display: block;
+    color: #454568;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+body:has(.register-wrapper) input:not([type=checkbox]),
+body:has(.wrapper) input,
+body:has(main.card) input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 13px;
+    background: #fff;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    outline: none;
+}
+
+body:has(.register-wrapper) input:focus,
+body:has(.wrapper) input:focus,
+body:has(main.card) input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.11);
+}
+
+body:has(.register-wrapper) button[type=submit],
+body:has(.wrapper) button[type=submit],
+body:has(main.card) button[type=submit] {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 12px;
+    background: linear-gradient(120deg,#4f46e5,#6366f1) !important;
+    color: #fff !important;
+    border: 0;
+    border-radius: 9px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+body:has(.register-wrapper) .error-message,
+body:has(.wrapper) .error,
+body:has(.wrapper) .message,
+body:has(main.card) .alert {
+    padding: 12px;
+    border-radius: 9px;
+    margin: 12px 0;
+}
+
+body:has(.register-wrapper) .login-link,
+body:has(.wrapper) .verify-link,
+body:has(.wrapper) .back-link,
+body:has(.wrapper) .links,
+body:has(main.card) > a {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+}
+
+body:has(.register-wrapper) a,
+body:has(.wrapper) a,
+body:has(main.card) a {
+    color: #4f46e5;
+    font-weight: 650;
+}
+
+/* REPORTS PAGE */
+body:has(.filters) {
+    background: #f5f6ff !important;
+    color: #252447;
+}
+
+body:has(.filters) > header {
+    background: linear-gradient(110deg,#312e81,#4f46e5) !important;
+    color: #fff !important;
+}
+
+body:has(.filters) > header h2,
+body:has(.filters) > header a {
+    color: #fff !important;
+}
+
+body:has(.filters) .filters,
+body:has(.filters) .card,
+body:has(.filters) .panel {
+    background: #fff !important;
+    border: 1px solid #e7e8f5;
+    border-radius: 15px;
+    box-shadow: 0 5px 22px rgba(43,39,100,.045);
+}
+
+body:has(.filters) .card h2 {
+    color: #4f46e5 !important;
+}
+
+body:has(.filters) .btn {
+    background: #4f46e5 !important;
+    color: #fff !important;
+    border-radius: 9px;
+}
+
+body:has(.filters) .btn-light {
+    background: #eef0ff !important;
+    color: #4f46e5 !important;
+}
+
+body:has(.filters) th {
+    background: #f1f1ff !important;
+    color: #3730a3 !important;
+}
+
+/* QR SCANNER */
+body:has(#video) {
+    background: #f5f6ff !important;
+}
+
+body:has(#video) .layout {
+    min-height: 100vh;
+    background: #f5f6ff !important;
+}
+
+body:has(#video) .sidebar {
+    background: linear-gradient(180deg,#312e81,#4338ca) !important;
+    color: #fff !important;
+    box-shadow: 5px 0 24px rgba(49,46,129,.12);
+}
+
+body:has(#video) .sidebar .brand {
+    color: #fff !important;
+}
+
+body:has(#video) .sidebar .nav a {
+    color: #e0e7ff !important;
+    border-radius: 9px;
+}
+
+body:has(#video) .sidebar .nav a:hover,
+body:has(#video) .sidebar .nav a.active {
+    background: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+}
+
+body:has(#video) .main {
+    background: #f5f6ff !important;
+}
+
+body:has(#video) .header h1 {
+    color: #29245f !important;
+    font-weight: 800;
+}
+
+body:has(#video) .panel {
+    background: #fff !important;
+    border: 1px solid #e7e8f5 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 22px rgba(43,39,100,.045) !important;
+}
+
+body:has(#video) .panel h2 {
+    color: #302b70 !important;
+}
+
+body:has(#video) .camera-box {
+    background: #171638 !important;
+    border-radius: 13px;
+}
+
+body:has(#video) .camera-placeholder {
+    color: #e0e7ff !important;
+}
+
+body:has(#video) .btn:not(.secondary) {
+    background: #4f46e5 !important;
+    color: #fff !important;
+    border-radius: 9px;
+}
+
+body:has(#video) .btn.secondary {
+    background: #eef0ff !important;
+    color: #4f46e5 !important;
+}
+
+body:has(#video) .upload-box {
+    background: #f8f8ff !important;
+    border-color: #a5a5ef !important;
+    border-radius: 12px;
+}
+
+body:has(#video) .result {
+    background: #eef0ff !important;
+    border-color: #c7d2fe !important;
+}
+
+body:has(#video) .result h3 {
+    color: #3730a3 !important;
+}
+
+/* RESPONSIVE AUTH AND QR */
+@media(max-width:900px) {
+    body:has(#adminRegisterForm) .main {
+        grid-template-columns: 1fr;
+    }
+    body:has(.form-side) .page {
+        grid-template-columns: 1fr;
+    }
+    body:has(.form-side) .visual {
+        padding: 28px;
+    }
+}
+
+@media(max-width:650px) {
+    body:has(#adminRegisterForm) .main {
+        padding: 0 14px;
+    }
+    body:has(#adminRegisterForm) .form-grid,
+    body:has(#adminRegisterForm) .features {
+        grid-template-columns: 1fr;
+    }
+    body:has(.form-side) .form-side {
+        padding: 25px;
+    }
+    body:has(.register-wrapper) .register-card,
+    body:has(.wrapper) .card,
+    body:has(main.card) {
+        padding: 22px;
+    }
+    body:has(#video) .layout {
+        display: block;
+    }
+    body:has(#video) .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+    body:has(#video) .main {
+        padding: 18px;
+    }
+}
+
+
+/* DISTRIBUTOR PROFILE INDIGO POLISH */
+body:has(.profile-card) {
+    background: #F8FAFC;
+    color: #0F172A;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+.profile-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(15,23,42,.06);
+}
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #E2E8F0;
+}
+.company-logo, .avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 16px;
+    object-fit: contain;
+    border: 1px solid #E2E8F0;
+    background: #EEF2FF;
+}
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4338CA;
+    font-size: 34px;
+    font-weight: 800;
+}
+.profile-title h2 {
+    color: #0F172A;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+.profile-title p {
+    color: #64748B;
+    margin-top: 5px;
+}
+.profile-details { padding-top: 24px; }
+.section-title {
+    color: #4338CA;
+    font-size: 16px;
+    font-weight: 750;
+    margin-bottom: 16px;
+}
+.detail-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 18px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #F1F5F9;
+}
+.detail-row:nth-child(even) { background: #F8FAFC; }
+.detail-row .label {
+    color: #64748B;
+    font-size: 13px;
+    font-weight: 600;
+}
+.detail-row .value {
+    color: #0F172A;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.business-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #E2E8F0;
+}
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #DCFCE7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+}
+.profile-actions { margin-top: 25px; }
+.profile-actions .edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#4338CA,#6366F1);
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+.profile-actions .edit-btn:hover {
+    background: #3730A3;
+    transform: translateY(-2px);
+}
+@media(max-width:600px) {
+    .profile-card { padding: 20px 16px; }
+    .profile-top { align-items: flex-start; gap: 14px; }
+    .company-logo, .avatar { width: 68px; height: 68px; }
+    .profile-title h2 { font-size: 18px; }
+    .detail-row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* HOMEPAGE INDIGO STYLE PROTECTION */
+body:has(.site-header) {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    background: #FFFFFF !important;
+    color: #17172D !important;
+}
+.site-header .navbar {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+.site-header .nav-links a,
+.site-header .nav-dropdown summary {
+    color: #555B72 !important;
+}
+.site-header .nav-links a:hover,
+.site-header .nav-dropdown summary:hover {
+    color: #4F46E5 !important;
+}
+.site-header .nav-cta,
+.hero .btn-primary {
+    background: #4F46E5 !important;
+    color: #FFFFFF !important;
+}
+.site-header .nav-cta:hover,
+.hero .btn-primary:hover {
+    background: #3730A3 !important;
+}
+.site-header .dropdown-menu {
+    background: #FFFFFF !important;
+}
+.site-header .dropdown-menu a:hover {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+}
+.site-footer {
+    background: #17172F !important;
+    color: #FFFFFF !important;
+}
+@media(prefers-reduced-motion:reduce) {
+    body:has(.site-header) *, body:has(.site-header) *::before,
+    body:has(.site-header) *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* FINAL FIX: DISTRIBUTOR REGISTRATION DESKTOP + MOBILE LAYOUT */
+body:has(.register-wrapper) {
+    min-height: 100vh !important;
+    padding: 28px 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body:has(.register-wrapper) .register-wrapper {
+    width: min(900px, 100%) !important;
+    max-width: 900px !important;
+    margin: auto !important;
+    display: grid !important;
+    grid-template-columns: 0.9fr 1.1fr !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+}
+
+body:has(.register-wrapper) .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-height: 540px !important;
+    margin: 0 !important;
+    padding: 48px 38px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+body:has(.register-wrapper) .brand h1 {
+    color: #fff !important;
+    font-size: 34px !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+}
+
+body:has(.register-wrapper) .brand p {
+    color: #E0E7FF !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    text-align: left !important;
+}
+
+body:has(.register-wrapper) .register-card {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 42px 48px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.register-wrapper) .register-header {
+    text-align: left !important;
+}
+
+body:has(.register-wrapper) .register-header h2 {
+    font-size: 27px !important;
+    text-align: left !important;
+}
+
+body:has(.register-wrapper) .register-header p {
+    text-align: left !important;
+}
+
+body:has(.register-wrapper) .register-card input {
+    width: 100% !important;
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+}
+
+body:has(.register-wrapper) .register-card button {
+    width: 100% !important;
+    min-height: 46px !important;
+}
+
+body:has(.register-wrapper) .login-link {
+    text-align: center !important;
+}
+
+body:has(.register-wrapper) .footer {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.register-wrapper) {
+        padding: 18px 14px !important;
+        align-items: flex-start !important;
+    }
+
+    body:has(.register-wrapper) .register-wrapper {
+        width: min(520px, 100%) !important;
+        max-width: 520px !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    body:has(.register-wrapper) .brand {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        min-height: 150px !important;
+        padding: 28px 26px !important;
+    }
+
+    body:has(.register-wrapper) .brand h1 {
+        font-size: 26px !important;
+    }
+
+    body:has(.register-wrapper) .register-card {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        padding: 30px 26px !important;
+    }
+
+    body:has(.register-wrapper) .footer {
+        grid-column: 1 !important;
+    }
+}
+
+@media (max-width: 380px) {
+    body:has(.register-wrapper) .register-card {
+        padding: 24px 18px !important;
+    }
+}

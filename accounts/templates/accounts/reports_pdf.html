@@ -4,84 +4,25 @@
 <meta charset="UTF-8">
 <title>Billing Business Report</title>
 <style>
-@page {
-    size: A4;
-    margin: 28px 24px;
-}
-body {
-    font-family: Helvetica, Arial, sans-serif;
-    color: #24352d;
-    font-size: 11px;
-    line-height: 1.4;
-}
-.header {
-    background-color: #087f5b;
-    color: white;
-    padding: 18px;
-}
-.header h1 {
-    font-size: 22px;
-    margin: 0 0 8px 0;
-}
-.header p {
-    margin: 4px 0;
-    font-size: 10px;
-}
-h2 {
-    color: #087f5b;
-    font-size: 15px;
-    margin-top: 20px;
-    margin-bottom: 8px;
-}
-.summary {
-    width: 100%;
-    margin-top: 10px;
-    border-collapse: collapse;
-}
-.summary td {
-    width: 50%;
-    padding: 12px;
-    border: 1px solid #dce9e1;
-    background-color: #f2f8f4;
-}
-.metric-label {
-    color: #607468;
-    font-size: 10px;
-}
-.metric-value {
-    font-size: 17px;
-    color: #087f5b;
-    font-weight: bold;
-}
-table.data {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-}
-table.data th {
-    background-color: #087f5b;
-    color: white;
-    padding: 9px 7px;
-    text-align: left;
-    font-size: 10px;
-}
-table.data td {
-    border: 1px solid #dce5de;
-    padding: 8px 7px;
-    font-size: 10px;
-    word-wrap: break-word;
-}
-.status-table td {
-    background-color: #f4f8f6;
-    padding: 9px;
-    border: 1px solid #dce5de;
-}
-.footer {
-    margin-top: 22px;
-    text-align: center;
-    color: #78857e;
-    font-size: 10px;
-}
+@page{size:A4;margin:28px 24px}
+*{box-sizing:border-box}
+body{font-family:Helvetica,Arial,sans-serif;color:#242039;font-size:11px;line-height:1.5;background:#fff}
+.header{background:#17142a;color:#fff;padding:20px;border-top:5px solid #8b5cf6}
+.header h1{font-size:23px;margin:0 0 8px;font-weight:bold;color:#fff}
+.header p{margin:4px 0;font-size:10px;color:#ddd6fe}
+h2{color:#6d28d9;font-size:15px;margin-top:21px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #ddd6fe}
+.summary{width:100%;margin-top:10px;border-collapse:collapse}
+.summary td{width:50%;padding:12px;border:1px solid #ddd6fe;background:#f5f3ff}
+.metric-label{color:#6b6480;font-size:10px}
+.metric-value{font-size:17px;color:#6d28d9;font-weight:bold;margin-top:3px}
+table.data{width:100%;border-collapse:collapse;margin-top:8px}
+table.data th{background:#292044;color:#fff;padding:9px 7px;text-align:left;font-size:10px}
+table.data td{border:1px solid #e3def0;padding:8px 7px;font-size:10px;word-wrap:break-word}
+table.data tr:nth-child(even) td{background:#f8f7fc}
+.status-table td{padding:9px}
+.footer{margin-top:22px;text-align:center;color:#77718a;font-size:10px;border-top:1px solid #e3def0;padding-top:10px}
+tr{page-break-inside:avoid}
+h2{page-break-after:avoid}
 </style>
 </head>
 <body>
@@ -105,21 +46,7 @@ table.data td {
         <div class="metric-value">Rs. {{ paid_amount|floatformat:2 }}</div>
     </td>
 </tr>
-<tr>
-    <td>
-        <div class="metric-label">Pending Amount</div>
-        <div class="metric-value">Rs. {{ pending_amount|floatformat:2 }}</div>
-    </td>
-    <td>
-        <div class="metric-label">Total GST</div>
-        <div class="metric-value">Rs. {{ gst_total|floatformat:2 }}</div>
-    </td>
-    <td>
-        <div class="metric-label">Draft Amount</div>
-        <div class="metric-value">Rs. {{ draft_amount|floatformat:2 }}</div>
-    </td>
-    </td>
-</tr>
+<tr><td><div class="metric-label">Pending Amount</div><div class="metric-value">Rs. {{ pending_amount|floatformat:2 }}</div></td><td><div class="metric-label">Total GST</div><div class="metric-value">Rs. {{ gst_total|floatformat:2 }}</div></td></tr><tr><td><div class="metric-label">Draft Amount</div><div class="metric-value">Rs. {{ draft_amount|floatformat:2 }}</div></td><td></td></tr>
 </table>
 
 <h2>Business Overview</h2>
@@ -181,9 +108,10 @@ table.data td {
 </table>
 
 <div class="footer">
-    Advance Billing System — Generated Report
+    Advance Billing System â€” Generated Report
 </div>
 
 </body>
 </html>
+
 

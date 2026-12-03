@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,77 +6,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b18">
 <title>Distributor Login | Advance Billing System</title>
-<style>
-:root{--bg:#101b18;--panel:#172722;--gold:#d7ad68;--gold2:#f0d5a0;--muted:#a9b9b1;--white:#f7f8f4;--line:rgba(255,255,255,.12);--danger:#ffb4a9}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 12%,#294638 0,transparent 34%),radial-gradient(circle at 90% 85%,#263c32 0,transparent 32%),var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--white);display:grid;place-items:center;padding:34px}
-.page{width:min(1080px,100%);min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;background:#14221d;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 90px #0008}
-.visual{padding:58px 54px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(39,72,55,.92),rgba(17,32,26,.98));position:relative;overflow:hidden}
-.visual:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff16;border-radius:50%;right:-150px;bottom:-150px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
-.brand{display:flex;align-items:center;gap:13px;font-weight:700;letter-spacing:.2px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--gold);color:#18251e;display:grid;place-items:center;font-size:20px;font-weight:900}
-.eyebrow{color:var(--gold2);font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;margin:0 0 18px}
-.hero h1{font-size:clamp(36px,4vw,53px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 20px;max-width:490px}.hero h1 span{color:var(--gold2)}
-.hero p{color:#c0cec6;line-height:1.8;max-width:430px;font-size:15px}
-.features{display:grid;gap:15px;margin-top:34px}.feature{display:flex;align-items:center;gap:13px;color:#e2eae5;font-size:14px}.feature-icon{width:34px;height:34px;border:1px solid #ffffff24;border-radius:10px;display:grid;place-items:center;color:var(--gold2)}
-.visual-foot{color:#9caf9f;font-size:12px;letter-spacing:.4px;position:relative;z-index:1}
-.form-side{padding:54px 58px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#1b2c25,#14221d)}
-.form-logo{display:flex;justify-content:center;margin-bottom:25px}.form-logo img{width:76px;height:76px;object-fit:contain;border-radius:16px}
-.role{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);background:#d7ad6818;border:1px solid #d7ad6840;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:0 auto 17px}
-.form-heading{text-align:center;margin-bottom:30px}.form-heading h2{font-size:29px;letter-spacing:-.7px;margin:0 0 9px}.form-heading p{margin:0;color:var(--muted);font-size:14px}
-.error-message{padding:12px 14px;border:1px solid #e78c8066;background:#a83d3024;color:#ffd0c9;border-radius:11px;font-size:13px;margin-bottom:18px}
-.form-group{margin-bottom:19px}.form-group label{display:block;color:#e1e9e3;font-size:13px;font-weight:600;margin-bottom:9px}
-.input-wrap{position:relative}.form-group input{width:100%;height:51px;padding:0 15px;border:1px solid #ffffff20;border-radius:11px;background:#0e1915;color:#fff;font-size:14px;outline:none;transition:.2s}
-.form-group input::placeholder{color:#71847a}.form-group input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7ad6820}
-.password-input{padding-right:78px!important}.toggle-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--gold2);font-size:12px;font-weight:700;cursor:pointer;padding:8px}
-.form-options{display:flex;justify-content:flex-end;margin:-5px 0 22px}.form-options a,.switch a{color:var(--gold2);text-decoration:none;font-size:13px;font-weight:600}.form-options a:hover,.switch a:hover{text-decoration:underline}
-.login-btn{width:100%;height:52px;border:0;border-radius:11px;background:linear-gradient(110deg,#c99a50,#e4c184);color:#1b241d;font-size:14px;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 9px 24px #c99a5026;transition:transform .2s,filter .2s}
-.login-btn:hover{filter:brightness(1.07);transform:translateY(-2px)}.login-btn:focus-visible,.toggle-password:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.switch{text-align:center;color:#a9b9b1;font-size:13px;margin-top:22px;line-height:1.9}.switch a{margin-left:4px}.secure{text-align:center;color:#73877c;font-size:11px;margin-top:27px}
-@media(max-width:760px){body{padding:15px}.page{grid-template-columns:1fr;max-width:520px}.visual{padding:30px;min-height:290px}.hero h1{font-size:34px}.hero p{font-size:13px}.features{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.feature{font-size:12px}.visual-foot{margin-top:25px}.form-side{padding:38px 28px}}
+<style id="TRAIL_DISTRIBUTOR_LOGIN">
+:root{--bg:#090812;--panel:#17142a;--line:rgba(196,181,253,.16);--text:#f2efff;--muted:#a49bbd;--violet:#8b5cf6;--lavender:#c4b5fd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:30px 20px;display:grid;place-items:center;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 10%,rgba(109,40,217,.22),transparent 34%),radial-gradient(circle at 90% 90%,rgba(99,102,241,.16),transparent 32%),var(--bg)}
+.page{width:min(1100px,100%);min-height:650px;display:grid;grid-template-columns:1fr .9fr;overflow:hidden;border:1px solid var(--line);border-radius:25px;background:#141122;box-shadow:0 30px 90px #0009}
+.visual{display:flex;flex-direction:column;justify-content:space-between;padding:55px 52px;background:radial-gradient(circle at 80% 15%,rgba(192,132,252,.2),transparent 35%),linear-gradient(145deg,#24173f,#17132b 65%,#11101e);position:relative;overflow:hidden}
+.visual:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff12;border-radius:50%;right:-210px;bottom:-190px;box-shadow:0 0 0 35px #ffffff06,0 0 0 75px #ffffff04;pointer-events:none}
+.brand{display:flex;align-items:center;gap:13px;font-size:14px;font-weight:800;letter-spacing:1px;position:relative;z-index:1}
+.brand-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#c084fc,#8b5cf6);color:white;font-size:23px;font-weight:900;box-shadow:0 8px 20px #8b5cf644}
+.hero{position:relative;z-index:1}
+.eyebrow{color:#d8b4fe;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{max-width:500px;margin:0 0 20px;font-size:clamp(36px,4vw,53px);line-height:1.12;letter-spacing:-1.8px;color:#fff}
+.hero h1 span{background:linear-gradient(90deg,#e9d5ff,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:430px;color:#c5bddb;font-size:15px;line-height:1.8}
+.features{display:grid;gap:15px;margin-top:32px}
+.feature{display:flex;align-items:center;gap:13px;color:#e9e4f5;font-size:14px}
+.feature-icon{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:11px;background:#ffffff09;color:#d8b4fe;font-size:17px}
+.visual-foot{color:#a49bbd;font-size:11px;letter-spacing:1px;position:relative;z-index:1}
+.form-side{display:flex;flex-direction:column;justify-content:center;padding:48px 55px;background:radial-gradient(ellipse at 90% 5%,rgba(109,40,217,.15),transparent 42%),linear-gradient(160deg,#1b1730,#12101f)}
+.form-logo{display:flex;justify-content:center;margin-bottom:22px}
+.form-logo img{width:76px;height:76px;object-fit:contain;border-radius:15px}
+.role{align-self:center;padding:8px 15px;margin-bottom:17px;border:1px solid #a78bfa40;border-radius:30px;background:#8b5cf618;color:#d8b4fe;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.form-heading{text-align:center;margin-bottom:28px}
+.form-heading h2{margin:0 0 9px;font-size:29px;letter-spacing:-.7px;color:#fff}
+.form-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.error-message{padding:12px 14px;margin-bottom:18px;border:1px solid #f8717166;border-radius:11px;background:#a83d3024;color:#ffd0c9;font-size:13px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:9px;color:#ded6ed;font-size:13px;font-weight:600}
+.input-wrap{position:relative}
+.form-group input{width:100%;height:52px;padding:0 15px;border:1px solid #ffffff25;border-radius:11px;outline:none;background:#0c0a17;color:white;font-size:14px;transition:.2s}
+.form-group input::placeholder{color:#817894}
+.form-group input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf626}
+.password-input{padding-right:78px!important}
+.toggle-password{position:absolute;top:50%;right:10px;transform:translateY(-50%);padding:8px;border:0;border-radius:8px;background:transparent;color:#d8b4fe;font-size:12px;font-weight:700;cursor:pointer}
+.toggle-password:hover{background:#8b5cf626;color:#fff}
+.form-options{display:flex;justify-content:flex-end;margin:-4px 0 22px}
+.form-options a,.switch a{color:#c4b5fd;font-size:13px;font-weight:600;text-decoration:none}
+.form-options a:hover,.switch a:hover{color:#e9d5ff;text-decoration:underline;text-underline-offset:4px}
+.login-btn{width:100%;height:53px;border:0;border-radius:11px;background:linear-gradient(110deg,#c084fc,#8b5cf6 60%,#6366f1);color:white;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 9px 24px #8b5cf633;transition:.2s}
+.login-btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 13px 28px #8b5cf644}
+.switch{margin-top:22px;color:var(--muted);text-align:center;font-size:13px;line-height:2}
+.switch a{margin-left:4px}
+.secure{margin-top:26px;color:#817894;text-align:center;font-size:11px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+@media(max-width:760px){body{padding:16px}.page{max-width:520px;grid-template-columns:1fr}.visual{min-height:340px;padding:32px}.hero h1{font-size:35px}.hero p{font-size:13px}.features{grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.feature{font-size:12px}.visual-foot{margin-top:25px}.form-side{padding:38px 30px}}
 @media(max-width:390px){body{padding:8px}.visual{padding:24px}.form-side{padding:32px 20px}.features{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*:after{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
 </head>
 <body>
 {% include "accounts/partials/toast_messages.html" %}
 <main class="page">
 <section class="visual">
-  <div class="brand"><span class="brand-mark">A</span><span>ADVANCE BILLING</span></div>
-  <div class="hero">
-    <p class="eyebrow">Smart business. Simplified.</p>
-    <h1>Billing made simple.<br><span>Business made smarter.</span></h1>
-    <p>Manage your billing operations with clarity, speed and confidence ? all from one secure workspace.</p>
-    <div class="features">
-      <div class="feature"><span class="feature-icon">?</span> Smart invoice management</div>
-      <div class="feature"><span class="feature-icon">?</span> QR-enabled billing</div>
-      <div class="feature"><span class="feature-icon">?</span> Organized records</div>
-      <div class="feature"><span class="feature-icon">?</span> Secure access</div>
-    </div>
-  </div>
-  <div class="visual-foot">ADVANCE BILLING SYSTEM WITH QR ? BUILT FOR BETTER BUSINESS</div>
+<div class="brand"><span class="brand-mark">A</span><span>ADVANCE BILLING</span></div>
+<div class="hero">
+<p class="eyebrow">Smart business. Simplified.</p>
+<h1>Billing made simple.<br><span>Business made smarter.</span></h1>
+<p>Manage your billing operations with clarity, speed and confidence â€” all from one secure workspace.</p>
+<div class="features">
+<div class="feature"><span class="feature-icon">â–¤</span>Smart invoice management</div>
+<div class="feature"><span class="feature-icon">â–¦</span>QR-enabled billing</div>
+<div class="feature"><span class="feature-icon">âœ“</span>Organized records</div>
+<div class="feature"><span class="feature-icon">â™§</span>Secure access</div>
+</div>
+</div>
+<div class="visual-foot">ADVANCE BILLING SYSTEM WITH QR Â· BUILT FOR BETTER BUSINESS</div>
 </section>
 <section class="form-side">
-  <div class="form-logo"><img src="{% static 'accounts/images/logo.png' %}" alt="Advance Billing System logo"></div>
-  <div class="role">? Distributor portal</div>
-  <div class="form-heading"><h2>Welcome back</h2><p>Sign in to access your distributor workspace.</p></div>
-  {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
-  <form method="POST">
-    {% csrf_token %}
-    <div class="form-group">
-      <label for="username">Username or email</label>
-      <input type="text" id="username" name="username" placeholder="Enter your username or email" autocomplete="username" required>
-    </div>
-    <div class="form-group">
-      <label for="password">Password</label>
-      <div class="input-wrap">
-        <input class="password-input" type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
-        <button class="toggle-password" type="button" id="togglePassword" aria-label="Show password" aria-controls="password">Show</button>
-      </div>
-    </div>
-    <div class="form-options"><a href="{% url 'forgot_password' %}">Forgot Password?</a></div>
-    <button type="submit" class="login-btn">Sign In as Distributor</button>
-  </form>
-  <div class="switch">New distributor?<br><a href="{% url 'distributor_register' %}">Distributor Register</a> <br>Admin account? <a href="{% url 'admin_login' %}">Admin Login</a></div>
-  <div class="secure">Your account is protected with secure sign-in.</div>
+<div class="form-logo"><img src="{% static 'accounts/images/logo.png' %}" alt="Advance Billing System logo"></div>
+<div class="role">â—† Distributor portal</div>
+<div class="form-heading"><h2>Welcome back</h2><p>Sign in to access your distributor workspace.</p></div>
+{% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
+<form method="POST">
+{% csrf_token %}
+<div class="form-group">
+<label for="username">Username or email</label>
+<input type="text" id="username" name="username" placeholder="Enter your username or email" autocomplete="username" required>
+</div>
+<div class="form-group">
+<label for="password">Password</label>
+<div class="input-wrap">
+<input class="password-input" type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+<button class="toggle-password" type="button" id="togglePassword" aria-label="Show password" aria-controls="password">Show</button>
+</div>
+</div>
+<div class="form-options"><a href="{% url 'forgot_password' %}">Forgot Password?</a></div>
+<button type="submit" class="login-btn">Sign In as Distributor</button>
+</form>
+<div class="switch">New distributor?<br><a href="{% url 'distributor_register' %}">Distributor Register</a><br>Admin account? <a href="{% url 'admin_login' %}">Admin Login</a></div>
+<div class="secure">Your account is protected with secure sign-in.</div>
 </section>
 </main>
 <script>
@@ -93,3 +113,4 @@
 </script>
 </body>
 </html>
+

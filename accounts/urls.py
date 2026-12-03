@@ -7,6 +7,7 @@ urlpatterns = [
     path("login/admin/", views.admin_login, name="admin_login"),
     path("logout/", views.user_logout, name="logout"),
     path("admin-password/otp/", views.admin_generate_otp, name="admin_generate_otp"),
+    path("admin-password/verify/", views.admin_verify_otp, name="admin_verify_otp"),
     path("admin-password/", views.admin_forgot_password, name="admin_forgot_password"),
     path("login/distributor/", views.distributor_login, name="distributor_login"),
     path("register/distributor/", views.distributor_register, name="distributor_register"),

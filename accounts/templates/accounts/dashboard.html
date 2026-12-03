@@ -1,235 +1,371 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Distributor Dashboard</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f8f5;color:#18352a}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#064e3b;color:white;padding:28px 18px;flex-shrink:0}
-.logo{width:145px;height:85px;object-fit:contain;background:white;border-radius:12px;padding:8px;margin:0 auto 25px;display:block}
-.brand{text-align:center;font-size:20px;font-weight:700;margin-bottom:35px}
-.nav a{display:block;text-decoration:none;color:#d1fae5;padding:14px 16px;border-radius:9px;margin:7px 0;font-size:14px}
-.nav a:hover,.nav a.active{background:#10b981;color:white}
-.main{flex:1;padding:35px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:35px}
-.top h1{font-size:27px;color:#064e3b}
-.user{background:white;padding:12px 18px;border-radius:10px;box-shadow:0 3px 15px #0000000a}
-.welcome{background:linear-gradient(120deg,#065f46,#10b981);color:white;padding:30px;border-radius:16px;margin-bottom:28px}
-.welcome h2{font-size:25px;margin-bottom:10px}
-.welcome p{color:#ecfdf5}
-.section-title{font-size:19px;margin:25px 0 18px;color:#064e3b}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:white;border:1px solid #e4eee8;border-radius:14px;padding:23px;text-decoration:none;color:#18352a;transition:.2s;box-shadow:0 4px 15px #00000008}
-.card:hover{transform:translateY(-4px);border-color:#10b981;box-shadow:0 8px 22px #064e3b12}
-.card .symbol{font-size:27px;margin-bottom:17px}
-.card h3{font-size:17px;margin-bottom:8px;color:#065f46}
-.card p{font-size:13px;color:#718078;line-height:1.5}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.action{background:#065f46;color:white;text-decoration:none;padding:13px 19px;border-radius:9px;font-size:14px;font-weight:bold}
-.action:hover{background:#047857}
-.footer{margin-top:45px;color:#829087;font-size:12px}
-@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:18px}.logo{width:110px;height:65px;margin-bottom:10px}.brand{margin-bottom:15px}.nav{display:flex;flex-wrap:wrap;gap:5px}.nav a{padding:10px;font-size:12px;margin:0}.main{padding:20px}.cards{grid-template-columns:1fr}.top h1{font-size:22px}.welcome{padding:23px}}
+<title>Dashboard | Advance Billing System</title>
 
-/* PREMIUM ADVANCED NAVBAR */
-.premium-topbar {
-    min-height: 76px;
-    padding: 12px 30px;
-    background: rgba(255,255,255,.96);
-    border: 1px solid #e5eee8;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    position: sticky;
-    top: 12px;
-    z-index: 1000;
-    box-shadow: 0 8px 28px rgba(6,78,59,.07);
-    margin-bottom: 28px;
+<link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}">
+
+<style>
+:root{
+ --dash-bg:#090711;
+ --dash-panel:#171326;
+ --dash-panel2:#201832;
+ --dash-line:rgba(192,132,252,.17);
+ --dash-text:#f4efff;
+ --dash-muted:#a79bbd;
+ --dash-violet:#8b5cf6;
+ --dash-purple:#c084fc;
+ --dash-gradient:linear-gradient(135deg,#c084fc,#8b5cf6 50%,#6366f1);
 }
-.topbar-left,.topbar-right {
-    display:flex;
-    align-items:center;
-    gap:16px;
+html,body.workspace-body{
+ min-height:100%;
+ background:var(--dash-bg)!important;
+ color:var(--dash-text)!important;
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
 }
-.topbar-brand {
-    display:flex;
-    align-items:center;
-    gap:11px;
-    font-size:19px;
-    color:#064e3b;
-    font-weight:600;
+body.workspace-body .layout{
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 75% 0%,rgba(139,92,246,.14),transparent 42%),
+ radial-gradient(ellipse at 10% 90%,rgba(99,102,241,.09),transparent 38%),
+ var(--dash-bg)!important;
 }
-.brand-mark {
-    width:40px;
-    height:40px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    color:white;
-    font-size:21px;
-    font-weight:800;
-    background:linear-gradient(135deg,#047857,#10b981);
-    box-shadow:0 5px 13px #10b98140;
+body.workspace-body .main{
+ min-width:0;
+ padding:28px 32px!important;
+ background:transparent!important;
 }
-.menu-toggle {
-    width:40px;
-    height:40px;
-    border:1px solid #dcebe2;
-    background:#f0fdf4;
-    color:#065f46;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:20px;
+body.workspace-body .premium-topbar{
+ min-height:72px;
+ padding:13px 20px;
+ margin-bottom:28px;
+ position:sticky;
+ top:12px;
+ z-index:100;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ background:rgba(23,19,38,.88)!important;
+ backdrop-filter:blur(18px);
+ border:1px solid var(--dash-line)!important;
+ border-radius:17px;
+ box-shadow:0 12px 35px #0005!important;
+ color:var(--dash-text)!important;
 }
-.topbar-greeting {
-    color:#64756b;
-    font-size:13px;
+.dash-brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:17px;
+ font-weight:700;
+ color:var(--dash-text);
 }
-.topbar-greeting strong {color:#064e3b}
-.profile-menu {position:relative}
-.profile-avatar {
-    width:42px;
-    height:42px;
-    display:grid;
-    place-items:center;
-    text-decoration:none;
-    border-radius:50%;
-    color:white;
-    font-weight:800;
-    background:linear-gradient(135deg,#065f46,#10b981);
-    border:3px solid #d1fae5;
+.dash-brand-mark{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:var(--dash-gradient);
+ color:white;
+ font-size:21px;
+ box-shadow:0 7px 22px #8b5cf655;
 }
-.profile-dropdown {
-    display:none;
-    position:absolute;
-    right:0;
-    top:52px;
-    min-width:175px;
-    background:white;
-    padding:8px;
-    border:1px solid #e5eee8;
-    border-radius:12px;
-    box-shadow:0 12px 30px #064e3b18;
+.dash-top-right{
+ display:flex;align-items:center;gap:14px;
 }
-.profile-menu:hover .profile-dropdown,
-.profile-menu:focus-within .profile-dropdown {display:block}
-.profile-dropdown a {
-    display:block;
-    padding:11px 12px;
-    color:#245344;
-    text-decoration:none;
-    font-size:13px;
-    border-radius:8px;
+.dash-greeting{
+ color:var(--dash-muted);font-size:13px;
 }
-.profile-dropdown a:hover {background:#ecfdf5;color:#047857}
-.layout.nav-collapsed .sidebar {display:none}
-@media(max-width:650px) {
-    .premium-topbar {padding:12px;top:5px;min-height:65px}
-    .topbar-brand {font-size:15px}
-    .brand-mark {width:35px;height:35px}
-    .topbar-greeting {display:none}
+.dash-greeting strong{color:var(--dash-text)}
+.dash-avatar{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ border-radius:50%;
+ background:var(--dash-gradient);
+ border:2px solid #c084fc66;
+ color:white;text-decoration:none;font-weight:800;
+}
+.dash-profile{position:relative}
+.dash-dropdown{
+ display:none;position:absolute;right:0;top:52px;
+ min-width:180px;padding:8px;
+ background:#201832;border:1px solid var(--dash-line);
+ border-radius:13px;box-shadow:0 15px 40px #0008;
+}
+.dash-profile:hover .dash-dropdown,
+.dash-profile:focus-within .dash-dropdown{display:block}
+.dash-dropdown a{
+ display:block;padding:11px 12px;border-radius:8px;
+ color:#e9ddff!important;text-decoration:none;font-size:13px;
+}
+.dash-dropdown a:hover{background:#ffffff12}
+.dash-dropdown button{
+ width:100%;padding:11px 12px;text-align:left;
+ background:transparent!important;border:0!important;
+ color:#fca5a5!important;cursor:pointer;
+}
+.dash-heading{
+ display:flex;justify-content:space-between;
+ align-items:flex-end;gap:15px;flex-wrap:wrap;
+ margin:8px 0 22px;
+}
+.dash-heading h1{
+ margin:0;color:var(--dash-text)!important;
+ font-size:27px;font-weight:750;letter-spacing:-.7px;
+}
+.dash-heading p{
+ margin:7px 0 0;color:var(--dash-muted)!important;font-size:13px;
+}
+.dash-date{
+ padding:9px 13px;border:1px solid var(--dash-line);
+ border-radius:10px;background:#ffffff08;
+ color:#c4b5fd;font-size:12px;
+}
+.dash-welcome{
+ position:relative;overflow:hidden;
+ padding:32px 34px;margin-bottom:30px;
+ border:1px solid rgba(192,132,252,.25);
+ border-radius:20px;
+ background:linear-gradient(115deg,#302047 0%,#4b2e70 52%,#30265e 100%);
+ box-shadow:0 18px 45px #0004;
+}
+.dash-welcome:after{
+ content:"";position:absolute;
+ width:280px;height:280px;right:-75px;top:-130px;
+ border:1px solid #ffffff20;border-radius:50%;
+ box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;
+}
+.dash-welcome .eyebrow{
+ color:#d8b4fe;font-size:11px;font-weight:800;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.dash-welcome h2{
+ margin:12px 0 9px;color:white!important;
+ font-size:27px;font-weight:750;
+}
+.dash-welcome p{
+ margin:0;max-width:570px;
+ color:#e9ddff!important;font-size:14px;line-height:1.7;
+}
+.dash-welcome .welcome-mark{
+ display:inline-flex;margin-top:21px;
+ padding:9px 14px;border:1px solid #ffffff30;
+ border-radius:9px;background:#ffffff12;
+ color:white;font-size:12px;font-weight:650;
+}
+.dash-section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:30px 0 16px;
+}
+.dash-section-head h2{
+ margin:0;color:var(--dash-text)!important;
+ font-size:17px;font-weight:700;
+}
+.dash-section-head span{
+ color:var(--dash-muted);font-size:12px;
+}
+.dash-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:17px;
+}
+.dash-card{
+ min-height:170px;position:relative;
+ display:flex;flex-direction:column;
+ padding:21px;text-decoration:none!important;
+ color:var(--dash-text)!important;
+ background:linear-gradient(145deg,rgba(35,27,53,.96),rgba(21,17,34,.98));
+ border:1px solid var(--dash-line);
+ border-radius:16px;
+ box-shadow:0 10px 28px #0003;
+ transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.dash-card:hover{
+ transform:translateY(-4px);
+ border-color:#a78bfa88;
+ box-shadow:0 16px 36px #0006,0 0 25px #8b5cf61c;
+}
+.dash-card-top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:19px;
+}
+.dash-icon{
+ width:45px;height:45px;display:grid;place-items:center;
+ border-radius:13px;background:#8b5cf626;
+ border:1px solid #c084fc30;font-size:21px;
+}
+.dash-arrow{
+ color:#a78bfa;font-size:19px;
+ transition:transform .2s;
+}
+.dash-card:hover .dash-arrow{transform:translate(3px,-3px)}
+.dash-card h3{
+ margin:0 0 8px;color:#f4efff!important;
+ font-size:16px;font-weight:700;
+}
+.dash-card p{
+ margin:0;color:var(--dash-muted)!important;
+ font-size:12px;line-height:1.6;
+}
+.dash-actions{
+ display:flex;gap:11px;flex-wrap:wrap;
+}
+.dash-action{
+ display:inline-flex;align-items:center;gap:9px;
+ padding:12px 17px;border-radius:10px;
+ text-decoration:none!important;
+ background:var(--dash-gradient);
+ color:white!important;font-size:13px;font-weight:700;
+ box-shadow:0 6px 18px #8b5cf633;
+ transition:transform .2s,filter .2s;
+}
+.dash-action:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.dash-action.secondary{
+ background:#ffffff09;color:#e9ddff!important;
+ border:1px solid var(--dash-line);
+ box-shadow:none;
+}
+.dash-footer{
+ margin-top:38px;padding-top:18px;
+ border-top:1px solid var(--dash-line);
+ color:#887d9d;font-size:11px;
+}
+body.workspace-body .menu-toggle{
+ background:#ffffff0d!important;color:#e9ddff!important;
+ border:1px solid var(--dash-line)!important;
+ border-radius:10px;padding:8px 12px;
+}
+body.workspace-body .menu-toggle:hover{background:#8b5cf633!important}
+@media(max-width:1000px){
+ .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ body.workspace-body .main{padding:17px!important}
+ body.workspace-body .premium-topbar{top:5px;padding:11px}
+ .dash-greeting{display:none}
+ .dash-heading h1{font-size:23px}
+ .dash-welcome{padding:25px 22px}
+ .dash-welcome h2{font-size:23px}
+ .dash-grid{grid-template-columns:1fr}
+ .dash-card{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+ body.workspace-body{background:white!important;color:black!important}
+ .dash-profile,.menu-toggle,.dash-actions{display:none!important}
+ .dash-card,.dash-welcome{break-inside:avoid}
 }
 </style>
 </head>
-<body>
+
+<body class="workspace-body">
 <div class="layout">
-<aside class="sidebar">
-<img class="logo" src="{% static 'accounts/images/logo.png' %}" alt="Company Logo">
-<div class="brand">Billing System</div>
-<nav class="nav">
-<a class="active" href="{% url 'dashboard' %}">⌂ Dashboard</a>
-<a href="{% url 'product_list' %}">▣ Products</a>
-<a href="{% url 'add_product' %}">＋ Add Product</a>
-<a href="{% url 'customer_list' %}">♙ Customers</a>
-<a href="{% url 'add_customer' %}">＋ Add Customer</a>
-<a href="{% url 'create_invoice' %}">▤ Create Invoice</a>
-<a href="{% url 'invoice_list' %}">▤ Invoice History</a>
-{% if request.user.is_staff %}
-<a href="{% url 'admin_reports' %}">?? Reports</a>
-{% endif %}
-<a href="{% url 'distributor_profile' %}">♙ My Profile</a>
-<a href="{% url 'edit_distributor_profile' %}">⚙ Edit Profile</a>
-</nav>
-</aside>
+{% include 'accounts/partials/workspace_sidebar.html' %}
 
-<div class="premium-topbar">
-    <div class="topbar-left">
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-        <div class="topbar-brand">
-            <span class="brand-mark">B</span>
-            <span>Advance <strong>Billing</strong></span>
-        </div>
-    </div>
-    <div class="topbar-right">
-        <span class="topbar-greeting">Welcome back, <strong>{{ request.user.username }}</strong></span>
-        <div class="profile-menu">
-            <a href="{% url 'distributor_profile' %}" class="profile-avatar">
-                {{ request.user.username|first|upper }}
-            </a>
-            <div class="profile-dropdown">
-                <a href="{% url 'distributor_profile' %}">My Profile</a>
-                <a href="{% url 'edit_distributor_profile' %}">Edit Profile</a>
-            </div>
-        </div>
-    </div>
-</div>
 <main class="main">
-<header class="top">
-<h1>Dashboard</h1>
-<div class="user">Welcome, <strong>{{ request.user.username }}</strong></div>
-</header>
+<div class="premium-topbar">
+ <div class="topbar-left">
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <div class="dash-brand">
+   <span class="dash-brand-mark">B</span>
+   <span>Advance <strong>Billing</strong></span>
+  </div>
+ </div>
+ <div class="dash-top-right">
+  <span class="dash-greeting">Welcome back, <strong>{{ request.user.username }}</strong></span>
+  <div class="dash-profile">
+   <a href="{% url 'distributor_profile' %}" class="dash-avatar">
+    {{ request.user.username|first|upper }}
+   </a>
+   <div class="dash-dropdown">
+    <a href="{% url 'distributor_profile' %}">My Profile</a>
+    <a href="{% url 'edit_distributor_profile' %}">Edit Profile</a>
+    <form method="post" action="{% url 'logout' %}" style="margin:0">
+     {% csrf_token %}
+     <button type="submit">Logout</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</div>
 
-<section class="welcome">
-<h2>Hello, {{ request.user.username }} 👋</h2>
-<p>Welcome to your Advance Billing System. Manage your business from one place.</p>
+<div class="dash-heading">
+ <div>
+  <h1>Dashboard</h1>
+  <p>Your business workspace at a glance</p>
+ </div>
+ <div class="dash-date">✦ Business Workspace</div>
+</div>
+
+<section class="dash-welcome">
+ <div class="eyebrow">ADVANCE BILLING SYSTEM</div>
+ <h2>Hello, {{ request.user.username }} 👋</h2>
+ <p>Welcome to your business workspace. Manage products, customers and invoices from one organised place.</p>
+ <span class="welcome-mark">✦ Your workspace is ready</span>
 </section>
 
-<h2 class="section-title">Business Management</h2>
-<div class="cards">
-<a class="card" href="{% url 'product_list' %}">
-<div class="symbol">📦</div><h3>Products</h3><p>View and manage your product inventory.</p>
-</a>
-<a class="card" href="{% url 'customer_list' %}">
-<div class="symbol">👥</div><h3>Customers</h3><p>Manage your customer information.</p>
-</a>
-<a class="card" href="{% url 'create_invoice' %}">
-<div class="symbol">🧾</div><h3>Create Invoice</h3><p>Create a new customer invoice.</p>
-</a>
-<a class="card" href="{% url 'invoice_list' %}">
-<div class="symbol">📋</div><h3>Invoice History</h3><p>View your previously created invoices.</p>
-</a>
-<a class="card" href="{% url 'distributor_profile' %}">
-<div class="symbol">👤</div><h3>My Profile</h3><p>View your distributor profile details.</p>
-</a>
-<a class="card" href="{% url 'add_customer' %}">
-<div class="symbol">➕</div><h3>Add Customer</h3><p>Register a new customer in your system.</p>
-</a>
+<div class="dash-section-head">
+ <h2>Business Management</h2>
+ <span>Manage your daily operations</span>
 </div>
 
-<h2 class="section-title">Quick Actions</h2>
-<div class="actions">
-<a class="action" href="{% url 'add_product' %}">＋ Add Product</a>
-<a class="action" href="{% url 'add_customer' %}">＋ Add Customer</a>
-<a class="action" href="{% url 'create_invoice' %}">＋ Create Invoice</a>
+<div class="dash-grid">
+ <a class="dash-card" href="{% url 'product_list' %}">
+  <div class="dash-card-top"><span class="dash-icon">📦</span><span class="dash-arrow">↗</span></div>
+  <h3>Products</h3><p>View and manage your product inventory.</p>
+ </a>
+ <a class="dash-card" href="{% url 'customer_list' %}">
+  <div class="dash-card-top"><span class="dash-icon">👥</span><span class="dash-arrow">↗</span></div>
+  <h3>Customers</h3><p>Manage your customer information.</p>
+ </a>
+ <a class="dash-card" href="{% url 'create_invoice' %}">
+  <div class="dash-card-top"><span class="dash-icon">🧾</span><span class="dash-arrow">↗</span></div>
+  <h3>Create Invoice</h3><p>Create a new customer invoice.</p>
+ </a>
+ <a class="dash-card" href="{% url 'invoice_list' %}">
+  <div class="dash-card-top"><span class="dash-icon">📑</span><span class="dash-arrow">↗</span></div>
+  <h3>Invoice History</h3><p>View your previously created invoices.</p>
+ </a>
+ <a class="dash-card" href="{% url 'distributor_profile' %}">
+  <div class="dash-card-top"><span class="dash-icon">🏢</span><span class="dash-arrow">↗</span></div>
+  <h3>My Profile</h3><p>View your distributor profile details.</p>
+ </a>
+ <a class="dash-card" href="{% url 'add_customer' %}">
+  <div class="dash-card-top"><span class="dash-icon">➕</span><span class="dash-arrow">↗</span></div>
+  <h3>Add Customer</h3><p>Register a new customer in your system.</p>
+ </a>
 </div>
-<div class="footer">Advance Billing System · Dashboard</div>
+
+<div class="dash-section-head">
+ <h2>Quick Actions</h2>
+ <span>Shortcuts to common tasks</span>
+</div>
+<div class="dash-actions">
+ <a class="dash-action" href="{% url 'add_product' %}">＋ Add Product</a>
+ <a class="dash-action secondary" href="{% url 'add_customer' %}">＋ Add Customer</a>
+ <a class="dash-action secondary" href="{% url 'create_invoice' %}">＋ Create Invoice</a>
+</div>
+
+<div class="dash-footer">Advance Billing System · Business Workspace</div>
 </main>
 </div>
+
 <script>
-(function () {
-    const toggle = document.getElementById("menuToggle");
-    const layout = document.querySelector(".layout");
-    if (toggle && layout) {
-        toggle.addEventListener("click", function () {
-            layout.classList.toggle("nav-collapsed");
-        });
-    }
+(function(){
+ const toggle=document.getElementById("menuToggle");
+ const layout=document.querySelector(".layout");
+ if(toggle&&layout){
+  toggle.addEventListener("click",function(){
+   layout.classList.toggle("nav-collapsed");
+  });
+ }
 })();
 </script>
 </body>

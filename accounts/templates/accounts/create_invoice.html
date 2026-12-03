@@ -1,3 +1,4 @@
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,291 +6,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Invoice | Advance Billing System</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f6f9;
-            color: #263238;
-            padding: 25px;
-        }
-
-        .page-container {
-            max-width: 1150px;
-            margin: 0 auto;
-        }
-
-        .page-header {
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 27px;
-            margin-bottom: 7px;
-            color: #263238;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-        }
-
-        .card {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 22px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #263238;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-            min-width: 0;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #dce1e7;
-            border-radius: 7px;
-            font-size: 14px;
-            background: #ffffff;
-            outline: none;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #23856d;
-            box-shadow: 0 0 0 3px rgba(35, 133, 109, 0.10);
-        }
-
-        input[readonly] {
-            background: #f5f7f9;
-            color: #52616b;
-        }
-
-        .customer-select {
-            max-width: 500px;
-        }
-
-        .product-row {
-            border: 1px solid #e3e8ed;
-            border-radius: 10px;
-            padding: 18px;
-            margin-bottom: 15px;
-            background: #fcfdfd;
-        }
-
-        .row-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .row-heading h3 {
-            font-size: 15px;
-            color: #34495e;
-        }
-
-        .fields-grid {
-            display: grid;
-            grid-template-columns: 2fr 0.9fr 1fr 0.8fr 1fr;
-            gap: 15px;
-        }
-
-        .calculation-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #e9edf0;
-        }
-
-        .calculation-item {
-            font-size: 13px;
-            color: #718096;
-        }
-
-        .calculation-item strong {
-            display: block;
-            margin-top: 6px;
-            font-size: 15px;
-            color: #263238;
-            overflow-wrap: anywhere;
-        }
-
-        .btn {
-            border: none;
-            padding: 11px 18px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-
-        .btn-add {
-            background: #e5f4ef;
-            color: #18765e;
-        }
-
-        .btn-add:hover {
-            background: #cceade;
-        }
-
-        .btn-remove {
-            background: #fff0f0;
-            color: #d64545;
-            padding: 8px 12px;
-            font-size: 12px;
-        }
-
-        .btn-remove:hover {
-            background: #ffdddd;
-        }
-
-        .btn-submit {
-            background: #18765e;
-            color: #ffffff;
-            padding: 13px 25px;
-        }
-
-        .btn-submit:hover {
-            background: #125c49;
-        }
-
-        .summary-card {
-            background: #f8fafb;
-            border: 1px solid #e5eaee;
-            border-radius: 10px;
-            padding: 20px;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 10px 0;
-            font-size: 14px;
-            border-bottom: 1px solid #e5eaee;
-        }
-
-        .summary-row:last-child {
-            border-bottom: none;
-        }
-
-        .summary-row strong {
-            text-align: right;
-        }
-
-        .summary-row.total {
-            font-size: 19px;
-            font-weight: 700;
-            color: #18765e;
-            padding-top: 17px;
-        }
-
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 20px;
-        }
-
-        .alert {
-            padding: 13px 16px;
-            border-radius: 7px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
-
-        .alert-error {
-            background: #fff0f0;
-            color: #b83232;
-            border: 1px solid #ffd2d2;
-        }
-
-        .alert-success {
-            background: #e8f7ef;
-            color: #187044;
-            border: 1px solid #c6ebd5;
-        }
-
-        .empty-message {
-            color: #b83232;
-            font-size: 14px;
-            margin-top: 10px;
-        }
-
-        @media (max-width: 900px) {
-            .fields-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .calculation-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 500px) {
-            body {
-                padding: 15px;
-            }
-
-            .card {
-                padding: 17px;
-            }
-
-            .fields-grid,
-            .calculation-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .form-actions {
-                justify-content: stretch;
-            }
-
-            .btn-submit {
-                width: 100%;
-            }
-
-            .summary-row {
-                font-size: 13px;
-            }
-
-            .summary-row.total {
-                font-size: 17px;
-            }
-        }
-    </style>
+    
+<link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/vyapar-inspired.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}?v=20261201">
+<style id="TRAIL_CREATE_INVOICE">
+:root{color-scheme:dark;--bg:#090812;--panel:#121022;--panel2:#17142a;--line:rgba(196,181,253,.14);--text:#f2efff;--muted:#a49bbd;--purple:#8b5cf6;--pink:#c084fc;--green:#34d399}
+*{box-sizing:border-box}
+body.workspace-body{margin:0!important;background:radial-gradient(ellipse at 75% 0%,rgba(109,40,217,.16),transparent 42%),#090812!important;color:var(--text)!important;font-family:Inter,Segoe UI,Arial,sans-serif!important}
+.page-container{margin-left:264px!important;padding:34px!important;max-width:1600px!important;min-height:100vh}
+.page-header{margin:0 0 26px!important;padding:25px 28px!important;border:1px solid var(--line)!important;border-radius:20px!important;background:linear-gradient(120deg,rgba(139,92,246,.16),rgba(99,102,241,.05)),#121022!important}
+.page-header h1{margin:0 0 8px!important;color:#fff!important;font-size:28px!important;font-weight:750!important;letter-spacing:-.7px}
+.page-header p{margin:0!important;color:var(--muted)!important;font-size:14px}
+.card,.form-section,.summary-card,.invoice-card,.section-card{background:linear-gradient(145deg,#17142a,#11101e)!important;border:1px solid var(--line)!important;border-radius:17px!important;color:var(--text)!important;box-shadow:0 12px 35px rgba(0,0,0,.16)!important}
+.section-title,.card h2,.card h3{color:#eee9ff!important}
+.form-group label,.field-label{display:block;margin:0 0 9px;color:#d8d0ed!important;font-size:13px;font-weight:650}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-height:44px;padding:11px 13px!important;border:1px solid rgba(196,181,253,.2)!important;border-radius:10px!important;background:#0c0a17!important;color:#f4f0ff!important;outline:none!important;font:inherit!important;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#a78bfa!important;box-shadow:0 0 0 3px rgba(139,92,246,.15)!important}
+select option{background:#17142a;color:#fff}
+input::placeholder,textarea::placeholder{color:#716987!important}
+.fields-grid,.calculation-grid{gap:18px!important}
+.product-row{position:relative;margin:15px 0!important;padding:20px!important;border:1px solid var(--line)!important;border-radius:15px!important;background:rgba(9,8,18,.55)!important}
+.product-row:hover{border-color:rgba(167,139,250,.35)!important}
+.calculation-item{padding:12px!important;border:1px solid rgba(196,181,253,.1)!important;border-radius:10px!important;background:rgba(139,92,246,.055)!important;color:var(--muted)!important}
+.calculation-item strong,.calculation-item span{color:#e9e3ff!important}
+.summary-card{margin-top:22px!important;padding:22px!important}
+.summary-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(196,181,253,.1);color:#c8c0dc}
+.summary-row:last-child{border:0}
+#summary-grand-total{color:#d8b4fe!important;font-size:23px;font-weight:800}
+.btn,.btn-add,.btn-remove,.btn-submit,button{border-radius:10px!important;font-weight:700!important;cursor:pointer;transition:transform .18s,filter .18s}
+.btn-add,.btn-submit{border:0!important;background:linear-gradient(135deg,#c084fc,#8b5cf6 52%,#6366f1)!important;color:white!important;padding:12px 20px!important;box-shadow:0 7px 22px rgba(139,92,246,.2)}
+.btn-remove{border:1px solid rgba(248,113,113,.25)!important;background:rgba(239,68,68,.1)!important;color:#fca5a5!important;padding:9px 13px!important}
+.btn:hover,.btn-add:hover,.btn-remove:hover,.btn-submit:hover,button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.form-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.alert{padding:14px 17px!important;margin:14px 0 20px!important;border-radius:11px!important}
+.alert-error{background:rgba(239,68,68,.1)!important;border:1px solid rgba(248,113,113,.25)!important;color:#fca5a5!important}
+.alert-success{background:rgba(16,185,129,.1)!important;border:1px solid rgba(52,211,153,.25)!important;color:#a7f3d0!important}
+.alert a{background:linear-gradient(135deg,#8b5cf6,#6366f1)!important;border-radius:8px!important;color:white!important}
+.empty-message{padding:18px!important;border:1px dashed rgba(196,181,253,.25)!important;border-radius:12px!important;color:var(--muted)!important;text-align:center}
+hr{border-color:var(--line)!important}
+@media(max-width:900px){.page-container{margin-left:0!important;padding:22px!important}}
+@media(max-width:600px){.page-container{padding:14px!important}.page-header{padding:19px!important}.page-header h1{font-size:23px!important}.product-row{padding:13px!important}.form-actions{flex-direction:column}.btn-submit,.btn-add{width:100%}}
+@media print{body.workspace-body{background:#fff!important;color:#111!important}.page-container{margin:0!important;padding:0!important}}
+</style>
 </head>
 
-<body>
+<body class="workspace-body">
+{% include "accounts/partials/workspace_sidebar.html" %}
 
 <div class="page-container">
 
@@ -298,13 +61,7 @@
         <p>Add a customer and multiple products to generate an invoice.</p>
     </div>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-success">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
+    {% include "accounts/partials/toast_messages.html" %}
 
     {% if created_invoice %}
         <div class="alert alert-success" style="padding: 14px 16px; margin: 14px 0 20px; border: 1px solid #b8dfcc; border-radius: 8px; background: #eef8f2; color: #205b3d;">
@@ -388,7 +145,7 @@
                                             data-price="{{ product.price }}"
                                             data-gst="{{ product.gst_rate }}"
                                         >
-                                            {{ product.name }} - ₹{{ product.price }}
+                                            {{ product.name }} - Ã¢â€šÂ¹{{ product.price }}
                                         </option>
                                     {% endfor %}
 
@@ -411,7 +168,7 @@
 
                             <div class="form-group">
                                 <label>Unit Price</label>
-                                <input type="text" class="unit-price" value="₹0.00" readonly>
+                                <input type="text" class="unit-price" value="Ã¢â€šÂ¹0.00" readonly>
                             </div>
 
                             <div class="form-group">
@@ -441,27 +198,27 @@
 
                             <div class="calculation-item">
                                 Subtotal
-                                <strong class="line-subtotal">₹0.00</strong>
+                                <strong class="line-subtotal">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 Discount Amount
-                                <strong class="line-discount">₹0.00</strong>
+                                <strong class="line-discount">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 Taxable Amount
-                                <strong class="line-taxable">₹0.00</strong>
+                                <strong class="line-taxable">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 GST Amount
-                                <strong class="line-gst">₹0.00</strong>
+                                <strong class="line-gst">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 Final Item Total
-                                <strong class="line-total">₹0.00</strong>
+                                <strong class="line-total">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                         </div>
@@ -494,7 +251,7 @@
                                             data-price="{{ product.price }}"
                                             data-gst="{{ product.gst_rate }}"
                                         >
-                                            {{ product.name }} - ₹{{ product.price }}
+                                            {{ product.name }} - Ã¢â€šÂ¹{{ product.price }}
                                         </option>
                                     {% endfor %}
 
@@ -517,7 +274,7 @@
 
                             <div class="form-group">
                                 <label>Unit Price</label>
-                                <input type="text" class="unit-price" value="₹0.00" readonly>
+                                <input type="text" class="unit-price" value="Ã¢â€šÂ¹0.00" readonly>
                             </div>
 
                             <div class="form-group">
@@ -547,27 +304,27 @@
 
                             <div class="calculation-item">
                                 Subtotal
-                                <strong class="line-subtotal">₹0.00</strong>
+                                <strong class="line-subtotal">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 Discount Amount
-                                <strong class="line-discount">₹0.00</strong>
+                                <strong class="line-discount">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 Taxable Amount
-                                <strong class="line-taxable">₹0.00</strong>
+                                <strong class="line-taxable">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 GST Amount
-                                <strong class="line-gst">₹0.00</strong>
+                                <strong class="line-gst">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                             <div class="calculation-item">
                                 Final Item Total
-                                <strong class="line-total">₹0.00</strong>
+                                <strong class="line-total">Ã¢â€šÂ¹0.00</strong>
                             </div>
 
                         </div>
@@ -599,27 +356,27 @@
 
                 <div class="summary-row">
                     <span>Subtotal</span>
-                    <strong id="summary-subtotal">₹0.00</strong>
+                    <strong id="summary-subtotal">Ã¢â€šÂ¹0.00</strong>
                 </div>
 
                 <div class="summary-row">
                     <span>Total Discount</span>
-                    <strong id="summary-discount">₹0.00</strong>
+                    <strong id="summary-discount">Ã¢â€šÂ¹0.00</strong>
                 </div>
 
                 <div class="summary-row">
                     <span>Taxable Amount</span>
-                    <strong id="summary-taxable">₹0.00</strong>
+                    <strong id="summary-taxable">Ã¢â€šÂ¹0.00</strong>
                 </div>
 
                 <div class="summary-row">
                     <span>Total GST</span>
-                    <strong id="summary-gst">₹0.00</strong>
+                    <strong id="summary-gst">Ã¢â€šÂ¹0.00</strong>
                 </div>
 
                 <div class="summary-row total">
                     <span>Grand Total</span>
-                    <strong id="summary-grand-total">₹0.00</strong>
+                    <strong id="summary-grand-total">Ã¢â€šÂ¹0.00</strong>
                 </div>
 
             </div>
@@ -663,7 +420,7 @@
                             data-price="{{ product.price }}"
                             data-gst="{{ product.gst_rate }}"
                         >
-                            {{ product.name }} - ₹{{ product.price }}
+                            {{ product.name }} - Ã¢â€šÂ¹{{ product.price }}
                         </option>
                     {% endfor %}
 
@@ -686,7 +443,7 @@
 
             <div class="form-group">
                 <label>Unit Price</label>
-                <input type="text" class="unit-price" value="₹0.00" readonly>
+                <input type="text" class="unit-price" value="Ã¢â€šÂ¹0.00" readonly>
             </div>
 
             <div class="form-group">
@@ -716,27 +473,27 @@
 
             <div class="calculation-item">
                 Subtotal
-                <strong class="line-subtotal">₹0.00</strong>
+                <strong class="line-subtotal">Ã¢â€šÂ¹0.00</strong>
             </div>
 
             <div class="calculation-item">
                 Discount Amount
-                <strong class="line-discount">₹0.00</strong>
+                <strong class="line-discount">Ã¢â€šÂ¹0.00</strong>
             </div>
 
             <div class="calculation-item">
                 Taxable Amount
-                <strong class="line-taxable">₹0.00</strong>
+                <strong class="line-taxable">Ã¢â€šÂ¹0.00</strong>
             </div>
 
             <div class="calculation-item">
                 GST Amount
-                <strong class="line-gst">₹0.00</strong>
+                <strong class="line-gst">Ã¢â€šÂ¹0.00</strong>
             </div>
 
             <div class="calculation-item">
                 Final Item Total
-                <strong class="line-total">₹0.00</strong>
+                <strong class="line-total">Ã¢â€šÂ¹0.00</strong>
             </div>
 
         </div>
@@ -754,7 +511,7 @@
 
     // Format amount in Indian currency style.
     function formatCurrency(amount) {
-        return "₹" + amount.toLocaleString("en-IN", {
+        return "Ã¢â€šÂ¹" + amount.toLocaleString("en-IN", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
@@ -1021,3 +778,7 @@
 
 </body>
 </html>
+
+
+
+

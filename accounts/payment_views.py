@@ -124,30 +124,33 @@ def invoice_payments(request, invoice_id):
             if not error:
                 with transaction.atomic():
                     locked_invoice = Invoice.objects.select_for_update().get(pk=invoice_id, distributor=request.user.distributor_profile)
-                    current_paid = sum(
-                        (p.amount for p in locked_invoice.payments.all()),
-                        Decimal("0.00")
-                    )
-                    current_balance = locked_invoice.grand_total - current_paid
-
-                    if amount > current_balance:
-                        error = "Balance changed. Please refresh and try again."
+                    if locked_invoice.status in ("DRAFT", "CANCELLED", "PAID"):
+                        error = "Payment cannot be added to this invoice."
                     else:
-                        Payment.objects.create(
-                            invoice=locked_invoice,
-                            amount=amount,
-                            payment_date=payment_date,
-                            payment_method=payment_method,
-                            reference=request.POST.get("reference", "").strip(),
-                            notes=request.POST.get("notes", "").strip(),
+                        current_paid = sum(
+                            (p.amount for p in locked_invoice.payments.all()),
+                            Decimal("0.00")
                         )
+                        current_balance = locked_invoice.grand_total - current_paid
 
-                        new_paid = current_paid + amount
-                        locked_invoice.status = (
-                            "PAID" if new_paid >= locked_invoice.grand_total
-                            else "PARTIAL"
-                        )
-                        locked_invoice.save(update_fields=["status", "updated_at"])
+                        if amount > current_balance:
+                            error = "Balance changed. Please refresh and try again."
+                        else:
+                            Payment.objects.create(
+                                invoice=locked_invoice,
+                                amount=amount,
+                                payment_date=payment_date,
+                                payment_method=payment_method,
+                                reference=request.POST.get("reference", "").strip(),
+                                notes=request.POST.get("notes", "").strip(),
+                            )
+
+                            new_paid = current_paid + amount
+                            locked_invoice.status = (
+                                "PAID" if new_paid >= locked_invoice.grand_total
+                                else "PARTIAL"
+                            )
+                            locked_invoice.save(update_fields=["status", "updated_at"])
 
                 if not error:
                     messages.success(request, "Payment recorded successfully.")
