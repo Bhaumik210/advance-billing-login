@@ -1,0 +1,353 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Advance Billing System</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/css/trail-ui.css?v=20261202' %}">
+
+    <style>
+        :root {
+            --bg: #090711;
+            --panel: #171326;
+            --panel-hover: #201832;
+            --line: rgba(192,132,252,.17);
+            --text: #f4efff;
+            --muted: #a79bbd;
+            --purple: #8b5cf6;
+            --violet: #c084fc;
+            --gradient: linear-gradient(135deg,#c084fc,#8b5cf6 55%,#6366f1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 80% 0%,rgba(139,92,246,.15),transparent 42%),
+                radial-gradient(ellipse at 5% 95%,rgba(99,102,241,.09),transparent 38%),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter,"Segoe UI",Arial,sans-serif;
+        }
+
+        .page {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 30px 36px;
+        }
+
+        .topbar {
+            min-height: 74px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: rgba(23,19,38,.9);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 12px 35px #0005;
+            backdrop-filter: blur(18px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 17px;
+            font-weight: 750;
+            letter-spacing: .2px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--gradient);
+            color: white;
+            font-size: 19px;
+            box-shadow: 0 7px 22px #8b5cf655;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .intro {
+            margin: 42px 0 30px;
+        }
+
+        .eyebrow {
+            color: var(--violet);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 10px 0 9px;
+            font-size: clamp(27px,4vw,36px);
+            letter-spacing: -.8px;
+        }
+
+        .intro p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 32px 0 17px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .live-label {
+            color: #86efac;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 190px;
+            padding: 25px;
+            background: linear-gradient(145deg,rgba(32,24,50,.98),rgba(23,19,38,.98));
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            box-shadow: 0 12px 35px #0003;
+            transition: transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(192,132,252,.48);
+            box-shadow: 0 18px 40px #0005;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 145px;
+            height: 145px;
+            right: -55px;
+            top: -65px;
+            border-radius: 50%;
+            background: var(--glow);
+            filter: blur(2px);
+            opacity: .16;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--icon-bg);
+            color: var(--icon-color);
+            font-size: 22px;
+        }
+
+        .stat-tag {
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .stat-number {
+            margin-top: 24px;
+            font-size: clamp(30px,4vw,38px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-title {
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .bottom-note {
+            margin-top: 30px;
+            padding: 19px 21px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            background: rgba(23,19,38,.72);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .bottom-note span {
+            color: var(--violet);
+            font-size: 20px;
+        }
+
+        .footer {
+            margin-top: 38px;
+            padding: 18px 0;
+            border-top: 1px solid var(--line);
+            color: #766b89;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .logout {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 9px 13px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .logout:hover {
+            color: white;
+            border-color: var(--violet);
+        }
+
+        @media(max-width:850px) {
+            .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .page { padding: 22px; }
+        }
+
+        @media(max-width:560px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .page { padding: 15px; }
+            .intro { margin-top: 30px; }
+            .stat-card { min-height: 165px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">AB</div>
+                <span>Advance Billing System</span>
+            </div>
+
+            <div class="top-right">
+                <span>Welcome, <strong>{{ request.user.username }}</strong></span>
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <a class="logout" href="{% url 'logout' %}">Sign out</a>
+            </div>
+        </header>
+
+        <section class="intro">
+            <div class="eyebrow">Administration / Overview</div>
+            <h1>Welcome to Admin Dashboard</h1>
+            <p>Monitor your billing system at a glance. Here is the current overview of your business records.</p>
+        </section>
+
+        <div class="section-heading">
+            <h2>Business Overview</h2>
+            <span class="live-label">● DATABASE SUMMARY</span>
+        </div>
+
+        <section class="stats-grid" aria-label="Business statistics">
+            <article class="stat-card" style="--glow:#60a5fa;--icon-bg:rgba(96,165,250,.13);--icon-color:#60a5fa;">
+                <div class="stat-top">
+                    <div class="stat-icon">♙</div>
+                    <span class="stat-tag">CUSTOMER RECORDS</span>
+                </div>
+                <div class="stat-number">{{ total_customers }}</div>
+                <div class="stat-title">Total Customers</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#34d399;--icon-bg:rgba(52,211,153,.13);--icon-color:#34d399;">
+                <div class="stat-top">
+                    <div class="stat-icon">▦</div>
+                    <span class="stat-tag">PRODUCT INVENTORY</span>
+                </div>
+                <div class="stat-number">{{ total_products }}</div>
+                <div class="stat-title">Total Products</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#c084fc;--icon-bg:rgba(192,132,252,.13);--icon-color:#c084fc;">
+                <div class="stat-top">
+                    <div class="stat-icon">▤</div>
+                    <span class="stat-tag">BILLING RECORDS</span>
+                </div>
+                <div class="stat-number">{{ total_invoices }}</div>
+                <div class="stat-title">Total Invoices</div>
+            </article>
+        </section>
+
+        <div class="bottom-note">
+            <span>✦</span>
+            <div>
+                <strong style="color:var(--text);">Live database statistics</strong><br>
+                These totals are fetched directly from the database whenever this dashboard page loads.
+            </div>
+        </div>
+
+        <footer class="footer">
+            ADVANCE BILLING SYSTEM &nbsp;·&nbsp; ADMINISTRATION
+        </footer>
+    </main>
+</body>
+</html>

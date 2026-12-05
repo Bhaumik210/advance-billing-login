@@ -72,12 +72,19 @@ from .models import (
 
 @admin_required
 def dashboard(request):
+    total_customers = Customer.objects.count()
+    total_products = Product.objects.count()
+    total_invoices = Invoice.objects.count()
 
     return render(
         request,
-        "accounts/dashboard.html"
+        "accounts/admin_dashboard.html",
+        {
+            "total_customers": total_customers,
+            "total_products": total_products,
+            "total_invoices": total_invoices,
+        }
     )
-
 
 @admin_required
 def admin_reports(request):
@@ -316,4 +323,5 @@ def qr_scanner(request):
                 context["error"] = "Unable to scan this image."
 
     return render(request, "accounts/qr_scanner.html", context)
+
 
