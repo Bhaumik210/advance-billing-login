@@ -200,6 +200,7 @@ def distributor_login(request):
             if (
                 checked_user is not None
                 and checked_user.is_active
+                and not checked_user.is_superuser
                 and DistributorProfile.objects.filter(user=checked_user).exists()
             ):
                 authenticated_user = checked_user

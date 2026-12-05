@@ -54,7 +54,10 @@ def customer_register_api(request):
             "message": "Distributor login required."
         }, status=401)
 
-    if not DistributorProfile.objects.filter(user=request.user).exists():
+    if request.user.is_superuser or not DistributorProfile.objects.filter(
+        user=request.user,
+        user__is_superuser=False
+    ).exists():
         return JsonResponse({
             "success": False,
             "message": "Only registered distributors can add customers."

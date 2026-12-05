@@ -11,7 +11,8 @@ def distributor_required(view_func):
     @wraps(view_func)
     def _wrapped_view(request, *args, **kwargs):
         is_distributor = DistributorProfile.objects.filter(
-            user=request.user
+            user=request.user,
+            user__is_superuser=False
         ).exists()
 
         if not is_distributor:
