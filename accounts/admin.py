@@ -72,3 +72,30 @@ class PaymentAdmin(admin.ModelAdmin):
     list_display = ("invoice", "amount", "payment_date", "payment_method", "reference")
     search_fields = ("invoice__invoice_number", "reference")
     list_filter = ("payment_method", "payment_date")
+
+
+from django.contrib.auth.models import User
+from django.contrib.auth.admin import UserAdmin
+from django.core.exceptions import ObjectDoesNotExist
+
+
+class DistributorProfileInline(admin.StackedInline):
+    model = DistributorProfile
+    extra = 1
+    max_num = 1
+    can_delete = False
+    fields = (
+        "phone",
+        "business_name",
+        "business_address",
+        "gstin",
+        "logo",
+    )
+
+
+class CustomUserAdmin(UserAdmin):
+    inlines = (DistributorProfileInline,)
+
+
+admin.site.unregister(User)
+admin.site.register(User, CustomUserAdmin)
