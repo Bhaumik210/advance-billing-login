@@ -1,4 +1,4 @@
-"""
+﻿"""
 URL configuration for advance_billing project.
 
 The `urlpatterns` list routes URLs to views.
@@ -12,7 +12,7 @@ from django.conf.urls.static import static
 
 
 def home(request):
-    return render(request, "accounts/home.html")
+    return render(request, "billing_app/index.html")
 
 
 urlpatterns = [

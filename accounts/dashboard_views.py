@@ -70,21 +70,138 @@ from .models import (
 )
 
 
+def _get_dashboard_metrics(invoices, customers, products):
+    from django.db.models import Sum, Count
+    from django.utils import timezone
+
+    today = timezone.localdate()
+
+    financial_invoices = invoices.exclude(
+        status__in=["DRAFT", "CANCELLED"]
+    )
+
+    total_sales = financial_invoices.aggregate(
+        total=Sum("grand_total")
+    )["total"] or Decimal("0.00")
+
+    received_amount = Payment.objects.filter(
+        invoice__in=financial_invoices
+    ).aggregate(
+        total=Sum("amount")
+    )["total"] or Decimal("0.00")
+
+    pending_amount = max(
+        total_sales - received_amount,
+        Decimal("0.00")
+    )
+
+    monthly_sales = financial_invoices.filter(
+        invoice_date__year=today.year,
+        invoice_date__month=today.month,
+    ).aggregate(
+        total=Sum("grand_total")
+    )["total"] or Decimal("0.00")
+
+    today_sales = financial_invoices.filter(
+        invoice_date=today
+    ).aggregate(
+        total=Sum("grand_total")
+    )["total"] or Decimal("0.00")
+
+    active_invoice_count = financial_invoices.count()
+
+    average_invoice_value = (
+        total_sales / active_invoice_count
+        if active_invoice_count
+        else Decimal("0.00")
+    )
+
+    return {
+        "total_customers": customers.count(),
+        "total_products": products.count(),
+        "total_invoices": invoices.count(),
+        "active_invoice_count": active_invoice_count,
+        "total_sales": total_sales,
+        "received_amount": received_amount,
+        "pending_amount": pending_amount,
+        "monthly_sales": monthly_sales,
+        "today_sales": today_sales,
+        "average_invoice_value": average_invoice_value,
+        "low_stock_products": products.filter(stock__lte=5).count(),
+        "paid_invoices": invoices.filter(status="PAID").count(),
+        "partial_invoices": invoices.filter(status="PARTIAL").count(),
+        "unpaid_invoices": invoices.filter(status="UNPAID").count(),
+        "draft_invoices": invoices.filter(status="DRAFT").count(),
+        "recent_invoices": invoices.select_related(
+            "customer"
+        ).order_by("-invoice_date", "-created_at")[:8],
+    }
+
+
 @admin_required
 def dashboard(request):
-    total_customers = Customer.objects.count()
-    total_products = Product.objects.count()
-    total_invoices = Invoice.objects.count()
+    invoices = Invoice.objects.all()
+    customers = Customer.objects.all()
+    products = Product.objects.all()
+
+    context = _get_dashboard_metrics(
+        invoices,
+        customers,
+        products,
+    )
 
     return render(
         request,
         "accounts/admin_dashboard.html",
-        {
-            "total_customers": total_customers,
-            "total_products": total_products,
-            "total_invoices": total_invoices,
-        }
+        context,
     )
+
+
+@distributor_required
+def distributor_dashboard(request):
+    profile = get_object_or_404(
+        DistributorProfile,
+        user=request.user,
+        user__is_superuser=False,
+    )
+
+    invoices = Invoice.objects.filter(distributor=profile)
+    customers = Customer.objects.filter(distributor=profile)
+    products = Product.objects.filter(distributor=profile)
+
+    context = _get_dashboard_metrics(
+        invoices,
+        customers,
+        products,
+    )
+
+    fields = [
+        bool(profile.business_name.strip()),
+        bool(profile.phone.strip()),
+        bool(profile.business_address.strip()),
+        bool(profile.gstin.strip()),
+        bool(profile.logo),
+    ]
+
+    total_fields = len(fields)
+    completed_fields = sum(fields)
+    progress_percentage = round(
+        completed_fields * 100 / total_fields
+    )
+
+    context.update({
+        "profile": profile,
+        "total_fields": total_fields,
+        "completed_fields": completed_fields,
+        "progress_percentage": progress_percentage,
+    })
+
+    return render(
+        request,
+        "accounts/dashboard.html",
+        context,
+    )
+
 
 @admin_required
 def admin_reports(request):
@@ -325,3 +442,199 @@ def qr_scanner(request):
     return render(request, "accounts/qr_scanner.html", context)
 
 
+
+# ============================================================
+# NEW DASHBOARD JSON API FOR THE FRONTEND
+# ============================================================
+
+def dashboard_data_api(request):
+    from django.db.models import Sum, Count
+    from datetime import timedelta
+
+    if not request.user.is_authenticated or not request.user.is_active:
+        return JsonResponse({
+            "ok": False,
+            "message": "Login required."
+        }, status=401)
+
+    if request.user.is_superuser:
+        invoices = Invoice.objects.all()
+        customers = Customer.objects.all()
+        products = Product.objects.all()
+        role = "admin"
+    else:
+        profile = DistributorProfile.objects.filter(
+            user=request.user,
+            user__is_superuser=False
+        ).first()
+
+        if not profile:
+            return JsonResponse({
+                "ok": False,
+                "message": "Distributor access required."
+            }, status=403)
+
+        invoices = Invoice.objects.filter(distributor=profile)
+        customers = Customer.objects.filter(distributor=profile)
+        products = Product.objects.filter(distributor=profile)
+        role = "distributor"
+
+    today = timezone.localdate()
+    month_start = today.replace(day=1)
+
+    financial = invoices.exclude(
+        status__in=["DRAFT", "CANCELLED"]
+    )
+
+    total_sales = financial.aggregate(
+        total=Sum("grand_total")
+    )["total"] or Decimal("0.00")
+
+    received = Payment.objects.filter(
+        invoice__in=financial
+    ).aggregate(
+        total=Sum("amount")
+    )["total"] or Decimal("0.00")
+
+    pending = max(total_sales - received, Decimal("0.00"))
+
+    month_invoices = financial.filter(
+        invoice_date__year=today.year,
+        invoice_date__month=today.month
+    )
+
+    month_sales = month_invoices.aggregate(
+        total=Sum("grand_total")
+    )["total"] or Decimal("0.00")
+
+    month_received = Payment.objects.filter(
+        invoice__in=month_invoices
+    ).aggregate(
+        total=Sum("amount")
+    )["total"] or Decimal("0.00")
+
+    month_pending = max(
+        month_sales - month_received,
+        Decimal("0.00")
+    )
+
+    today_invoices = financial.filter(invoice_date=today)
+
+    today_sales = today_invoices.aggregate(
+        total=Sum("grand_total")
+    )["total"] or Decimal("0.00")
+
+    daily_rows = financial.filter(
+        invoice_date__gte=today - timedelta(days=729),
+        invoice_date__lte=today
+    ).values("invoice_date").annotate(
+        total=Sum("grand_total")
+    ).order_by("invoice_date")
+
+    revenue_daily = [
+        {
+            "date": row["invoice_date"].isoformat(),
+            "total": float(row["total"] or 0)
+        }
+        for row in daily_rows
+    ]
+
+    recent_objects = invoices.select_related(
+        "customer"
+    ).prefetch_related(
+        "items"
+    ).order_by(
+        "-invoice_date", "-created_at"
+    )[:6]
+
+    recent_invoices = [
+        {
+            "id": invoice.pk,
+            "number": invoice.invoice_number,
+            "customer_id": invoice.customer_id,
+            "customer_name": invoice.customer.name,
+            "date": invoice.invoice_date.isoformat(),
+            "status": invoice.status.lower(),
+            "total": float(invoice.grand_total),
+            "items_count": invoice.items.count()
+        }
+        for invoice in recent_objects
+    ]
+
+    low_stock = [
+        {
+            "id": product.pk,
+            "name": product.name,
+            "category": product.category,
+            "stock": product.stock,
+            "reorder": 5
+        }
+        for product in products.filter(
+            stock__lte=5
+        ).order_by("stock", "name")[:4]
+    ]
+
+    top_products = InvoiceItem.objects.filter(
+        invoice__in=financial
+    ).values(
+        "product_id",
+        "product__name",
+        "product__category"
+    ).annotate(
+        qty=Sum("quantity")
+    ).order_by("-qty")[:5]
+
+    category_rows = products.values(
+        "category"
+    ).annotate(
+        count=Count("id")
+    ).order_by("category")
+
+    return JsonResponse({
+        "ok": True,
+        "role": role,
+        "summary": {
+            "total_sales": float(total_sales),
+            "received_amount": float(received),
+            "pending_amount": float(pending),
+            "monthly_sales": float(month_sales),
+            "monthly_received": float(month_received),
+            "monthly_pending": float(month_pending),
+            "today_sales": float(today_sales),
+            "total_invoices": invoices.count(),
+            "active_invoice_count": financial.count(),
+            "total_customers": customers.count(),
+            "total_products": products.count(),
+            "low_stock_count": products.filter(stock__lte=5).count(),
+            "paid_invoices": invoices.filter(status="PAID").count(),
+            "partial_invoices": invoices.filter(status="PARTIAL").count(),
+            "unpaid_invoices": invoices.filter(status="UNPAID").count(),
+            "draft_invoices": invoices.filter(status="DRAFT").count()
+        },
+        "revenue_daily": revenue_daily,
+        "collections": {
+            "collected": float(month_received),
+            "pending": float(month_pending),
+            "overdue": 0
+        },
+        "recent_invoices": recent_invoices,
+        "low_stock": low_stock,
+        "top_products": [
+            {
+                "id": row["product_id"],
+                "name": row["product__name"],
+                "category": row["product__category"],
+                "qty": row["qty"]
+            }
+            for row in top_products
+        ],
+        "category_counts": [
+            {
+                "category": row["category"],
+                "count": row["count"]
+            }
+            for row in category_rows
+        ],
+        "today_invoice_count": today_invoices.count(),
+        "generated_at": timezone.now().isoformat()
+    })

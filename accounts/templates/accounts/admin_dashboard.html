@@ -1,4 +1,4 @@
-﻿{% load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -277,7 +277,56 @@
             .intro { margin-top: 30px; }
             .stat-card { min-height: 165px; }
         }
+
+        .recent-panel {
+            margin-top: 30px;
+            padding: 22px;
+            overflow: hidden;
+            background: rgba(23,19,38,.88);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+        .recent-panel h2 {
+            margin: 0 0 18px;
+            font-size: 17px;
+        }
+        .recent-table-wrap { overflow-x: auto; }
+        .recent-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 580px;
+            font-size: 12px;
+        }
+        .recent-table th {
+            padding: 12px;
+            color: var(--muted);
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 1px solid var(--line);
+        }
+        .recent-table td {
+            padding: 14px 12px;
+            color: var(--text);
+            border-bottom: 1px solid rgba(192,132,252,.10);
+        }
+        .recent-table tr:last-child td { border-bottom: 0; }
+        .invoice-status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: rgba(192,132,252,.12);
+            color: #d8b4fe;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .empty-row {
+            color: var(--muted) !important;
+            text-align: center;
+            padding: 22px !important;
+        }
+
     </style>
+<link rel="stylesheet" href="{% static 'accounts/css/dashboard-polish.css' %}?v=20261205">
 </head>
 
 <body>
@@ -335,6 +384,98 @@
                 <div class="stat-number">{{ total_invoices }}</div>
                 <div class="stat-title">Total Invoices</div>
             </article>
+        </section>
+
+
+        <div class="section-heading">
+            <h2>Financial Overview</h2>
+            <span class="live-label">? LIVE DATABASE TOTALS</span>
+        </div>
+
+        <section class="stats-grid" aria-label="Financial statistics">
+            <article class="stat-card" style="--glow:#34d399;--icon-bg:rgba(52,211,153,.13);--icon-color:#34d399;">
+                <div class="stat-top">
+                    <div class="stat-icon">?</div>
+                    <span class="stat-tag">TOTAL SALES</span>
+                </div>
+                <div class="stat-number">₹{{ total_sales|floatformat:2 }}</div>
+                <div class="stat-title">Excluding drafts and cancelled invoices</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#60a5fa;--icon-bg:rgba(96,165,250,.13);--icon-color:#60a5fa;">
+                <div class="stat-top">
+                    <div class="stat-icon">?</div>
+                    <span class="stat-tag">RECEIVED</span>
+                </div>
+                <div class="stat-number">₹{{ received_amount|floatformat:2 }}</div>
+                <div class="stat-title">Payments recorded</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#fbbf24;--icon-bg:rgba(251,191,36,.13);--icon-color:#fbbf24;">
+                <div class="stat-top">
+                    <div class="stat-icon">?</div>
+                    <span class="stat-tag">PENDING</span>
+                </div>
+                <div class="stat-number">₹{{ pending_amount|floatformat:2 }}</div>
+                <div class="stat-title">Outstanding amount</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#c084fc;--icon-bg:rgba(192,132,252,.13);--icon-color:#c084fc;">
+                <div class="stat-top">
+                    <div class="stat-icon">?</div>
+                    <span class="stat-tag">THIS MONTH</span>
+                </div>
+                <div class="stat-number">₹{{ monthly_sales|floatformat:2 }}</div>
+                <div class="stat-title">Sales this month</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#fb7185;--icon-bg:rgba(251,113,133,.13);--icon-color:#fb7185;">
+                <div class="stat-top">
+                    <div class="stat-icon">?</div>
+                    <span class="stat-tag">TODAY</span>
+                </div>
+                <div class="stat-number">₹{{ today_sales|floatformat:2 }}</div>
+                <div class="stat-title">Today's sales</div>
+            </article>
+
+            <article class="stat-card" style="--glow:#f97316;--icon-bg:rgba(249,115,22,.13);--icon-color:#f97316;">
+                <div class="stat-top">
+                    <div class="stat-icon">?</div>
+                    <span class="stat-tag">LOW STOCK</span>
+                </div>
+                <div class="stat-number">{{ low_stock_products }}</div>
+                <div class="stat-title">Products with stock of 5 or less</div>
+            </article>
+        </section>
+
+        <section class="recent-panel">
+            <h2>Recent Invoices</h2>
+            <div class="recent-table-wrap">
+                <table class="recent-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice Number</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for invoice in recent_invoices %}
+                        <tr>
+                            <td><strong>{{ invoice.invoice_number }}</strong></td>
+                            <td>{{ invoice.customer.name }}</td>
+                            <td>{{ invoice.invoice_date|date:"d M Y" }}</td>
+                            <td><span class="invoice-status">{{ invoice.get_status_display }}</span></td>
+                            <td>₹{{ invoice.grand_total|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="empty-row">No invoices found yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <div class="bottom-note">

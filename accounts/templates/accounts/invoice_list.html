@@ -1,4 +1,4 @@
-﻿{% load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,6 +62,7 @@
 @media(max-width:900px){.invoice-workspace{margin-left:0;padding:25px 20px 40px}}
 @media(max-width:600px){.invoice-workspace{padding:20px 14px 35px}.invoice-topbar{align-items:flex-start;flex-direction:column}.invoice-top-links{width:100%}.invoice-heading h1{font-size:25px}.invoice-heading .invoice-create-btn{width:100%}.invoice-summary{padding:19px}.invoice-card-heading{padding:17px;align-items:flex-start;flex-direction:column}}
 </style>
+<link rel="stylesheet" href="{% static 'accounts/css/trail-unified.css' %}?v=20261204">
 </head>
 <body class="workspace-body">
 {% include "accounts/partials/workspace_sidebar.html" %}

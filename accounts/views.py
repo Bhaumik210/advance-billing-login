@@ -4,9 +4,13 @@ from .auth_views import (
     admin_register,
     admin_register_api,
     admin_login,
+    admin_login_api,
+    auth_session_api,
     distributor_login,
     user_logout,
     distributor_register,
+    distributor_register_api,
+    distributor_login_api,
     generate_otp,
     verify_otp,
     forgot_password,
@@ -46,7 +50,10 @@ from .payment_views import (
 )
 
 from .dashboard_views import (
+    distributor_dashboard,
     dashboard,
     admin_reports,
     qr_scanner,
 )
+
+from .dashboard_views import dashboard_data_api

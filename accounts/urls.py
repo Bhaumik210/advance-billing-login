@@ -1,7 +1,8 @@
-from django.urls import path
+﻿from django.urls import path
 from . import views
 
 urlpatterns = [
+    path("api/dashboard/data/", views.dashboard_data_api, name="dashboard_data_api"),
     path("register/admin/", views.admin_register, name="admin_register"),
     path("api/register/admin/", views.admin_register_api, name="admin_register_api"),
     path("login/admin/", views.admin_login, name="admin_login"),
@@ -10,6 +11,10 @@ urlpatterns = [
     path("admin-password/verify/", views.admin_verify_otp, name="admin_verify_otp"),
     path("admin-password/", views.admin_forgot_password, name="admin_forgot_password"),
     path("login/distributor/", views.distributor_login, name="distributor_login"),
+    path("api/auth/distributor/register/", views.distributor_register_api, name="distributor_register_api"),
+    path("api/auth/admin/login/", views.admin_login_api, name="admin_login_api"),
+    path("api/auth/session/", views.auth_session_api, name="auth_session_api"),
+    path("api/auth/distributor/login/", views.distributor_login_api, name="distributor_login_api"),
     path("register/distributor/", views.distributor_register, name="distributor_register"),
     path("otp/generate/", views.generate_otp, name="generate_otp"),
     path("otp/verify/", views.verify_otp, name="verify_otp"),
@@ -31,7 +36,10 @@ urlpatterns = [
     path("invoices/<int:invoice_id>/qr/", views.invoice_qr_preview, name="invoice_qr_preview"),
     path("invoices/<int:invoice_id>/payments/", views.invoice_payments, name="invoice_payments"),
     path("invoices/<int:invoice_id>/pdf/", views.download_invoice_pdf, name="download_invoice_pdf"),
+    path("distributor/dashboard/", views.distributor_dashboard, name="distributor_dashboard"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("reports/", views.admin_reports, name="admin_reports"),
     path("qr-scanner/", views.qr_scanner, name="qr_scanner"),
 ]
+
+

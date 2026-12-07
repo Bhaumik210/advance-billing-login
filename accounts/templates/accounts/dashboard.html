@@ -1,4 +1,4 @@
-﻿{% load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -262,7 +262,165 @@ body.workspace-body .menu-toggle:hover{background:#8b5cf633!important}
  .dash-profile,.menu-toggle,.dash-actions{display:none!important}
  .dash-card,.dash-welcome{break-inside:avoid}
 }
+/* Profile Completion Progress */
+.dash-progress{
+ margin:24px 0 30px;
+ padding:23px 25px;
+ background:linear-gradient(135deg,#201832,#171326);
+ border:1px solid var(--dash-line);
+ border-radius:18px;
+ box-shadow:0 12px 30px #0003;
+}
+.dash-progress-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.dash-progress-label{
+ color:var(--dash-purple);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.5px;
+}
+.dash-progress h2{
+ margin:7px 0 5px;
+ color:var(--dash-text);
+ font-size:19px;
+}
+.dash-progress p{
+ margin:0;
+ color:var(--dash-muted);
+ font-size:13px;
+}
+.dash-progress-percent{
+ color:var(--dash-purple);
+ font-size:29px;
+ font-weight:800;
+}
+.dash-progress-track{
+ height:10px;
+ margin:20px 0 12px;
+ overflow:hidden;
+ background:#ffffff18;
+ border-radius:20px;
+}
+.dash-progress-fill{
+ height:100%;
+ background:var(--dash-gradient);
+ border-radius:20px;
+ transition:width .4s ease;
+}
+.dash-progress-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ color:var(--dash-muted);
+ font-size:12px;
+}
+.dash-progress-bottom a{
+ color:var(--dash-purple);
+ font-weight:700;
+ text-decoration:none;
+}
+
+.dash-metrics{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;
+ margin:24px 0 30px;
+}
+.dash-metric{
+ min-width:0;
+ padding:20px;
+ background:linear-gradient(145deg,rgba(35,27,53,.96),rgba(21,17,34,.98));
+ border:1px solid var(--dash-line);
+ border-radius:15px;
+ box-shadow:0 10px 28px #0003;
+}
+.dash-metric-label{
+ color:var(--dash-muted);
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.7px;
+}
+.dash-metric-value{
+ margin-top:12px;
+ color:var(--dash-text);
+ font-size:clamp(20px,3vw,27px);
+ font-weight:800;
+ overflow-wrap:anywhere;
+}
+.dash-metric-note{
+ margin-top:7px;
+ color:var(--dash-muted);
+ font-size:11px;
+}
+.dash-recent{
+ margin:28px 0;
+ padding:22px;
+ background:linear-gradient(145deg,rgba(35,27,53,.96),rgba(21,17,34,.98));
+ border:1px solid var(--dash-line);
+ border-radius:17px;
+ overflow:hidden;
+}
+.dash-recent h2{
+ margin:0 0 17px;
+ color:var(--dash-text);
+ font-size:17px;
+}
+.dash-recent-wrap{overflow-x:auto}
+.dash-recent table{
+ width:100%;
+ min-width:560px;
+ border-collapse:collapse;
+ font-size:12px;
+}
+.dash-recent th{
+ padding:12px;
+ text-align:left;
+ color:var(--dash-muted);
+ border-bottom:1px solid var(--dash-line);
+}
+.dash-recent td{
+ padding:14px 12px;
+ color:var(--dash-text);
+ border-bottom:1px solid rgba(192,132,252,.10);
+}
+.dash-recent tr:last-child td{border-bottom:0}
+.dash-recent a{
+ color:#d8b4fe;
+ text-decoration:none;
+ font-weight:700;
+}
+.dash-recent a:hover{text-decoration:underline}
+.dash-invoice-status{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ background:#8b5cf626;
+ color:#d8b4fe;
+ font-size:10px;
+ font-weight:700;
+}
+.dash-empty{
+ text-align:center;
+ color:var(--dash-muted)!important;
+ padding:22px!important;
+}
+@media(max-width:850px){
+ .dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .dash-metrics{grid-template-columns:1fr}
+}
+
 </style>
+<link rel="stylesheet" href="{% static 'accounts/css/trail-unified.css' %}?v=20261204">
+<link rel="stylesheet" href="{% static 'accounts/css/dashboard-polish.css' %}?v=20261205">
 </head>
 
 <body class="workspace-body">
@@ -311,6 +469,79 @@ body.workspace-body .menu-toggle:hover{background:#8b5cf633!important}
  <span class="welcome-mark">✦ Your workspace is ready</span>
 </section>
 
+<section class="dash-progress" aria-label="Profile completion">
+ <div class="dash-progress-top">
+  <div>
+   <span class="dash-progress-label">PROFILE COMPLETION</span>
+   <h2>Complete your business profile</h2>
+   <p>Add your business details to complete your profile.</p>
+  </div>
+  <strong class="dash-progress-percent">{{ progress_percentage }}%</strong>
+ </div>
+ <div class="dash-progress-track" role="progressbar"
+      aria-valuenow="{{ progress_percentage }}"
+      aria-valuemin="0" aria-valuemax="100">
+  <div class="dash-progress-fill" style="width: {{ progress_percentage }}%;"></div>
+ </div>
+ <div class="dash-progress-bottom">
+  <span>{{ completed_fields }} of {{ total_fields }} details completed</span>
+  <a href="{% url 'edit_distributor_profile' %}">Complete Profile &rarr;</a>
+ </div>
+</section>
+
+<section class="dash-section-head">
+ <h2>Business Performance</h2>
+ <span>Your live database statistics</span>
+</section>
+
+<section class="dash-metrics" aria-label="Your business statistics">
+ <article class="dash-metric">
+  <div class="dash-metric-label">TOTAL CUSTOMERS</div>
+  <div class="dash-metric-value">{{ total_customers }}</div>
+  <div class="dash-metric-note">Your registered customers</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">TOTAL PRODUCTS</div>
+  <div class="dash-metric-value">{{ total_products }}</div>
+  <div class="dash-metric-note">Your inventory records</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">TOTAL INVOICES</div>
+  <div class="dash-metric-value">{{ total_invoices }}</div>
+  <div class="dash-metric-note">Including drafts and cancelled</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">TOTAL SALES</div>
+  <div class="dash-metric-value">₹{{ total_sales|floatformat:2 }}</div>
+  <div class="dash-metric-note">Excluding drafts and cancelled</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">RECEIVED AMOUNT</div>
+  <div class="dash-metric-value">₹{{ received_amount|floatformat:2 }}</div>
+  <div class="dash-metric-note">Payments received</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">PENDING AMOUNT</div>
+  <div class="dash-metric-value">₹{{ pending_amount|floatformat:2 }}</div>
+  <div class="dash-metric-note">Outstanding balance</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">THIS MONTH</div>
+  <div class="dash-metric-value">₹{{ monthly_sales|floatformat:2 }}</div>
+  <div class="dash-metric-note">Monthly sales</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">TODAY'S SALES</div>
+  <div class="dash-metric-value">₹{{ today_sales|floatformat:2 }}</div>
+  <div class="dash-metric-note">Today's invoice sales</div>
+ </article>
+ <article class="dash-metric">
+  <div class="dash-metric-label">LOW STOCK PRODUCTS</div>
+  <div class="dash-metric-value">{{ low_stock_products }}</div>
+  <div class="dash-metric-note">Stock quantity 5 or less</div>
+ </article>
+</section>
+
 <div class="dash-section-head">
  <h2>Business Management</h2>
  <span>Manage your daily operations</span>
@@ -352,6 +583,37 @@ body.workspace-body .menu-toggle:hover{background:#8b5cf633!important}
  <a class="dash-action secondary" href="{% url 'add_customer' %}">＋ Add Customer</a>
  <a class="dash-action secondary" href="{% url 'create_invoice' %}">＋ Create Invoice</a>
 </div>
+
+
+<section class="dash-recent">
+ <h2>Recent Invoices</h2>
+ <div class="dash-recent-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Invoice</th>
+     <th>Customer</th>
+     <th>Date</th>
+     <th>Status</th>
+     <th>Amount</th>
+    </tr>
+   </thead>
+   <tbody>
+    {% for invoice in recent_invoices %}
+    <tr>
+     <td><a href="{% url 'invoice_detail' invoice.id %}">{{ invoice.invoice_number }}</a></td>
+     <td>{{ invoice.customer.name }}</td>
+     <td>{{ invoice.invoice_date|date:"d M Y" }}</td>
+     <td><span class="dash-invoice-status">{{ invoice.get_status_display }}</span></td>
+     <td>₹{{ invoice.grand_total|floatformat:2 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="dash-empty">No invoices found yet.</td></tr>
+    {% endfor %}
+   </tbody>
+  </table>
+ </div>
+</section>
 
 <div class="dash-footer">Advance Billing System · Business Workspace</div>
 </main>

@@ -1,4 +1,4 @@
-﻿{% load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,6 +54,7 @@
 @media(max-width:520px){.payments-page{padding:22px 14px}.payments-summary{grid-template-columns:1fr}.payments-panel{padding:18px}.payments-invoice-info,.payments-form-row{grid-template-columns:1fr}.payments-header h1{font-size:25px}}
 @media print{.payments-page{margin:0;padding:15px;background:white;color:#111}.payments-btn,.payments-form{display:none!important}.payments-panel,.payments-card{background:white;border:1px solid #ddd;box-shadow:none}.payments-panel h2,.payments-header h1,.payments-info-value,.payments-card-value,.payments-table td{color:#111}.payments-table th{background:#eee;color:#333}}
 </style>
+<link rel="stylesheet" href="{% static 'accounts/css/trail-unified.css' %}?v=20261204">
 </head>
 <body class="workspace-body">
 {% include "accounts/partials/workspace_sidebar.html" %}

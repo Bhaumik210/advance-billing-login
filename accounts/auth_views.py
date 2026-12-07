@@ -1,4 +1,4 @@
-﻿import secrets
+import secrets
 from django.db import IntegrityError
 from django.views.decorators.http import require_POST
 from django.contrib.auth.password_validation import validate_password
@@ -176,6 +176,123 @@ def admin_login(request):
 
     return render(request, "accounts/admin_login.html")
 
+@require_POST
+def admin_login_api(request):
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({
+            "ok": False,
+            "message": "Invalid request data."
+        }, status=400)
+
+    if not isinstance(data, dict):
+        return JsonResponse({
+            "ok": False,
+            "message": "Invalid request data."
+        }, status=400)
+
+    identifier = str(data.get("email") or data.get("username") or "").strip()
+    password = str(data.get("password") or "")
+
+    if not identifier or not password:
+        return JsonResponse({
+            "ok": False,
+            "message": "Username/email and password are required."
+        }, status=400)
+
+    candidates = User.objects.filter(
+        Q(email__iexact=identifier) | Q(username__iexact=identifier),
+        is_superuser=True,
+        is_active=True
+    )
+
+    for candidate in candidates:
+        authenticated_user = authenticate(
+            request,
+            username=candidate.username,
+            password=password
+        )
+
+        if authenticated_user and authenticated_user.is_superuser:
+            login(request, authenticated_user)
+            request.session.set_expiry(60 * 60 * 24 * 30)
+
+            return JsonResponse({
+                "ok": True,
+                "user": {
+                    "email": authenticated_user.email,
+                    "username": authenticated_user.username,
+                    "name": authenticated_user.get_full_name() or authenticated_user.username,
+                    "role": "admin"
+                }
+            })
+
+    return JsonResponse({
+        "ok": False,
+        "message": "Username/email or password is incorrect."
+    }, status=401)
+
+
+def auth_session_api(request):
+    if request.method != "GET":
+        return JsonResponse({
+            "ok": False,
+            "message": "GET method required."
+        }, status=405)
+
+    if not request.user.is_authenticated or not request.user.is_active:
+        return JsonResponse({
+            "ok": False,
+            "authenticated": False,
+            "message": "Login required."
+        }, status=401)
+
+    user = request.user
+
+    if user.is_superuser:
+        return JsonResponse({
+            "ok": True,
+            "authenticated": True,
+            "user": {
+                "email": user.email,
+                "username": user.username,
+                "name": user.get_full_name() or user.username,
+                "role": "admin"
+            }
+        })
+
+    profile = DistributorProfile.objects.filter(
+        user=user,
+        user__is_superuser=False
+    ).first()
+
+    if not profile:
+        return JsonResponse({
+            "ok": False,
+            "authenticated": False,
+            "message": "This account has no authorized role."
+        }, status=403)
+
+    address_parts = (profile.business_address or "").split("\n", 2)
+
+    return JsonResponse({
+        "ok": True,
+        "authenticated": True,
+        "user": {
+            "email": user.email,
+            "username": user.username,
+            "name": user.get_full_name() or user.username,
+            "role": "distributor",
+            "business": profile.business_name,
+            "address": address_parts[0] if len(address_parts) > 0 else "",
+            "city": address_parts[1] if len(address_parts) > 1 else "",
+            "state": address_parts[2] if len(address_parts) > 2 else "",
+            "phone": profile.phone,
+            "gstin": profile.gstin
+        }
+    })
+
 @never_cache
 @ensure_csrf_cookie
 def distributor_login(request):
@@ -210,7 +327,7 @@ def distributor_login(request):
             login(request, authenticated_user)
             request.session.set_expiry(60 * 60 * 24 * 30)
             request.session.save()
-            return redirect("distributor_profile")
+            return redirect("distributor_dashboard")
 
         return render(request, "accounts/distributor_login.html", {
             "error": "Login failed. Check your username/email and password, and confirm this account is registered as a Distributor."
@@ -226,6 +343,7 @@ def user_logout(request):
     messages.success(request, "You have been logged out successfully.")
     return redirect("home")
 
+@ensure_csrf_cookie
 def distributor_register(request):
 
     error = None
@@ -1098,3 +1216,132 @@ def edit_distributor_profile(request):
 
 
 
+
+
+# ============================================================
+# DISTRIBUTOR JSON API
+# ============================================================
+
+@require_POST
+def distributor_register_api(request):
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"code": "INVALID_JSON", "message": "Invalid request data."}, status=400)
+
+    full_name = str(data.get("name", "")).strip()
+    email = str(data.get("email", "")).strip().lower()
+    phone = re.sub(r"\D", "", str(data.get("phone", "")))
+    password = str(data.get("password", ""))
+    business = str(data.get("business", "")).strip()
+    address = str(data.get("address", "")).strip()
+    city = str(data.get("city", "")).strip()
+    state = str(data.get("state", "")).strip()
+    gstin = str(data.get("gstin", "")).strip().upper()
+
+    if len(full_name) < 2:
+        return JsonResponse({"code": "INVALID_NAME", "message": "Enter your full name."}, status=400)
+
+    try:
+        validate_email(email)
+    except ValidationError:
+        return JsonResponse({"code": "INVALID_EMAIL", "message": "Enter a valid email."}, status=400)
+
+    if len(phone) != 10:
+        return JsonResponse({"code": "INVALID_PHONE", "message": "Enter a valid 10-digit phone number."}, status=400)
+
+    if (
+        len(password) < 8
+        or not re.search(r"[A-Z]", password)
+        or not re.search(r"[a-z]", password)
+        or not re.search(r"\d", password)
+    ):
+        return JsonResponse({
+            "code": "WEAK_PASSWORD",
+            "message": "Password must contain at least 8 characters, uppercase, lowercase and a number."
+        }, status=400)
+
+    if len(business) > 150 or len(gstin) > 15:
+        return JsonResponse({"code": "INVALID_DETAILS", "message": "Business name or GSTIN is too long."}, status=400)
+
+    if User.objects.filter(Q(username__iexact=email) | Q(email__iexact=email)).exists():
+        return JsonResponse({"code": "EMAIL_EXISTS", "message": "This email is already registered."}, status=409)
+
+    full_address = "\n".join([address, city, state]).strip()
+
+    try:
+        with transaction.atomic():
+            user = User.objects.create_user(
+                username=email,
+                email=email,
+                password=password,
+                first_name=full_name
+            )
+            DistributorProfile.objects.create(
+                user=user,
+                phone=phone,
+                business_name=business,
+                business_address=full_address,
+                gstin=gstin
+            )
+    except IntegrityError:
+        return JsonResponse({"code": "EMAIL_EXISTS", "message": "This email is already registered."}, status=409)
+
+    return JsonResponse({"ok": True, "email": email}, status=201)
+
+
+@require_POST
+def distributor_login_api(request):
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"code": "INVALID_JSON", "message": "Invalid request data."}, status=400)
+
+    email = str(data.get("email", "")).strip().lower()
+    password = str(data.get("password", ""))
+
+    user_record = User.objects.filter(email__iexact=email, is_active=True).first()
+
+    if not user_record:
+        return JsonResponse({"code": "BAD_CREDENTIALS", "message": "Email or password is incorrect."}, status=401)
+
+    authenticated_user = authenticate(
+        request,
+        username=user_record.username,
+        password=password
+    )
+
+    if authenticated_user is None:
+        return JsonResponse({"code": "BAD_CREDENTIALS", "message": "Email or password is incorrect."}, status=401)
+
+    profile = DistributorProfile.objects.filter(
+        user=authenticated_user,
+        user__is_superuser=False
+    ).first()
+
+    if not profile:
+        return JsonResponse({
+            "code": "NOT_DISTRIBUTOR",
+            "message": "This account is not registered as a Distributor."
+        }, status=403)
+
+    login(request, authenticated_user)
+    request.session.set_expiry(60 * 60 * 24 * 30)
+
+    address_parts = (profile.business_address or "").split("\n", 2)
+
+    return JsonResponse({
+        "ok": True,
+        "user": {
+            "email": authenticated_user.email,
+            "name": authenticated_user.get_full_name() or authenticated_user.username,
+            "role": "distributor",
+            "business": profile.business_name,
+            "address": address_parts[0] if len(address_parts) > 0 else "",
+            "city": address_parts[1] if len(address_parts) > 1 else "",
+            "state": address_parts[2] if len(address_parts) > 2 else "",
+            "phone": profile.phone,
+            "gstin": profile.gstin,
+            "joined": profile.created_at.date().isoformat()
+        }
+    })

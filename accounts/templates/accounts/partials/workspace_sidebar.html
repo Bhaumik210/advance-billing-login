@@ -1,7 +1,7 @@
 ﻿{% load static %}
 <aside class="trail-sidebar" aria-label="Primary navigation">
 
-    <a class="trail-brand" href="{% url 'dashboard' %}">
+    <a class="trail-brand" href="{% url 'distributor_dashboard' %}">
         <span class="trail-brand-mark">AB</span>
         <span class="trail-brand-name">
             <strong>Advance</strong>
@@ -12,7 +12,7 @@
 
     <div class="trail-nav-label">OVERVIEW</div>
     <nav class="trail-nav">
-        <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <a href="{% url 'distributor_dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
             <span>&#9632;</span> Dashboard
         </a>
     </nav>
@@ -42,18 +42,18 @@
         <a href="{% url 'qr_scanner' %}" class="{% if request.resolver_match.url_name == 'qr_scanner' %}active{% endif %}">
             <span>&#9638;</span> QR Scanner
         </a>
-        <a href="{% url 'admin_reports' %}" class="{% if request.resolver_match.url_name == 'admin_reports' %}active{% endif %}">
-            <span>&#9633;</span> Reports
-        </a>
-    </nav>
+</nav>
 
     <div class="trail-sidebar-bottom">
         <a href="{% url 'distributor_profile' %}">
             <span>&#9881;</span> Business Profile
         </a>
-        <a href="{% url 'logout' %}">
-            <span>&#10162;</span> Sign out
-        </a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="trail-sidebar-logout">
+                <span>&#10162;</span> Sign out
+            </button>
+        </form>
         <div class="trail-sidebar-footnote">ADVANCE BILLING &#183; WORKSPACE</div>
     </div>
 </aside>
