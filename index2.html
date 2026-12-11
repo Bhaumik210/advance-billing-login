@@ -1,0 +1,1913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Assignment Help — Homepage Redesign Part 2 | Academic Support Studio</title>
+<meta name="description" content="Degree-verified subject specialists deliver model answers with full working, cited sources and an originality report. Transparent per-page pricing, 3-hour to 10-day turnarounds, 14-day free revisions.">
+<meta name="theme-color" content="#F4F1E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A1712'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23C79A34' stroke-width='2.5'/%3E%3Cpath d='M23 33l6 6 13-14' fill='none' stroke='%23F4F1E9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Karla:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Roboto+Mono:wght@400;500;600&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F4F1E9; --ivory-2:#FBF9F3; --ivory-3:#E9E4D6;
+  --ink:#1A1712; --ink-2:#2B261D; --ink-soft:#453E31;
+  --muted:#6A6152; --faint:#948B79;
+  --line:rgba(26,23,18,.16); --line-2:rgba(26,23,18,.08);
+  --ox:#7B2E2E; --ox-2:#9C4040; --ox-soft:#F2E3E0;
+  --forest:#20553F; --forest-2:#2E7355; --forest-soft:#E2EDE6;
+  --gold:#9A7420; --gold-2:#C79A34; --gold-soft:#F5EBD5;
+  --slate:#33566D; --slate-soft:#E3EBF0;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Karla","Segoe UI",system-ui,sans-serif;
+  --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
+  --script:"Gloria Hallelujah",cursive;
+  --head-h:112px; --maxw:1240px; --r:10px; --r-lg:16px;
+  --sh-1:0 1px 2px rgba(26,23,18,.05),0 4px 14px rgba(26,23,18,.06);
+  --sh-2:0 8px 26px rgba(26,23,18,.11),0 2px 6px rgba(26,23,18,.05);
+  --sh-3:0 24px 56px rgba(26,23,18,.17);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--head-h) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.018em;margin:0 0 .45em}
+p{margin:0 0 1em}
+a{color:var(--ox);text-decoration:none}
+a:hover{color:var(--ox-2)}
+button{font-family:inherit}
+::selection{background:var(--gold-2);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:3px}
+.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+*{scrollbar-width:thin;scrollbar-color:#C4BBA4 var(--ivory-3)}
+::-webkit-scrollbar{width:11px;height:9px}
+::-webkit-scrollbar-track{background:var(--ivory-3)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#C4BBA4,#A99E85);border:2px solid var(--ivory-3);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.wrap{width:min(var(--maxw),100% - 44px);margin-inline:auto}
+.skip{position:fixed;top:-70px;left:18px;z-index:4000;background:var(--ink);color:var(--ivory-2);padding:.7rem 1.15rem;border-radius:0 0 8px 8px;font-weight:700;transition:top .2s}
+.skip:focus{top:0;color:var(--ivory-2)}
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.stage-cols{position:absolute;inset:0;opacity:.55;background-image:linear-gradient(90deg,rgba(26,23,18,.05) 1px,transparent 1px);background-size:calc(100% / 12) 100%;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 82%);mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+.stage-rule{position:absolute;inset:0;opacity:.4;background-image:repeating-linear-gradient(to bottom,transparent 0 30px,rgba(26,23,18,.04) 30px 31px);-webkit-mask-image:radial-gradient(120% 80% at 70% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(120% 80% at 70% 0%,#000 20%,transparent 75%)}
+.stage-grain{position:absolute;inset:0;opacity:.4;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.2'/%3E%3C/svg%3E")}
+.stage-tint{position:absolute;border-radius:50%;filter:blur(100px);opacity:.42}
+.t1{width:660px;height:520px;top:-200px;left:-160px;background:radial-gradient(circle at 45% 45%,rgba(199,154,52,.30),transparent 68%);animation:tint 34s ease-in-out infinite alternate}
+.t2{width:600px;height:540px;top:34%;right:-200px;background:radial-gradient(circle at 50% 50%,rgba(32,85,63,.20),transparent 68%);animation:tint 42s ease-in-out infinite alternate-reverse}
+.t3{width:640px;height:480px;bottom:-220px;left:26%;background:radial-gradient(circle at 50% 50%,rgba(123,46,46,.16),transparent 70%);animation:tint 50s ease-in-out infinite alternate}
+@keyframes tint{to{transform:translate3d(64px,40px,0) scale(1.1)}}
+.stage-mark{position:absolute;font-family:var(--serif);font-style:italic;color:rgba(26,23,18,.06);user-select:none;font-size:5.4rem}
+.m1{top:14%;right:7%;transform:rotate(7deg)}
+.m2{top:56%;left:5%;transform:rotate(-6deg);font-size:4.4rem}
+.m3{bottom:9%;right:16%;transform:rotate(-3deg);font-size:3.8rem}
+main,.masthead,.colophon{position:relative;z-index:1}
+.masthead{position:fixed;top:0;left:0;right:0;z-index:1000}
+.ticker{background:var(--ink);color:#D9D2C0;font-size:.76rem;letter-spacing:.04em;overflow:hidden}
+.ticker-in{display:flex;align-items:center;gap:1rem;padding:.4rem 0}
+.ticker-badge{display:inline-flex;align-items:center;gap:.45rem;flex:none;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;color:var(--gold-2);border-right:1px solid rgba(217,210,192,.22);padding-right:1rem}
+.pulse{width:7px;height:7px;border-radius:50%;background:#6FCF97;box-shadow:0 0 0 0 rgba(111,207,151,.6);animation:pulse 2.1s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(111,207,151,0)}100%{box-shadow:0 0 0 0 rgba(111,207,151,0)}}
+.ticker-view{overflow:hidden;flex:1;min-width:0}
+.ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite;gap:2.6rem;white-space:nowrap}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{display:inline-flex;align-items:center;gap:.5rem}
+.ticker-track b{color:var(--gold-2);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker-mail{flex:none;color:#D9D2C0;border-bottom:1px solid transparent}
+.ticker-mail:hover{color:var(--gold-2);border-bottom-color:var(--gold-2)}
+.bar{background:rgba(244,241,233,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2);transition:background .3s,box-shadow .3s,border-color .3s}
+.masthead.stuck .bar{background:rgba(244,241,233,.97);box-shadow:0 6px 24px rgba(26,23,18,.09);border-bottom-color:var(--line)}
+.bar-in{display:flex;align-items:center;gap:1.1rem;padding:.62rem 0}
+.logo{display:inline-flex;align-items:center;gap:.7rem;color:var(--ink)}
+.logo:hover{color:var(--ink)}
+.logo-seal{width:44px;height:44px;flex:none}
+.logo-txt{display:flex;flex-direction:column;line-height:1.06}
+.logo-name{font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+.logo-sub{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.menu{display:flex;align-items:center;gap:.1rem;margin-left:auto}
+.menu a{position:relative;padding:.5rem .72rem;font-size:.9rem;font-weight:600;color:var(--ink-soft);border-radius:6px}
+.menu a i{font-family:var(--mono);font-style:normal;font-size:.62rem;color:var(--gold);margin-right:.34rem}
+.menu a::after{content:"";position:absolute;left:.72rem;right:.72rem;bottom:.2rem;height:2px;background:var(--ox);transform:scaleX(0);transform-origin:left;transition:transform .24s}
+.menu a:hover{color:var(--ink);background:rgba(26,23,18,.04)}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.menu a.on{color:var(--ink)}
+.bar-act{display:flex;align-items:center;gap:.55rem;margin-left:.5rem}
+.hamb{display:none;width:44px;height:42px;border:1px solid var(--line);background:var(--ivory-2);border-radius:8px;align-items:center;justify-content:center;cursor:pointer}
+.hamb b{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:background .2s}
+.hamb b::before,.hamb b::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:transform .24s}
+.hamb b::before{top:-6px}.hamb b::after{top:6px}
+.hamb[aria-expanded="true"] b{background:transparent}
+.hamb[aria-expanded="true"] b::before{transform:translateY(6px) rotate(45deg)}
+.hamb[aria-expanded="true"] b::after{transform:translateY(-6px) rotate(-45deg)}
+.gauge{height:2px;background:rgba(26,23,18,.07)}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ox));transition:width .1s linear}
+.drawer{position:fixed;inset:0;z-index:1200;visibility:hidden;pointer-events:none}
+.drawer.open{visibility:visible;pointer-events:auto}
+.drawer-veil{position:absolute;inset:0;background:rgba(26,23,18,.46);opacity:0;transition:opacity .3s}
+.drawer.open .drawer-veil{opacity:1}
+.drawer-body{position:absolute;top:0;right:0;bottom:0;width:min(374px,92vw);background:var(--ivory-2);border-left:1px solid var(--line);box-shadow:var(--sh-3);transform:translateX(103%);transition:transform .34s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:20px;overflow-y:auto}
+.drawer.open .drawer-body{transform:none}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.x-btn{width:40px;height:40px;border:1px solid var(--line);background:var(--ivory);border-radius:8px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.x-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.drawer-list{display:flex;flex-direction:column}
+.drawer-list a{display:flex;align-items:baseline;gap:.85rem;padding:.76rem .25rem;border-bottom:1px solid var(--line-2);font-family:var(--serif);font-size:1.2rem;color:var(--ink)}
+.drawer-list a i{font-family:var(--mono);font-style:normal;font-size:.68rem;color:var(--gold)}
+.drawer-end{margin-top:auto;padding-top:1.2rem;font-size:.85rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.92rem;letter-spacing:.01em;padding:.78rem 1.4rem;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:transform .17s,box-shadow .17s,background .17s,border-color .17s,color .17s;text-align:center}
+.btn svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
+.btn-ink{background:var(--ink);color:var(--ivory-2);box-shadow:0 7px 18px rgba(26,23,18,.22)}
+.btn-ink:hover{background:var(--ink-2);color:#fff;transform:translateY(-2px);box-shadow:0 13px 28px rgba(26,23,18,.28)}
+.btn-ink:active{transform:translateY(0)}
+.btn-ox{background:var(--ox);color:#fff;box-shadow:0 7px 18px rgba(123,46,46,.26)}
+.btn-ox:hover{background:var(--ox-2);color:#fff;transform:translateY(-2px);box-shadow:0 13px 28px rgba(123,46,46,.32)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2A2005;box-shadow:0 7px 18px rgba(154,116,32,.28)}
+.btn-gold:hover{color:#2A2005;transform:translateY(-2px);filter:brightness(1.06)}
+.btn-out{border-color:var(--line);color:var(--ink);background:var(--ivory-2)}
+.btn-out:hover{border-color:var(--ink);background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn-forest{background:var(--forest);color:#fff;box-shadow:0 7px 18px rgba(32,85,63,.24)}
+.btn-forest:hover{background:var(--forest-2);color:#fff;transform:translateY(-2px)}
+.btn-pale{border-color:rgba(244,241,233,.42);color:var(--ivory-2);background:transparent}
+.btn-pale:hover{background:rgba(244,241,233,.13);color:#fff;border-color:var(--ivory-2)}
+.btn-s{padding:.46rem .92rem;font-size:.83rem;border-radius:8px}
+.btn-l{padding:.95rem 1.8rem;font-size:1rem}
+.btn-w{width:100%}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+.sq{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--ivory-2);border-radius:8px;color:var(--ink);cursor:pointer;transition:all .17s}
+.sq:hover{border-color:var(--ink);background:#fff;transform:translateY(-2px)}
+.sq:disabled{opacity:.34;pointer-events:none}
+.sq svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.pill{display:inline-flex;align-items:center;gap:.42rem;padding:.3rem .74rem;border-radius:999px;border:1px solid var(--line);background:var(--ivory-2);font-size:.76rem;font-weight:700;color:var(--ink-soft)}
+.pill svg{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
+.pill-ox{background:var(--ox-soft);border-color:rgba(123,46,46,.26);color:var(--ox)}
+.pill-forest{background:var(--forest-soft);border-color:rgba(32,85,63,.26);color:var(--forest)}
+.pill-gold{background:var(--gold-soft);border-color:rgba(154,116,32,.3);color:#7A5B12}
+.pill-slate{background:var(--slate-soft);border-color:rgba(51,86,109,.26);color:var(--slate)}
+.band{padding:88px 0;position:relative}
+.band-alt{background:var(--ivory-3);border-block:1px solid var(--line)}
+.band-head{max-width:730px;margin-bottom:44px}
+.band-head.mid{margin-inline:auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ox);margin-bottom:1rem}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--ox);opacity:.6}
+.band-head.mid .eyebrow::after{content:"";width:26px;height:1px;background:var(--ox);opacity:.6}
+.h-band{font-size:clamp(1.85rem,3.6vw,2.8rem)}
+.h-band em{font-style:italic;color:var(--forest)}
+.sub{color:var(--muted);font-size:1.03rem;max-width:640px}
+.band-head.mid .sub{margin-inline:auto}
+.hero{padding:calc(var(--head-h) + 48px) 0 60px;position:relative}
+.hero-in{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.02;margin-bottom:.9rem}
+.hero h1 em{font-style:italic;color:var(--ox)}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:530px;margin-bottom:1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.hero-hand{font-family:var(--script);font-size:1.02rem;color:var(--gold);display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.1rem;transform:rotate(-1.4deg)}
+.hero-hand svg{width:46px;height:26px;stroke:var(--gold);fill:none;stroke-width:2;transform:rotate(8deg)}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.8rem;border-top:1px solid var(--line)}
+.fact{padding:16px 14px 0 0}
+.fact b{display:block;font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,1.85rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.fact small{display:block;color:var(--faint);font-size:.72rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700;margin-top:.4rem}
+.docket{position:relative;height:552px}
+.fl{position:absolute;will-change:transform}
+.fl-doc{top:0;left:0;width:min(408px,94%)}
+.fl-slip{top:52%;right:0;width:236px}
+.fl-a{bottom:4%;left:1%}
+.fl-b{top:-3%;right:6%}
+.fl-c{bottom:-4%;right:12%}
+.sway{animation:sway 6.6s ease-in-out infinite alternate}
+.sway-2{animation-duration:5.6s;animation-delay:.5s}
+.sway-3{animation-duration:7.8s;animation-delay:1s}
+@keyframes sway{to{transform:translateY(-10px)}}
+.doc{position:relative;background:var(--ivory-2);border:1px solid var(--line);border-radius:4px;padding:22px 22px 18px;box-shadow:var(--sh-3);transform:rotate(-1.3deg);background-image:repeating-linear-gradient(to bottom,transparent 0 26px,rgba(26,23,18,.05) 26px 27px)}
+.doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ox),var(--gold))}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.7rem;padding-bottom:.7rem;border-bottom:1.5px solid var(--ink);margin-bottom:.9rem}
+.doc-id{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.doc-id b{display:block;font-family:var(--serif);font-size:1.02rem;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-top:.2rem}
+.seal{width:70px;height:70px;flex:none;border-radius:50%;border:2px double var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);background:rgba(226,237,230,.7)}
+.seal b{font-family:var(--serif);font-size:1.5rem;color:var(--forest);line-height:1}
+.seal small{font-family:var(--mono);font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.row{display:flex;justify-content:space-between;gap:1rem;font-size:.8rem;padding:.3rem 0;border-bottom:1px dotted var(--line-2)}
+.row span{color:var(--muted)}
+.row b{font-weight:700;font-variant-numeric:tabular-nums}
+.row.total{border-bottom:0;border-top:1.5px solid var(--ink);margin-top:.4rem;padding-top:.6rem}
+.row.total b{font-family:var(--serif);font-size:1.5rem;color:var(--ox)}
+.doc-bars{margin-top:.8rem}
+.bar-l{height:6px;border-radius:3px;background:rgba(26,23,18,.12);margin-bottom:9px}
+.bar-l.hl{background:rgba(199,154,52,.5)}
+.b96{width:96%}.b84{width:84%}.b62{width:62%}.b90{width:90%}.b48{width:48%}
+.doc-foot{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.7rem;font-size:.68rem;font-weight:700;color:var(--forest)}
+.doc-foot span{display:inline-flex;align-items:center;gap:.28rem}
+.doc-foot svg{width:12px;height:12px;stroke:var(--forest);fill:none;stroke-width:2.6}
+.slip{position:relative;background:var(--gold-soft);border:1px solid rgba(154,116,32,.32);border-radius:3px;padding:15px 15px 13px;transform:rotate(2.4deg);box-shadow:var(--sh-2)}
+.slip::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;background:rgba(255,255,255,.55);border:1px solid rgba(26,23,18,.06);transform:translateX(-50%) rotate(-3deg)}
+.slip h4{font-family:var(--script);font-size:1.02rem;margin:0 0 .3rem;color:#4A3A0C;line-height:1.35}
+.slip ul{list-style:none;margin:0;padding:0;font-size:.78rem;font-weight:600;color:#4A3A0C}
+.slip li{display:flex;align-items:center;gap:.45rem;padding:.14rem 0}
+.slip svg{width:14px;height:14px;flex:none;stroke:var(--forest);fill:none;stroke-width:2.6}
+.slip li.wait svg{stroke:#A0842E}
+.tagfl{display:inline-flex;align-items:center;gap:.45rem;background:var(--ivory-2);border:1px solid var(--line);border-radius:8px;padding:.55rem .85rem;font-size:.77rem;font-weight:700;color:var(--ink-soft);box-shadow:var(--sh-2)}
+.tagfl svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
+.tagfl.f{border-color:rgba(32,85,63,.34);color:var(--forest)}
+.tagfl.g{border-color:rgba(154,116,32,.4);color:#7A5B12}
+.tagfl.s{border-color:rgba(51,86,109,.34);color:var(--slate)}
+.cue{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin-top:40px;color:var(--faint);font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
+.cue svg{width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:2;animation:cue 1.7s infinite}
+@keyframes cue{50%{transform:translateY(5px);opacity:.4}}
+.ledger{border-block:1px solid var(--line);background:var(--ivory-2)}
+.ledger-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.cell{padding:24px 20px;border-right:1px solid var(--line-2);text-align:center}
+.cell:last-child{border-right:0}
+.cell b{display:block;font-family:var(--serif);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.cell small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:700;margin-top:.42rem}
+.desks{overflow:hidden;border-top:1px solid var(--line-2);background:var(--ivory-3)}
+.desks-track{display:flex;width:max-content;animation:tick 36s linear infinite;padding:.66rem 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.desks:hover .desks-track{animation-play-state:paused}
+.desks-track span{padding-right:2.3rem}
+.desks-track b{color:var(--ox);font-weight:500}
+.svc-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--ivory-2);color:var(--muted);font-weight:700;font-size:.82rem;border-radius:999px;padding:.4rem 1rem;cursor:pointer;transition:all .17s}
+.chip:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+.chip.on{background:var(--ink);color:var(--ivory-2);border-color:var(--ink);box-shadow:0 5px 14px rgba(26,23,18,.22)}
+.tally{margin-left:auto;font-family:var(--mono);font-size:.74rem;color:var(--faint)}
+.svc-list{border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:56px 1.5fr 1.6fr auto;gap:20px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--line);position:relative;transition:background .2s,padding .2s}
+.svc-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc,var(--forest));transform:scaleY(0);transform-origin:top;transition:transform .25s}
+.svc-row:hover{background:var(--ivory-2);padding-left:20px}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-no{font-family:var(--mono);font-size:.78rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.svc-main{display:flex;align-items:center;gap:.85rem;min-width:0}
+.svc-ico{width:44px;height:44px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--acc-soft,var(--forest-soft));border:1px solid var(--acc-line,rgba(32,85,63,.24))}
+.svc-ico svg{width:22px;height:22px;stroke:var(--acc,var(--forest));fill:none;stroke-width:1.7}
+.svc-main h3{font-size:1.1rem;margin:0}
+.svc-main small{display:block;color:var(--faint);font-size:.76rem;font-family:var(--mono);letter-spacing:.04em}
+.svc-desc{color:var(--muted);font-size:.9rem;margin:0}
+.svc-end{display:flex;align-items:center;gap:1rem;flex:none}
+.svc-price{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ox);white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc-price i{font-style:normal;font-size:.7rem;color:var(--faint);font-family:var(--sans);font-weight:600}
+.svc-go{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;font-size:.84rem;color:var(--acc,var(--forest));white-space:nowrap}
+.svc-go svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .2s}
+.svc-row:hover .svc-go svg{transform:translateX(4px)}
+.svc-row.a-forest{--acc:var(--forest);--acc-soft:var(--forest-soft);--acc-line:rgba(32,85,63,.24)}
+.svc-row.a-ox{--acc:var(--ox);--acc-soft:var(--ox-soft);--acc-line:rgba(123,46,46,.24)}
+.svc-row.a-gold{--acc:var(--gold);--acc-soft:var(--gold-soft);--acc-line:rgba(154,116,32,.28)}
+.svc-row.a-slate{--acc:var(--slate);--acc-soft:var(--slate-soft);--acc-line:rgba(51,86,109,.24)}
+.empty{display:none;text-align:center;padding:44px 20px;border:1px dashed var(--line);border-radius:var(--r-lg);color:var(--muted);margin-top:18px}
+.empty.show{display:block}
+.note-strip{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:26px;padding:18px 22px;background:var(--forest-soft);border:1px solid rgba(32,85,63,.22);border-radius:var(--r-lg)}
+.note-strip p{margin:0;color:var(--ink-soft);font-size:.93rem;font-weight:600}
+.trust-in{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+.assure-panel{background:var(--ink);color:#E6DFCD;border-radius:var(--r-lg);padding:30px;position:relative;overflow:hidden;box-shadow:var(--sh-3)}
+.assure-panel::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
+.assure-panel h3{color:#fff;font-size:1.42rem;position:relative}
+.assure-panel .sub{color:#B5AD9A;position:relative}
+.gtable{position:relative;margin-top:22px;border-top:1px solid rgba(230,223,205,.18)}
+.gline{display:flex;align-items:baseline;gap:1rem;padding:13px 0;border-bottom:1px solid rgba(230,223,205,.13)}
+.gline b{font-family:var(--serif);font-size:1.5rem;color:var(--gold-2);flex:none;min-width:96px;font-variant-numeric:tabular-nums;line-height:1}
+.gline span{color:#ADA593;font-size:.85rem}
+.badges{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:20px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:.42rem;border:1px solid rgba(230,223,205,.2);border-radius:999px;padding:.32rem .76rem;font-size:.74rem;font-weight:700;color:#D6CEBC}
+.badge svg{width:13px;height:13px;stroke:var(--gold-2);fill:none;stroke-width:2;flex:none}
+.rev-stage{position:relative;min-height:250px}
+.rev{position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:opacity .42s,transform .42s;pointer-events:none;background:var(--ivory-2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-1);margin:0}
+.rev.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.rev-q{font-family:var(--serif);font-size:1.1rem;line-height:1.5;font-style:italic;color:var(--ink-2);margin:0 0 1.1rem}
+.rev-by{display:flex;align-items:center;gap:.8rem}
+.ini{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;color:#fff;background:var(--av,var(--forest));font-size:.95rem}
+.rev-by b{display:block;font-size:.92rem}
+.rev-by small{display:block;color:var(--faint);font-size:.78rem}
+.rev-by>span:nth-child(2){min-width:0}
+.stars{display:inline-flex;gap:2px;margin-left:auto;flex:none}
+.stars svg{width:14px;height:14px;fill:var(--gold-2);stroke:none}
+.rev-nav{display:flex;align-items:center;gap:.55rem;margin-top:16px}
+.dots{display:flex;gap:.38rem;margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:var(--ivory-3);cursor:pointer;padding:0;transition:all .2s}
+.dot.on{background:var(--ox);border-color:var(--ox);transform:scale(1.25)}
+.vrow{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.81rem;color:var(--muted)}
+.vrow span{display:inline-flex;align-items:center;gap:.42rem;font-weight:600}
+.vrow svg{width:15px;height:15px;stroke:var(--forest);fill:none;stroke-width:2;flex:none}
+.proc-in{display:grid;grid-template-columns:.82fr 1.18fr;gap:46px;align-items:start}
+.proc-side{position:sticky;top:calc(var(--head-h) + 26px)}
+.proc-card{background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;margin-top:22px;box-shadow:var(--sh-1)}
+.proc-card p{color:var(--muted);font-size:.9rem}
+.timeline{position:relative;padding-left:8px}
+.tl{position:relative;display:flex;gap:18px;padding-bottom:26px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
+.tl:last-child::before{display:none}
+.tl-n{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:600;background:var(--ivory-2);border:2px solid var(--ink);color:var(--ink);position:relative;z-index:1;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.tl.lit .tl-n{background:var(--ink);color:var(--ivory-2);transform:scale(1.05)}
+.tl:nth-of-type(2).lit .tl-n{background:var(--forest);border-color:var(--forest)}
+.tl:nth-of-type(3).lit .tl-n{background:var(--slate);border-color:var(--slate)}
+.tl:nth-of-type(4).lit .tl-n{background:var(--ox);border-color:var(--ox)}
+.tl-body{background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;flex:1;transition:box-shadow .25s,border-color .25s}
+.tl.lit .tl-body{box-shadow:var(--sh-2);border-color:rgba(26,23,18,.24)}
+.tl-body h3{font-size:1.08rem;margin-bottom:.35rem}
+.tl-body p{color:var(--muted);font-size:.9rem;margin-bottom:.7rem}
+.tl-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.tl-time{font-family:var(--mono);font-size:.7rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s}
+.plan:hover{transform:translateY(-5px);box-shadow:var(--sh-2)}
+.plan.top{border-color:var(--gold);box-shadow:0 16px 40px rgba(154,116,32,.17);background:linear-gradient(180deg,#FFFDF6,var(--ivory-2))}
+.plan-flag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2A2005;font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:.28rem .85rem;border-radius:999px;white-space:nowrap;box-shadow:0 5px 14px rgba(154,116,32,.3)}
+.plan h3{font-size:1.2rem;margin-bottom:.15rem}
+.plan-for{color:var(--faint);font-size:.82rem;margin-bottom:1rem}
+.plan-rate{display:flex;align-items:baseline;gap:.32rem}
+.plan-rate b{font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.plan-rate span{color:var(--muted);font-size:.88rem}
+.plan-note{font-size:.78rem;color:var(--faint);margin-bottom:1.1rem}
+.plan ul{list-style:none;margin:0 0 1.3rem;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.plan li{display:flex;gap:.55rem;font-size:.89rem;color:var(--ink-soft)}
+.plan li svg{width:16px;height:16px;flex:none;stroke:var(--forest);fill:none;stroke-width:2.5;margin-top:.22rem}
+.plan li.no{color:var(--faint)}
+.plan li.no svg{stroke:var(--faint)}
+.plan .btn{margin-top:auto}
+.pfoot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:24px;font-size:.83rem;color:var(--muted)}
+.pfoot span{display:inline-flex;align-items:center;gap:.42rem;font-weight:600}
+.pfoot svg{width:15px;height:15px;stroke:var(--forest);fill:none;stroke-width:2}
+.calc{margin-top:40px;background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
+.calc-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--ivory-3)}
+.calc-head h3{margin:0;font-size:1.16rem}
+.calc-head p{margin:0;color:var(--muted);font-size:.85rem}
+.calc-in{display:grid;grid-template-columns:1.12fr .88fr}
+.calc-form{padding:24px;border-right:1px solid var(--line)}
+.fld{margin-bottom:16px}
+.fld:last-child{margin-bottom:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-family:var(--mono);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:.42rem}
+.inp{width:100%;font-family:var(--sans);font-size:.94rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.68rem .82rem;transition:border-color .17s,box-shadow .17s}
+.inp:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(32,85,63,.14)}
+select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236A6152' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .82rem center;padding-right:2.2rem}
+textarea.inp{resize:vertical;min-height:100px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.step{display:flex;gap:.45rem}
+.step button{width:42px;flex:none;border:1px solid var(--line);background:#fff;border-radius:var(--r);font-size:1.05rem;color:var(--ink);cursor:pointer;transition:all .16s}
+.step button:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.pages{text-align:center;font-family:var(--serif);font-weight:600;font-size:1.02rem;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.pages::-webkit-outer-spin-button,.pages::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=range]{width:100%;accent-color:var(--forest);margin-top:.55rem}
+.quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.qbtn{border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:700;font-size:.78rem;border-radius:999px;padding:.32rem .8rem;cursor:pointer;transition:all .16s}
+.qbtn:hover{border-color:var(--ink);color:var(--ink)}
+.qbtn.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.calc-out{padding:24px;background:linear-gradient(180deg,#FFFDF6,var(--ivory-3));display:flex;flex-direction:column}
+.rcpt{border:1.5px dashed var(--line);border-radius:var(--r);background:#fff;padding:19px;position:relative}
+.rcpt-stamp{position:absolute;top:11px;right:13px;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(123,46,46,.6);border:1.5px dashed rgba(123,46,46,.4);border-radius:5px;padding:.1rem .45rem;transform:rotate(6deg)}
+.rline{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;color:var(--muted);padding:.28rem 0}
+.rline b{color:var(--ink);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rline.sum{border-top:1px dashed var(--line);margin-top:.35rem;padding-top:.55rem}
+.rtotal{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);margin-top:.45rem;padding-top:.75rem}
+.rtotal span{font-family:var(--serif);font-weight:600}
+.rtotal b{font-family:var(--serif);font-size:2.2rem;font-weight:600;color:var(--ox);line-height:1;font-variant-numeric:tabular-nums}
+.rtotal b.pop{animation:pop .34s ease}
+@keyframes pop{40%{transform:scale(1.06)}}
+.rper{text-align:right;font-size:.77rem;color:var(--faint);margin-top:.22rem}
+.calc-act{display:flex;flex-direction:column;gap:.55rem;margin-top:15px}
+.fine{font-size:.76rem;color:var(--muted);margin:.85rem 0 0;display:flex;gap:.42rem;align-items:flex-start}
+.fine svg{width:14px;height:14px;flex:none;stroke:var(--forest);fill:none;stroke-width:2;margin-top:.16rem}
+.faq-in{display:grid;grid-template-columns:.82fr 1.18fr;gap:44px;align-items:start}
+.faq-side{position:sticky;top:calc(var(--head-h) + 26px)}
+.faq-help{background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-top:20px}
+.faq-help p{color:var(--muted);font-size:.89rem}
+.faq-search{position:relative;margin-bottom:16px}
+.faq-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2}
+.faq-search .inp{padding-left:40px}
+.qa-list{display:flex;flex-direction:column;gap:10px}
+.qa{background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.qa.open{border-color:rgba(154,116,32,.45);box-shadow:var(--sh-1)}
+.qa-q{width:100%;display:flex;align-items:center;gap:1rem;text-align:left;background:none;border:0;padding:17px 19px;cursor:pointer;font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--ink)}
+.qa-q:hover{background:rgba(26,23,18,.03)}
+.qa-q i{font-family:var(--mono);font-style:normal;font-size:.68rem;color:var(--gold);flex:none}
+.qa-t{margin-left:auto;width:25px;height:25px;flex:none;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .28s,background .2s,border-color .2s}
+.qa-t svg{width:12px;height:12px;stroke:var(--ink);fill:none;stroke-width:2.5}
+.qa.open .qa-t{transform:rotate(45deg);background:var(--gold);border-color:var(--gold)}
+.qa.open .qa-t svg{stroke:#2A2005}
+.qa-a{max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.2,.8,.2,1)}
+.qa-a-in{padding:0 19px 19px;color:var(--muted);font-size:.92rem}
+.qa-a-in p:last-child{margin-bottom:0}
+.contact{background:var(--ink);color:#E6DFCD;border-radius:20px;padding:44px;position:relative;overflow:hidden;box-shadow:var(--sh-3)}
+.contact::before{content:"";position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.contact-in{display:grid;grid-template-columns:1fr 1fr;gap:42px;position:relative}
+.contact h2{color:#fff;font-size:clamp(1.75rem,3.1vw,2.4rem)}
+.contact .sub{color:#B5AD9A}
+.clist{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+.clist li{display:flex;gap:.85rem;align-items:flex-start}
+.cico{width:38px;height:38px;flex:none;border-radius:9px;border:1px solid rgba(230,223,205,.18);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04)}
+.cico svg{width:17px;height:17px;stroke:var(--gold-2);fill:none;stroke-width:1.8}
+.clist b{display:block;color:#fff;font-size:.93rem}
+.clist small{color:#A69E8C;font-size:.81rem}
+.clist a{color:var(--gold-2)}
+.cform{background:rgba(255,255,255,.045);border:1px solid rgba(230,223,205,.16);border-radius:var(--r-lg);padding:24px}
+.cform .lab{color:#A69E8C}
+.cform .inp{background:rgba(255,255,255,.06);border-color:rgba(230,223,205,.2);color:#F2ECDD}
+.cform .inp::placeholder{color:#8A8272}
+.cform .inp:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(199,154,52,.18)}
+.cform select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A69E8C' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.cform select.inp option{background:#1A1712;color:#F2ECDD}
+.err{color:#EDA79E;font-size:.77rem;font-weight:600;margin-top:.32rem;display:none}
+.fld.bad .inp{border-color:#C0705F;box-shadow:0 0 0 3px rgba(192,112,95,.16)}
+.fld.bad .err{display:block}
+.agree{display:flex;gap:.55rem;align-items:flex-start;font-size:.82rem;color:#B5AD9A;margin:.2rem 0 .9rem}
+.agree input{margin-top:.24rem;accent-color:var(--gold-2);width:16px;height:16px;flex:none}
+.agree a{color:var(--gold-2);text-decoration:underline}
+.done{display:none;text-align:center;padding:24px 8px}
+.done.show{display:block}
+.done-seal{width:74px;height:74px;margin:0 auto 13px;border-radius:50%;border:2.5px double var(--gold-2);display:flex;align-items:center;justify-content:center;animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}
+.done-seal svg{width:30px;height:30px;stroke:var(--gold-2);fill:none;stroke-width:2.5}
+@keyframes stamp{0%{transform:scale(2) rotate(-22deg);opacity:0}100%{transform:none;opacity:1}}
+.done h3{color:#fff}
+.done p{color:#B5AD9A;font-size:.9rem}
+.refbox{display:inline-flex;align-items:center;gap:.75rem;border:1px solid rgba(199,154,52,.4);background:rgba(199,154,52,.08);border-radius:9px;padding:.55rem .65rem .55rem 1.05rem;margin-top:.35rem}
+.refbox b{font-family:var(--mono);color:var(--gold-2);font-size:1.02rem;letter-spacing:.08em}
+.colophon{background:var(--ivory-3);border-top:1px solid var(--line);padding:52px 0 24px;margin-top:18px}
+.colo-in{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:34px}
+.colo-h{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:500;margin-bottom:.9rem}
+.colo-p{color:var(--muted);font-size:.88rem}
+.colo-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.colo-links a{color:var(--muted);font-size:.88rem;font-weight:500}
+.colo-links a:hover{color:var(--ink)}
+.news{display:flex;gap:.45rem;margin-top:.65rem}
+.news .inp{flex:1}
+.socials{display:flex;gap:.45rem;margin-top:.9rem}
+.colo-end{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--faint);font-size:.8rem}
+.colo-end button{background:none;border:0;color:var(--muted);font-size:.8rem;cursor:pointer;padding:0}
+.colo-end button:hover{color:var(--ink);text-decoration:underline}
+.up{position:fixed;right:20px;bottom:20px;z-index:900;width:45px;height:45px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--ivory);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;box-shadow:var(--sh-2)}
+.up.show{opacity:1;pointer-events:auto;transform:none}
+.up svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.toasts{position:fixed;right:20px;bottom:78px;z-index:1500;display:flex;flex-direction:column;gap:9px;max-width:min(354px,calc(100vw - 40px))}
+.toast{position:relative;display:flex;gap:.65rem;align-items:flex-start;background:var(--ivory-2);border:1px solid var(--line);border-left:3px solid var(--forest);border-radius:9px;padding:11px 14px;font-size:.86rem;font-weight:600;color:var(--ink);box-shadow:var(--sh-2);cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;overflow:hidden}
+.toast.show{opacity:1;transform:none}
+.toast svg{width:16px;height:16px;flex:none;margin-top:.12rem;stroke:var(--forest);fill:none;stroke-width:2.2}
+.toast.warn{border-left-color:var(--gold)}.toast.warn svg{stroke:var(--gold)}
+.toast.info{border-left-color:var(--slate)}.toast.info svg{stroke:var(--slate)}
+.toast.bad{border-left-color:var(--ox)}.toast.bad svg{stroke:var(--ox)}
+.toast::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:.24;animation:tprog 4s linear forwards}
+@keyframes tprog{to{width:0}}
+.modal{position:fixed;inset:0;z-index:1600;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-veil{position:absolute;inset:0;background:rgba(26,23,18,.5)}
+.modal-card{position:relative;background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--r-lg);width:min(670px,100%);max-height:84vh;display:flex;flex-direction:column;box-shadow:var(--sh-3);animation:mpop .28s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes mpop{from{transform:translateY(16px) scale(.98);opacity:0}}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:18px 22px;border-bottom:1px solid var(--line)}
+.modal-top h3{margin:0;font-size:1.12rem}
+.modal-body{padding:20px 22px;overflow-y:auto}
+.modal-body h4{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin:1.25rem 0 .45rem}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{color:var(--muted);font-size:.9rem}
+.modal-end{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1120px){
+  .hero-in{grid-template-columns:1fr;gap:38px}
+  .docket{height:500px;max-width:520px}
+  .trust-in,.faq-in,.contact-in,.proc-in{grid-template-columns:1fr;gap:30px}
+  .faq-side,.proc-side{position:static}
+  .calc-in{grid-template-columns:1fr}
+  .calc-form{border-right:0;border-bottom:1px solid var(--line)}
+  .plans{grid-template-columns:repeat(2,1fr)}
+  .svc-row{grid-template-columns:44px 1.4fr auto;gap:16px}
+  .svc-desc{display:none}
+  .colo-in{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (max-width:880px){
+  .menu{display:none}
+  .hamb{display:flex}
+  .bar-act .btn{display:none}
+  .ticker-badge{display:none}
+  .ledger-in{grid-template-columns:repeat(2,1fr)}
+  .cell:nth-child(2){border-right:0}
+  .cell:nth-child(-n+2){border-bottom:1px solid var(--line-2)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .band{padding:60px 0}
+  .hero{padding-top:calc(var(--head-h) + 26px)}
+  .plans{grid-template-columns:1fr}
+  .docket{height:424px}
+  .fl-slip{width:194px;top:55%}
+  .fl-b{right:0}
+  .fl-c{right:2%;bottom:-2%}
+  .tagfl{font-size:.7rem;padding:.48rem .68rem}
+  .doc{padding:17px}
+  .seal{width:60px;height:60px}
+  .seal b{font-size:1.25rem}
+  .contact{padding:26px 18px;border-radius:15px}
+  .duo{grid-template-columns:1fr}
+  .colo-in{grid-template-columns:1fr}
+  .hero-facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){grid-column:1 / -1}
+  .calc-head,.calc-form,.calc-out{padding:18px}
+  .stage-cols,.stage-mark{display:none}
+  .rev-stage{min-height:326px}
+  .svc-row{grid-template-columns:34px 1fr;gap:12px;padding:16px 8px}
+  .svc-end{grid-column:2;justify-content:space-between;width:100%;margin-top:.4rem}
+  .svc-row:hover{padding-left:12px}
+  .tally{margin-left:0;width:100%}
+  .ticker-mail{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .ticker-track,.desks-track{animation:none}
+  .ticker-view,.desks{overflow-x:auto}
+}
+@media print{
+  .masthead,.up,.toasts,.stage,.drawer,.modal{display:none!important}
+  body{background:#fff}
+  .band{padding:18px 0;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="stage" aria-hidden="true">
+  <div class="stage-cols"></div>
+  <div class="stage-rule"></div>
+  <div id="tintWrap"><span class="stage-tint t1"></span><span class="stage-tint t2"></span><span class="stage-tint t3"></span></div>
+  <span class="stage-mark m1">&sect;</span>
+  <span class="stage-mark m2">&#8756;</span>
+  <span class="stage-mark m3">&para;</span>
+  <div class="stage-grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="a-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-tick" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-tickc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2" stroke-linecap="round"/></symbol>
+<symbol id="a-quill" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z" stroke-linejoin="round"/><path d="M14 6l3 3" stroke-linecap="round"/></symbol>
+<symbol id="a-sigma" viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16" stroke-linecap="round"/><path d="M8 16v-4M12.5 16V8M17 16v-6" stroke-linecap="round"/></symbol>
+<symbol id="a-flask" viewBox="0 0 24 24"><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3" stroke-linejoin="round"/><path d="M9 3h6M7.5 14h9" stroke-linecap="round"/></symbol>
+<symbol id="a-balance" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 9l3-5 3 5M14 9l3-5 3 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9a3 3 0 0 0 6 0M14 9a3 3 0 0 0 6 0" stroke-linecap="round"/></symbol>
+<symbol id="a-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2.5-5H21" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" stroke-linejoin="round"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5" stroke-linejoin="round"/></symbol>
+<symbol id="a-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></symbol>
+<symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></symbol>
+<symbol id="a-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 7l8.4 6 8.4-6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="a-chat" viewBox="0 0 24 24"><path d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.15-2.9-.43L4 20.5l1.4-3.3A6.9 6.9 0 0 1 4 12.5C4 8.9 7.6 6 12 6s8 2.9 8 6.5z" stroke-linejoin="round"/></symbol>
+<symbol id="a-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h4.5" stroke-linecap="round"/></symbol>
+<symbol id="a-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke-linecap="round"/></symbol>
+<symbol id="a-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></symbol>
+<symbol id="a-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5" stroke-linecap="round"/></symbol>
+<symbol id="a-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></symbol>
+<symbol id="a-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z" stroke-linejoin="round"/><path d="M12 10v4M12 16.6v.4" stroke-linecap="round"/></symbol>
+<symbol id="a-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.4" stroke-linecap="round"/></symbol>
+<symbol id="a-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z" stroke-linejoin="round"/></symbol>
+<symbol id="a-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.2"/><path d="M8.4 13.4L7 21l5-2.4L17 21l-1.4-7.6" stroke-linejoin="round"/></symbol>
+<symbol id="a-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0" stroke-linecap="round"/><path d="M16 5.6a3.2 3.2 0 0 1 0 6.3M17.5 19a5.6 5.6 0 0 0-2.2-4.4" stroke-linecap="round"/></symbol>
+<symbol id="a-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.6 6H14a3.4 3.4 0 0 1 0 6.8H9a3.4 3.4 0 0 0 0 6.8h6.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="masthead" id="masthead">
+  <div class="ticker">
+    <div class="wrap ticker-in">
+      <span class="ticker-badge"><span class="pulse"></span> Live desk</span>
+      <div class="ticker-view">
+        <div class="ticker-track">
+          <span><b id="onlineNum">128</b> specialists on shift</span>
+          <span>Avg. first reply <b>2 min</b></span>
+          <span>Rush lane open &mdash; <b>3-hour</b> turnarounds</span>
+          <span>Originality report on <b>every</b> order</span>
+          <span>Tonight's intake closes in <b class="mono js-clock">--:--:--</b></span>
+          <span><b id="onlineNum2">128</b> specialists on shift</span>
+          <span>Avg. first reply <b>2 min</b></span>
+          <span>Rush lane open &mdash; <b>3-hour</b> turnarounds</span>
+          <span>Originality report on <b>every</b> order</span>
+          <span>Tonight's intake closes in <b class="mono js-clock">--:--:--</b></span>
+        </div>
+      </div>
+      <a class="ticker-mail" href="mailto:desk@classassignment.help">desk@classassignment.help</a>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <a class="logo" href="#top" aria-label="Class Assignment Help — home">
+        <svg class="logo-seal" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1A1712"/>
+          <circle cx="24" cy="24" r="14.5" fill="none" stroke="#C79A34" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="11.5" fill="none" stroke="#C79A34" stroke-width=".8" opacity=".6"/>
+          <path d="M17 24.5l4.6 4.6L31 19.5" fill="none" stroke="#F4F1E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-txt">
+          <span class="logo-name">Class Assignment Help</span>
+          <span class="logo-sub">Academic Support Studio</span>
+        </span>
+      </a>
+
+      <nav class="menu" aria-label="Primary">
+        <a href="#services" data-spy="services"><i>01</i>Services</a>
+        <a href="#trust" data-spy="trust"><i>02</i>Proof</a>
+        <a href="#process" data-spy="process"><i>03</i>Process</a>
+        <a href="#pricing" data-spy="pricing"><i>04</i>Pricing</a>
+        <a href="#faq" data-spy="faq"><i>05</i>FAQs</a>
+        <a href="#contact" data-spy="contact"><i>06</i>Contact</a>
+      </nav>
+
+      <div class="bar-act">
+        <a class="btn btn-out btn-s" href="#estimate">Instant quote</a>
+        <a class="btn btn-ox btn-s" href="#contact">Get help now <svg><use href="#a-right"/></svg></a>
+        <button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><b></b></button>
+      </div>
+    </div>
+  </div>
+  <div class="gauge"><i id="gauge"></i></div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-veil" data-close-drawer></div>
+  <div class="drawer-body">
+    <div class="drawer-top">
+      <span class="logo-name">Menu</span>
+      <button class="x-btn" type="button" data-close-drawer aria-label="Close menu"><svg><use href="#a-x"/></svg></button>
+    </div>
+    <nav class="drawer-list" aria-label="Mobile">
+      <a href="#services"><i>01</i> Services</a>
+      <a href="#trust"><i>02</i> Proof</a>
+      <a href="#process"><i>03</i> Process</a>
+      <a href="#pricing"><i>04</i> Pricing</a>
+      <a href="#estimate"><i>05</i> Instant quote</a>
+      <a href="#faq"><i>06</i> FAQs</a>
+      <a href="#contact"><i>07</i> Contact</a>
+    </nav>
+    <a class="btn btn-ox btn-w" href="#contact" style="margin-top:18px">Get help now <svg><use href="#a-right"/></svg></a>
+    <div class="drawer-end">
+      <p style="margin-bottom:.35rem"><span class="pulse" style="display:inline-block"></span> Desk online &middot; replies in ~2 min</p>
+      <a href="mailto:desk@classassignment.help">desk@classassignment.help</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <div class="hero-tags rv" style="--d:0ms">
+          <span class="pill pill-forest"><svg><use href="#a-medal"/></svg> 380+ degree-verified specialists</span>
+          <span class="pill pill-gold"><svg><use href="#a-star"/></svg> 4.9 / 5 &middot; 6,214 reviews</span>
+        </div>
+        <h1 class="rv" style="--d:70ms">The brief is due.<br>The <em>answer</em> is already<br>in motion.</h1>
+        <p class="hero-sub rv" style="--d:140ms">Send your prompt and rubric. A specialist in that exact subject builds a submission-ready model answer &mdash; every step shown, every source cited, originality report attached before release.</p>
+        <div class="hero-cta rv" style="--d:210ms">
+          <a class="btn btn-ox btn-l" href="#contact">Send my brief <svg><use href="#a-right"/></svg></a>
+          <a class="btn btn-out btn-l" href="#estimate">Price it in 10 seconds</a>
+        </div>
+        <div class="hero-hand rv" style="--d:270ms">yes, even the one due tomorrow
+          <svg viewBox="0 0 60 34" aria-hidden="true"><path d="M4 6c17 20 33 22 50 14m0 0l-9-2m9 2l-4-8" stroke-linecap="round" fill="none"/></svg>
+        </div>
+        <div class="hero-facts rv" style="--d:330ms">
+          <div class="fact"><b class="tnum" data-count="48680" data-suffix="+">0</b><small>Orders delivered</small></div>
+          <div class="fact"><b class="tnum" data-count="99.2" data-dec="1" data-suffix="%">0</b><small>On-time rate</small></div>
+          <div class="fact"><b class="tnum" data-count="14" data-suffix=" days">0</b><small>Free revisions</small></div>
+        </div>
+      </div>
+
+      <div class="docket rv" id="docket" style="--d:180ms" aria-hidden="true">
+        <div class="fl fl-doc" data-depth="14"><div class="sway">
+          <div class="doc">
+            <div class="doc-head">
+              <span class="doc-id">Docket CAH-4K7M2P<b>Cognitive load &amp; multimedia learning</b></span>
+              <span class="seal"><b>A</b><small>Checked</small></span>
+            </div>
+            <div class="row"><span>Desk</span><b>Psychology &middot; PSY 330</b></div>
+            <div class="row"><span>Level</span><b>Undergraduate</b></div>
+            <div class="row"><span>Length</span><b>6 pages &middot; APA 7</b></div>
+            <div class="row"><span>Due</span><b>Tonight, 11:59 PM</b></div>
+            <div class="doc-bars">
+              <div class="bar-l b96"></div><div class="bar-l b84"></div>
+              <div class="bar-l hl b62"></div>
+              <div class="bar-l b90"></div><div class="bar-l b48"></div>
+            </div>
+            <div class="row total"><span>Locked quote</span><b>$96.60</b></div>
+            <div class="doc-foot">
+              <span><svg><use href="#a-tick"/></svg> Similarity 0%</span>
+              <span><svg><use href="#a-tick"/></svg> Rubric matched</span>
+              <span><svg><use href="#a-tick"/></svg> Sources cited</span>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="fl fl-slip" data-depth="30"><div class="sway sway-2">
+          <div class="slip">
+            <h4>STAT 201 &mdash; pset 4<br>due tonight 11:59</h4>
+            <ul>
+              <li><svg><use href="#a-tickc"/></svg> Q1&ndash;Q3 fully worked</li>
+              <li><svg><use href="#a-tickc"/></svg> Graphs labelled</li>
+              <li class="wait"><svg><use href="#a-clock"/></svg> Q5 proof in review</li>
+            </ul>
+          </div>
+        </div></div>
+
+        <div class="fl fl-a" data-depth="42"><div class="sway sway-3"><span class="tagfl f"><span class="pulse"></span> Specialist matched &middot; 2 min ago</span></div></div>
+        <div class="fl fl-b" data-depth="22"><div class="sway sway-2"><span class="tagfl s"><svg><use href="#a-file"/></svg> Draft ready for review</span></div></div>
+        <div class="fl fl-c" data-depth="36"><div class="sway"><span class="tagfl g"><svg><use href="#a-clock"/></svg> Intake closes <b class="mono js-clock">--:--:--</b></span></div></div>
+      </div>
+    </div>
+    <div class="cue" aria-hidden="true"><span>Scroll</span><svg><use href="#a-down"/></svg></div>
+  </div>
+</section>
+
+<section class="ledger" aria-label="Track record">
+  <div class="wrap">
+    <div class="ledger-in">
+      <div class="cell rv"><b class="tnum" data-count="12">0</b><small>Subject desks</small></div>
+      <div class="cell rv" style="--d:80ms"><b class="tnum" data-count="380" data-suffix="+">0</b><small>Vetted specialists</small></div>
+      <div class="cell rv" style="--d:160ms"><b class="tnum" data-count="3" data-suffix="h">0</b><small>Fastest turnaround</small></div>
+      <div class="cell rv" style="--d:240ms"><b class="tnum" data-count="4.9" data-dec="1">0</b><small>Average rating</small></div>
+    </div>
+  </div>
+  <div class="desks" aria-hidden="true">
+    <div class="desks-track">
+      <span>Mathematics <b>&#10022;</b> Computer Science <b>&#10022;</b> Nursing <b>&#10022;</b> Finance <b>&#10022;</b> Psychology <b>&#10022;</b> Economics <b>&#10022;</b> Physics <b>&#10022;</b> Law <b>&#10022;</b> English <b>&#10022;</b> Chemistry <b>&#10022;</b> Management <b>&#10022;</b> Biology <b>&#10022;</b> </span><span>Mathematics <b>&#10022;</b> Computer Science <b>&#10022;</b> Nursing <b>&#10022;</b> Finance <b>&#10022;</b> Psychology <b>&#10022;</b> Economics <b>&#10022;</b> Physics <b>&#10022;</b> Law <b>&#10022;</b> English <b>&#10022;</b> Chemistry <b>&#10022;</b> Management <b>&#10022;</b> Biology <b>&#10022;</b> </span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" data-band>
+  <div class="wrap">
+    <div class="band-head rv">
+      <span class="eyebrow">01 &middot; Service highlights</span>
+      <h2 class="h-band">Twelve desks. <em>One standard.</em></h2>
+      <p class="sub">Every specialist holds the degree, passed a timed subject exam and cleared three scored trial orders before they ever see a live brief. Filter the register below.</p>
+    </div>
+
+    <div class="svc-tools rv" role="group" aria-label="Filter services">
+      <button class="chip on" type="button" data-filter="all">All desks</button>
+      <button class="chip" type="button" data-filter="writing">Writing</button>
+      <button class="chip" type="button" data-filter="quant">Quantitative</button>
+      <button class="chip" type="button" data-filter="tech">Technical</button>
+      <button class="chip" type="button" data-filter="professional">Professional</button>
+      <span class="tally" id="svcTally"></span>
+    </div>
+
+    <div class="svc-list" id="svcList">
+      <article class="svc-row a-forest rv" data-group="writing">
+        <span class="svc-no">01</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-quill"/></svg></span><div><h3>Essays &amp; research papers</h3><small>English &middot; History &middot; Philosophy</small></div></div>
+        <p class="svc-desc">Argument-driven writing with a real thesis, close reading and correct APA, MLA, Harvard or Chicago citations.</p>
+        <div class="svc-end"><span class="svc-price">$10<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="english-history">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-slate rv" data-group="quant" style="--d:60ms">
+        <span class="svc-no">02</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-sigma"/></svg></span><div><h3>Mathematics &amp; statistics</h3><small>Calculus &middot; Linear algebra &middot; SPSS</small></div></div>
+        <p class="svc-desc">Problem sets with every step shown, so the method actually transfers to your exam rather than just the answer.</p>
+        <div class="svc-end"><span class="svc-price">$11<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="mathematics">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-gold rv" data-group="tech" style="--d:120ms">
+        <span class="svc-no">03</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-code"/></svg></span><div><h3>Code &amp; data projects</h3><small>Python &middot; Java &middot; R &middot; SQL</small></div></div>
+        <p class="svc-desc">Runnable builds shipped with comments, a README, tests and a written walkthrough of every design decision.</p>
+        <div class="svc-end"><span class="svc-price">$14<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="computer-science">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-ox rv" data-group="professional">
+        <span class="svc-no">04</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-pulse"/></svg></span><div><h3>Nursing &amp; health sciences</h3><small>Care plans &middot; EBP &middot; Case studies</small></div></div>
+        <p class="svc-desc">Care plans and evidence-based practice mapped line by line to your programme's assessment rubric.</p>
+        <div class="svc-end"><span class="svc-price">$13<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="nursing-medicine">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-forest rv" data-group="quant" style="--d:60ms">
+        <span class="svc-no">05</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-chart"/></svg></span><div><h3>Business, finance &amp; economics</h3><small>DCF &middot; Ledgers &middot; Econometrics</small></div></div>
+        <p class="svc-desc">Models, ratio analysis and case analyses with the working exposed &mdash; never a black-box spreadsheet.</p>
+        <div class="svc-end"><span class="svc-price">$12<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="finance-accounting">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-slate rv" data-group="professional" style="--d:120ms">
+        <span class="svc-no">06</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-balance"/></svg></span><div><h3>Law &amp; public policy</h3><small>IRAC &middot; Contracts &middot; Memos</small></div></div>
+        <p class="svc-desc">Case briefs and policy memos with pinpoint citations and jurisdiction-aware reasoning throughout.</p>
+        <div class="svc-end"><span class="svc-price">$15<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="law-policy">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-gold rv" data-group="quant">
+        <span class="svc-no">07</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-flask"/></svg></span><div><h3>Physics, chemistry &amp; biology</h3><small>Lab reports &middot; Mechanisms</small></div></div>
+        <p class="svc-desc">Derivations, uncertainty analysis and lab reports with correctly formatted data tables and figures.</p>
+        <div class="svc-end"><span class="svc-price">$12<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="physics">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+
+      <article class="svc-row a-ox rv" data-group="writing" style="--d:60ms">
+        <span class="svc-no">08</span>
+        <div class="svc-main"><span class="svc-ico"><svg><use href="#a-book"/></svg></span><div><h3>Psychology &amp; social science</h3><small>APA 7 &middot; Research critiques</small></div></div>
+        <p class="svc-desc">Literature critiques, method sections and SPSS outputs explained in plain English beside the numbers.</p>
+        <div class="svc-end"><span class="svc-price">$11<i>/page</i></span><a class="svc-go" href="#estimate" data-desk="psychology">Price this <svg><use href="#a-right"/></svg></a></div>
+      </article>
+    </div>
+
+    <div class="empty" id="svcEmpty">
+      <p style="margin-bottom:.6rem">No desk matches that filter.</p>
+      <button class="btn btn-out btn-s" type="button" id="svcReset">Show all desks</button>
+    </div>
+
+    <div class="note-strip rv">
+      <p>Also covered: dissertations, presentations, annotated bibliographies, Stata/R outputs and reflective portfolios.</p>
+      <a class="btn btn-out btn-s" href="#contact">Ask about your subject <svg><use href="#a-right"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="trust" data-band>
+  <div class="wrap">
+    <div class="band-head rv">
+      <span class="eyebrow">02 &middot; Trust &amp; proof</span>
+      <h2 class="h-band">Promises are cheap. <em>Here is the ledger.</em></h2>
+      <p class="sub">Each figure below is tied to a written policy our support team applies without escalation &mdash; and every delivery ships with the paperwork to back it.</p>
+    </div>
+
+    <div class="trust-in">
+      <div class="assure-panel rv">
+        <h3>Four guarantees, in writing</h3>
+        <p class="sub">Not marketing lines. These are the terms we refund against.</p>
+        <div class="gtable">
+          <div class="gline"><b>0%</b><span>Similarity ceiling &mdash; originality report attached before release</span></div>
+          <div class="gline"><b>14 days</b><span>Free revisions with the same specialist, no meter running</span></div>
+          <div class="gline"><b>99.2%</b><span>On-time across 48,680 delivered orders since launch</span></div>
+          <div class="gline"><b>100%</b><span>Refund if we miss your locked deadline &mdash; no forms</span></div>
+        </div>
+        <div class="badges">
+          <span class="badge"><svg><use href="#a-shield"/></svg> Originality report included</span>
+          <span class="badge"><svg><use href="#a-lock"/></svg> Brief visible to your specialist only</span>
+          <span class="badge"><svg><use href="#a-medal"/></svg> Degree-verified specialists</span>
+          <span class="badge"><svg><use href="#a-file"/></svg> Never resold or recycled</span>
+        </div>
+      </div>
+
+      <div class="rv" style="--d:90ms">
+        <div class="rev-stage" id="revStage" aria-live="polite">
+          <figure class="rev on">
+            <blockquote class="rev-q">&ldquo;Sent my stats problem set at 9 PM and had a fully worked solution before midnight. The step-by-step working actually taught me the method &mdash; I could redo it in the exam.&rdquo;</blockquote>
+            <figcaption class="rev-by">
+              <span class="ini" style="--av:#20553F">PS</span>
+              <span><b>Priya S.</b><small>STAT 201 &middot; Rutgers University</small></span>
+              <span class="stars" aria-label="5 out of 5"><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg></span>
+            </figcaption>
+          </figure>
+          <figure class="rev">
+            <blockquote class="rev-q">&ldquo;The nursing care plan followed our rubric line by line. My preceptor asked where I learned to structure rationales like that &mdash; that had never happened before.&rdquo;</blockquote>
+            <figcaption class="rev-by">
+              <span class="ini" style="--av:#7B2E2E">MT</span>
+              <span><b>Marcus T.</b><small>BSN Year 3 &middot; Ohio State University</small></span>
+              <span class="stars" aria-label="5 out of 5"><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg></span>
+            </figcaption>
+          </figure>
+          <figure class="rev">
+            <blockquote class="rev-q">&ldquo;Code arrived with comments, a README and a walkthrough call. I finally understand recursion instead of just submitting something that happens to run.&rdquo;</blockquote>
+            <figcaption class="rev-by">
+              <span class="ini" style="--av:#33566D">ER</span>
+              <span><b>Elena R.</b><small>CS 102 &middot; University of Michigan</small></span>
+              <span class="stars" aria-label="5 out of 5"><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg></span>
+            </figcaption>
+          </figure>
+          <figure class="rev">
+            <blockquote class="rev-q">&ldquo;They flagged that my brief contradicted the rubric before writing a single word. That catch alone was worth the fee &mdash; two revisions later it was my best mark all semester.&rdquo;</blockquote>
+            <figcaption class="rev-by">
+              <span class="ini" style="--av:#9A7420">AK</span>
+              <span><b>Aisha K.</b><small>MBA 604 &middot; Georgia Tech</small></span>
+              <span class="stars" aria-label="5 out of 5"><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg><svg><use href="#a-star"/></svg></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="rev-nav">
+          <button class="sq" id="revPrev" type="button" aria-label="Previous review"><svg><use href="#a-left"/></svg></button>
+          <button class="sq" id="revNext" type="button" aria-label="Next review"><svg><use href="#a-right"/></svg></button>
+          <span class="mono" style="font-size:.76rem;color:var(--faint)" id="revCount">01 / 04</span>
+          <div class="dots" id="revDots" role="tablist" aria-label="Choose review"></div>
+        </div>
+
+        <div class="vrow">
+          <span><svg><use href="#a-tickc"/></svg> 6,214 verified reviews</span>
+          <span><svg><use href="#a-tickc"/></svg> Collected after delivery</span>
+          <span><svg><use href="#a-tickc"/></svg> No incentivised ratings</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" data-band>
+  <div class="wrap">
+    <div class="proc-in">
+      <div class="proc-side rv">
+        <span class="eyebrow">03 &middot; How it works</span>
+        <h2 class="h-band">Four moves from panic to <em>submitted.</em></h2>
+        <p class="sub">No accounts, no sales calls, no consultation fee. A brief, a specialist, and a deadline that stops being frightening.</p>
+        <div class="proc-card">
+          <span class="pill pill-forest"><span class="pulse"></span> Rush lane staffed 24/7</span>
+          <p style="margin-top:.8rem">3-hour and 6-hour turnarounds are real capacity, not a sales promise. Average time from brief to accepted match: <b>7 minutes</b>.</p>
+          <a class="btn btn-forest btn-s btn-w" href="#contact">Start my brief <svg><use href="#a-right"/></svg></a>
+        </div>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="tl rv" data-step>
+          <span class="tl-n">1</span>
+          <div class="tl-body">
+            <h3>Send the brief</h3>
+            <p>Topic, rubric, page count and deadline. Paste the prompt or attach the file &mdash; your price locks instantly, before anyone is assigned.</p>
+            <div class="tl-meta"><span class="pill pill-gold"><svg><use href="#a-clock"/></svg> ~60 seconds</span><span class="tl-time">No signup required</span></div>
+          </div>
+        </div>
+        <div class="tl rv" data-step style="--d:80ms">
+          <span class="tl-n">2</span>
+          <div class="tl-body">
+            <h3>Get matched</h3>
+            <p>We route the brief to a degree-verified specialist in that exact subject. You see their credential and rating before you pay anything.</p>
+            <div class="tl-meta"><span class="pill pill-forest"><svg><use href="#a-users"/></svg> ~7 minutes</span><span class="tl-time">Cancel free until accepted</span></div>
+          </div>
+        </div>
+        <div class="tl rv" data-step style="--d:160ms">
+          <span class="tl-n">3</span>
+          <div class="tl-body">
+            <h3>Watch it take shape</h3>
+            <p>Track progress by reference, message your specialist directly, and review the draft before anything is finalised.</p>
+            <div class="tl-meta"><span class="pill pill-slate"><svg><use href="#a-route"/></svg> Live updates</span><span class="tl-time">Direct messages</span></div>
+          </div>
+        </div>
+        <div class="tl rv" data-step style="--d:240ms">
+          <span class="tl-n">4</span>
+          <div class="tl-body">
+            <h3>Submit with confidence</h3>
+            <p>Originality report, citations and full working attached. Revisions stay free for 14 days after delivery.</p>
+            <div class="tl-meta"><span class="pill pill-ox"><svg><use href="#a-shield"/></svg> 14-day cover</span><span class="tl-time">Report attached</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="pricing" data-band>
+  <div class="wrap">
+    <div class="band-head mid rv">
+      <span class="eyebrow">04 &middot; Pricing</span>
+      <h2 class="h-band">Per-page pricing, <em>printed plainly.</em></h2>
+      <p class="sub">Base rate &times; academic level &times; deadline urgency. Longer deadlines cost less. Nothing is charged until a specialist accepts your brief.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Standard</h3>
+        <p class="plan-for">Essays, reflections, short responses</p>
+        <div class="plan-rate"><b>$10</b><span>/ page</span></div>
+        <p class="plan-note">High-school base &middot; 5-day turnaround</p>
+        <ul>
+          <li><svg><use href="#a-tick"/></svg> ~275 words per page</li>
+          <li><svg><use href="#a-tick"/></svg> Citations in your required style</li>
+          <li><svg><use href="#a-tick"/></svg> Originality report attached</li>
+          <li><svg><use href="#a-tick"/></svg> 14 days of free revisions</li>
+          <li class="no"><svg><use href="#a-x"/></svg> Specialist walkthrough call</li>
+        </ul>
+        <button class="btn btn-out btn-w js-preset" type="button" data-preset="standard">Price a standard order</button>
+      </article>
+
+      <article class="plan top rv" style="--d:80ms">
+        <span class="plan-flag">Most chosen</span>
+        <h3>Scholar</h3>
+        <p class="plan-for">Research papers, problem sets, case studies</p>
+        <div class="plan-rate"><b>$14</b><span>/ page</span></div>
+        <p class="plan-note">Undergraduate base &middot; 48-hour turnaround</p>
+        <ul>
+          <li><svg><use href="#a-tick"/></svg> Everything in Standard</li>
+          <li><svg><use href="#a-tick"/></svg> Full working &amp; method notes</li>
+          <li><svg><use href="#a-tick"/></svg> Rubric-by-rubric checklist</li>
+          <li><svg><use href="#a-tick"/></svg> Direct messages with your specialist</li>
+          <li><svg><use href="#a-tick"/></svg> 20-minute walkthrough call</li>
+        </ul>
+        <button class="btn btn-gold btn-w js-preset" type="button" data-preset="scholar">Price a scholar order</button>
+      </article>
+
+      <article class="plan rv" style="--d:160ms">
+        <h3>Research</h3>
+        <p class="plan-for">Dissertations, theses, technical builds</p>
+        <div class="plan-rate"><b>$22</b><span>/ page</span></div>
+        <p class="plan-note">Master's / PhD base &middot; scoped with you</p>
+        <ul>
+          <li><svg><use href="#a-tick"/></svg> Everything in Scholar</li>
+          <li><svg><use href="#a-tick"/></svg> Literature matrix &amp; methodology</li>
+          <li><svg><use href="#a-tick"/></svg> Data/code appendix with tests</li>
+          <li><svg><use href="#a-tick"/></svg> Supervisor-style feedback rounds</li>
+          <li><svg><use href="#a-tick"/></svg> Priority QA before release</li>
+        </ul>
+        <button class="btn btn-out btn-w js-preset" type="button" data-preset="research">Price a research order</button>
+      </article>
+    </div>
+
+    <div class="pfoot rv">
+      <span><svg><use href="#a-tickc"/></svg> No payment until acceptance</span>
+      <span><svg><use href="#a-tickc"/></svg> Missed deadline = full refund</span>
+      <span><svg><use href="#a-tickc"/></svg> Cancel free before matching</span>
+      <span><svg><use href="#a-tickc"/></svg> Price locked at quote time</span>
+    </div>
+
+    <div class="calc rv" id="estimate">
+      <div class="calc-head">
+        <div>
+          <h3>Instant quote worksheet</h3>
+          <p>Move any control &mdash; the total recalculates live. No signup, no email.</p>
+        </div>
+        <span class="pill pill-gold"><svg><use href="#a-clock"/></svg> Longer deadline = lower price</span>
+      </div>
+
+      <div class="calc-in">
+        <div class="calc-form">
+          <div class="fld">
+            <label class="lab" for="qDesk">Subject desk</label>
+            <select class="inp" id="qDesk"></select>
+          </div>
+          <div class="duo">
+            <div class="fld">
+              <label class="lab" for="qLevel">Academic level</label>
+              <select class="inp" id="qLevel"></select>
+            </div>
+            <div class="fld">
+              <label class="lab" for="qPages">Pages <span class="mono" style="letter-spacing:0;text-transform:none">~275 words</span></label>
+              <div class="step">
+                <button type="button" data-nudge="-1" aria-label="Fewer pages">&minus;</button>
+                <input class="inp pages" type="number" id="qPages" min="1" max="50" value="3" inputmode="numeric">
+                <button type="button" data-nudge="1" aria-label="More pages">+</button>
+              </div>
+              <input type="range" id="qRange" min="1" max="50" value="3" aria-label="Pages slider">
+            </div>
+          </div>
+          <div class="fld">
+            <label class="lab" for="qDue">Deadline</label>
+            <select class="inp" id="qDue"></select>
+            <div class="quick" id="qQuick">
+              <button class="qbtn" type="button" data-hours="3">3 hours</button>
+              <button class="qbtn" type="button" data-hours="24">24 hours</button>
+              <button class="qbtn on" type="button" data-hours="48">48 hours</button>
+              <button class="qbtn" type="button" data-hours="120">5 days</button>
+              <button class="qbtn" type="button" data-hours="240">10 days</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-out">
+          <div class="rcpt">
+            <span class="rcpt-stamp">Estimate</span>
+            <div class="rline"><span>Base rate</span><b id="oBase">—</b></div>
+            <div class="rline"><span>Length</span><b id="oPages">—</b></div>
+            <div class="rline"><span>Level multiplier</span><b id="oLevel">—</b></div>
+            <div class="rline"><span>Deadline multiplier</span><b id="oDue">—</b></div>
+            <div class="rline sum"><span>Subtotal</span><b id="oSum">—</b></div>
+            <div class="rtotal"><span>Total</span><b id="oTotal" data-v="0">$0.00</b></div>
+            <div class="rper" id="oPer">—</div>
+          </div>
+          <div class="calc-act">
+            <button class="btn btn-ox btn-w" id="qSend" type="button">Send this brief <svg><use href="#a-right"/></svg></button>
+            <button class="btn btn-out btn-w btn-s" id="qCopy" type="button"><svg><use href="#a-copy"/></svg> Copy breakdown</button>
+          </div>
+          <p class="fine"><svg><use href="#a-shield"/></svg> Quote locks when a specialist accepts. Nothing is charged now, and you can cancel free before matching.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" data-band>
+  <div class="wrap">
+    <div class="faq-in">
+      <div class="faq-side rv">
+        <span class="eyebrow">05 &middot; FAQs</span>
+        <h2 class="h-band">Asked at 2 AM, <em>answered straight.</em></h2>
+        <p class="sub">The eight questions every student asks before a first order &mdash; including the awkward one about academic integrity.</p>
+        <div class="faq-help">
+          <span class="pill pill-forest"><span class="pulse"></span> Desk online now</span>
+          <p style="margin-top:.75rem">Average first reply: <b>2 minutes</b>, any hour, any timezone. Ask before you order &mdash; there is no obligation.</p>
+          <a class="btn btn-out btn-s btn-w" href="#contact">Ask a question <svg><use href="#a-right"/></svg></a>
+        </div>
+      </div>
+
+      <div class="rv" style="--d:90ms">
+        <div class="faq-search">
+          <svg><use href="#a-find"/></svg>
+          <input class="inp" type="search" id="faqFind" placeholder="Search the FAQs… try “refund” or “original”" aria-label="Search FAQs">
+        </div>
+        <div class="qa-list" id="qaList">
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q1</i> Is this cheating? How does the help actually work?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>We are a study-support service. Every order ships with full working, sources and explanations so you learn the method &mdash; most students use our drafts as model answers to guide their own submission. You agree to follow your institution's academic-integrity policy, and we build every deliverable to support that.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q2</i> How fast can you really deliver?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>Our rush lane covers 3-hour and 6-hour turnarounds staffed around the clock. Across 48,680 orders we have hit 99.2% on-time. If we ever miss your locked deadline, the order is refunded in full &mdash; no forms, no arguing.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q3</i> What exactly will it cost me?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>Per-page pricing starts at $10 and depends on subject, academic level and deadline. The <a href="#estimate">quote worksheet</a> gives you an exact, locked number in seconds &mdash; no signup, no email. You pay nothing until a specialist accepts your brief.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q4</i> Is the work original?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>Every deliverable is written from scratch for your brief. An originality report is attached before release, sources are cited in your required style, and your paper is never resold or recycled. Ever.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q5</i> What if I need changes after delivery?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>Revisions are free for 14 days after delivery, handled by the same specialist who wrote your draft. Send annotated feedback or rubric notes and they will turn it around &mdash; usually within 24 hours.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q6</i> Who are the specialists?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>380+ specialists across twelve subject desks. Every one passes degree verification, a timed subject exam and three scored trial orders before they see a live brief. You can see your matched specialist's credential and rating before payment.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q7</i> Is my information private?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>Your brief is visible only to your matched specialist and one QA reviewer. We never sell data, never publish your work, and delete files on request. Progress tracking uses an unguessable reference instead of an account.</p></div></div>
+          </div>
+          <div class="qa" data-qa>
+            <button class="qa-q" type="button" aria-expanded="false"><i>Q8</i> How do refunds work?<span class="qa-t"><svg><use href="#a-plus"/></svg></span></button>
+            <div class="qa-a"><div class="qa-a-in"><p>Three triggers, all full refunds: we miss the locked deadline; the deliverable fails your rubric after two revision rounds; or you cancel before a specialist accepts. Refunds return to your original payment method within 3&ndash;5 business days.</p></div></div>
+          </div>
+        </div>
+        <div class="empty" id="faqEmpty">
+          <p style="margin-bottom:.6rem">No FAQ matches that search.</p>
+          <a class="btn btn-out btn-s" href="#contact">Ask us directly <svg><use href="#a-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" data-band>
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="contact-in">
+        <div>
+          <span class="eyebrow" style="color:var(--gold-2)">06 &middot; Contact</span>
+          <h2>Your deadline is closer than it looks.</h2>
+          <p class="sub">Send the brief now &mdash; tonight's intake closes in <b class="mono js-clock" style="color:var(--gold-2)">--:--:--</b>. You pay only when a specialist accepts, and you can cancel free before that.</p>
+          <ul class="clist">
+            <li><span class="cico"><svg><use href="#a-mail"/></svg></span><span><b>Email the desk</b><small><a href="mailto:desk@classassignment.help">desk@classassignment.help</a> &middot; replies in ~2 min</small></span></li>
+            <li><span class="cico"><svg><use href="#a-chat"/></svg></span><span><b>Live chat, 24/7</b><small>Rush lane staffed around the clock, every timezone</small></span></li>
+            <li><span class="cico"><svg><use href="#a-file"/></svg></span><span><b>Paste your rubric</b><small>We scope the task against it before quoting</small></span></li>
+            <li><span class="cico"><svg><use href="#a-lock"/></svg></span><span><b>Private by default</b><small>Brief visible to your matched specialist only</small></span></li>
+          </ul>
+        </div>
+
+        <div class="cform">
+          <form id="briefForm" novalidate>
+            <div class="duo">
+              <div class="fld" data-fld="name">
+                <label class="lab" for="fName">Your name</label>
+                <input class="inp" type="text" id="fName" placeholder="Alex Morgan" autocomplete="name">
+                <div class="err">Please tell us your name.</div>
+              </div>
+              <div class="fld" data-fld="email">
+                <label class="lab" for="fEmail">Email</label>
+                <input class="inp" type="email" id="fEmail" placeholder="you@university.edu" autocomplete="email">
+                <div class="err">Enter a valid email address.</div>
+              </div>
+            </div>
+            <div class="duo">
+              <div class="fld" data-fld="desk">
+                <label class="lab" for="fDesk">Subject</label>
+                <select class="inp" id="fDesk"></select>
+                <div class="err">Choose a subject desk.</div>
+              </div>
+              <div class="fld" data-fld="due">
+                <label class="lab" for="fDue">Deadline</label>
+                <select class="inp" id="fDue"></select>
+                <div class="err">Choose a deadline.</div>
+              </div>
+            </div>
+            <div class="fld" data-fld="topic">
+              <label class="lab" for="fTopic">Assignment title / topic</label>
+              <input class="inp" type="text" id="fTopic" maxlength="160" placeholder="e.g. Week 5 lab report — binary search trees">
+              <div class="err">Give the assignment a short title.</div>
+            </div>
+            <div class="fld" data-fld="brief">
+              <label class="lab" for="fBrief">Brief &amp; rubric notes <span class="mono" style="letter-spacing:0;text-transform:none"><span id="charNum">0</span>/1200</span></label>
+              <textarea class="inp" id="fBrief" rows="4" maxlength="1200" placeholder="Paste the prompt, rubric points, citation style and anything your professor is picky about…"></textarea>
+              <div class="err">Add at least a sentence about the task.</div>
+            </div>
+            <label class="agree" data-fld="agree">
+              <input type="checkbox" id="fAgree">
+              <span>I agree to the <a href="#" data-modal="policy">service policies</a> and confirm I will use the deliverable within my institution's academic-integrity rules.</span>
+            </label>
+            <div class="err" id="agreeErr" style="margin:-.55rem 0 .8rem">Please accept the policies to continue.</div>
+            <button class="btn btn-gold btn-w btn-l" id="briefBtn" type="submit">Send my brief <svg><use href="#a-send"/></svg></button>
+            <p style="font-size:.76rem;color:#A69E8C;margin:.75rem 0 0;text-align:center">No payment now &middot; quote confirmed before any charge</p>
+          </form>
+
+          <div class="done" id="briefDone">
+            <div class="done-seal"><svg><use href="#a-tick"/></svg></div>
+            <h3>Brief received. Exhale.</h3>
+            <p>Your enquiry is logged and queued for matching. Keep this reference &mdash; it is how you follow up with the desk.</p>
+            <div class="refbox"><b id="refOut">CAH-000000</b><button class="btn btn-pale btn-s" id="refCopy" type="button"><svg><use href="#a-copy"/></svg> Copy</button></div>
+            <p style="margin-top:.9rem">A specialist in your subject typically responds within <b style="color:#fff">7 minutes</b>.</p>
+            <button class="btn btn-pale btn-s" id="briefReset" type="button">Send another brief</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colo-in">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:13px">
+          <svg class="logo-seal" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="10" fill="#1A1712"/>
+            <circle cx="24" cy="24" r="14.5" fill="none" stroke="#C79A34" stroke-width="1.6"/>
+            <path d="M17 24.5l4.6 4.6L31 19.5" fill="none" stroke="#F4F1E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-txt"><span class="logo-name">Class Assignment Help</span><span class="logo-sub">Academic Support Studio</span></span>
+        </a>
+        <p class="colo-p">Study support that respects your deadline &mdash; and your integrity. Model answers with full working, sources and an originality report, from 380+ vetted specialists.</p>
+        <div class="socials">
+          <a class="sq" href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke-linecap="round"/></svg></a>
+          <a class="sq" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg></a>
+          <a class="sq" href="https://discord.com" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#a-chat"/></svg></a>
+          <a class="sq" href="mailto:desk@classassignment.help" aria-label="Email"><svg><use href="#a-mail"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="colo-h">Explore</h3>
+        <ul class="colo-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#trust">Proof</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#estimate">Instant quote</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="colo-h">Top desks</h3>
+        <ul class="colo-links">
+          <li><a href="#estimate" data-desk="mathematics">Mathematics</a></li>
+          <li><a href="#estimate" data-desk="computer-science">Computer Science</a></li>
+          <li><a href="#estimate" data-desk="nursing-medicine">Nursing</a></li>
+          <li><a href="#estimate" data-desk="finance-accounting">Finance</a></li>
+          <li><a href="#estimate" data-desk="psychology">Psychology</a></li>
+          <li><a href="#estimate" data-desk="law-policy">Law &amp; Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="colo-h">Deadline intel, monthly</h3>
+        <p class="colo-p">One email a month: study tactics, citation shortcuts and a subscriber-only discount. No spam, ever.</p>
+        <form class="news" id="newsForm" novalidate>
+          <input class="inp" type="email" id="newsMail" placeholder="you@university.edu" aria-label="Email address">
+          <button class="btn btn-ink" id="newsBtn" type="submit" aria-label="Subscribe"><svg><use href="#a-send"/></svg></button>
+        </form>
+        <p class="colo-p" style="font-size:.76rem;margin-top:.45rem">Unsubscribe anytime. We never share your address.</p>
+        <p class="colo-p" style="margin-top:.8rem"><span class="pulse" style="display:inline-block"></span> Desk online &middot; avg reply 2 min</p>
+      </div>
+    </div>
+
+    <div class="colo-end">
+      <span>&copy; <span id="yr">2026</span> Class Assignment Help. Study support, done properly.</span>
+      <span>
+        <button type="button" data-modal="policy">Privacy</button> &middot;
+        <button type="button" data-modal="policy">Terms</button> &middot;
+        <button type="button" data-modal="policy">Refunds</button> &middot;
+        <button type="button" data-modal="integrity">Academic integrity</button>
+      </span>
+      <span class="mono" style="font-size:.72rem">Homepage Redesign &middot; Part 2</span>
+    </div>
+  </div>
+</footer>
+
+<button class="up" id="up" type="button" aria-label="Back to top"><svg><use href="#a-up"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-veil" data-close-modal></div>
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3 id="modalTitle">The fine print, in plain English</h3>
+      <button class="x-btn" type="button" data-close-modal aria-label="Close"><svg><use href="#a-x"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-end"><button class="btn btn-ink btn-s" type="button" data-close-modal>Got it</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clamp = function (n, a, b) { return Math.min(b, Math.max(a, n)); };
+  var money = function (n) { return "$" + Number(n).toFixed(2); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var DESKS = [
+    { slug: "mathematics", name: "Mathematics & Statistics", price: 11 },
+    { slug: "computer-science", name: "Computer Science", price: 14 },
+    { slug: "nursing-medicine", name: "Nursing & Medicine", price: 13 },
+    { slug: "finance-accounting", name: "Finance & Accounting", price: 13 },
+    { slug: "psychology", name: "Psychology", price: 11 },
+    { slug: "economics", name: "Economics", price: 12 },
+    { slug: "physics", name: "Physics & Chemistry", price: 12 },
+    { slug: "programming-web", name: "Programming & Web", price: 14 },
+    { slug: "biology-chemistry", name: "Biology & Life Sciences", price: 12 },
+    { slug: "business-management", name: "Business & Management", price: 12 },
+    { slug: "law-policy", name: "Law & Public Policy", price: 15 },
+    { slug: "english-history", name: "English & History", price: 10 }
+  ];
+  var LEVELS = [
+    { key: "high-school", label: "High School", mult: 1.00 },
+    { key: "undergraduate", label: "Undergraduate", mult: 1.15 },
+    { key: "masters", label: "Master's", mult: 1.35 },
+    { key: "phd", label: "PhD / Doctorate", mult: 1.60 }
+  ];
+  var DUES = [
+    { hours: 3, label: "3 hours", mult: 2.40, tag: "Rush" },
+    { hours: 6, label: "6 hours", mult: 2.10, tag: "Rush" },
+    { hours: 12, label: "12 hours", mult: 1.80, tag: "Fast" },
+    { hours: 24, label: "24 hours", mult: 1.50, tag: "Fast" },
+    { hours: 48, label: "48 hours", mult: 1.25, tag: "Standard" },
+    { hours: 72, label: "3 days", mult: 1.10, tag: "Standard" },
+    { hours: 120, label: "5 days", mult: 1.00, tag: "Saver" },
+    { hours: 240, label: "10 days", mult: 0.90, tag: "Saver" }
+  ];
+  var BY_SLUG = {};
+  DESKS.forEach(function (d) { BY_SLUG[d.slug] = d; });
+
+  function quote(slug, levelKey, pages, hours) {
+    var d = BY_SLUG[slug] || DESKS[0];
+    pages = clamp(parseInt(pages, 10) || 1, 1, 50);
+    hours = parseInt(hours, 10) || 48;
+    var lv = LEVELS.filter(function (l) { return l.key === levelKey; })[0] || LEVELS[1];
+    var du = DUES.filter(function (x) { return x.hours === hours; })[0] || DUES[4];
+    var sum = d.price * pages;
+    var total = Math.round(sum * lv.mult * du.mult * 100) / 100;
+    return { desk: d, level: lv, due: du, pages: pages, base: d.price, sum: sum, total: total, per: Math.round((total / pages) * 100) / 100 };
+  }
+
+  var TICONS = { ok: "#a-tickc", info: "#a-info", warn: "#a-warn", bad: "#a-x" };
+  function toast(msg, kind) {
+    kind = kind || "ok";
+    var stack = $("#toasts"); if (!stack) return;
+    var t = document.createElement("div");
+    t.className = "toast " + kind;
+    t.setAttribute("role", "status");
+    t.innerHTML = '<svg><use href="' + (TICONS[kind] || TICONS.ok) + '"/></svg><span>' + esc(msg) + "</span>";
+    stack.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add("show"); });
+    var kill = function () { t.classList.remove("show"); setTimeout(function () { t.remove(); }, 320); };
+    t.addEventListener("click", kill);
+    setTimeout(kill, 4000);
+    while (stack.children.length > 4) stack.firstChild.remove();
+  }
+  function copyText(text, msg) {
+    var ok = function () { toast(msg || "Copied to clipboard.", "ok"); };
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); }
+      catch (e) { toast("Copy failed — select and copy manually.", "warn"); }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+
+  var head = $("#masthead"), gauge = $("#gauge"), up = $("#up"), tintWrap = $("#tintWrap");
+  function measure() {
+    if (!head) return;
+    var h = head.offsetHeight;
+    document.documentElement.style.setProperty("--head-h", h + "px");
+    document.documentElement.style.scrollPaddingTop = (h + 18) + "px";
+  }
+  var pending = false;
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (head) head.classList.toggle("stuck", y > 12);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (gauge) gauge.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (up) up.classList.toggle("show", y > 680);
+    if (tintWrap && !reduced) tintWrap.style.transform = "translateY(" + (y * -0.035) + "px)";
+  }
+
+  var drawer = $("#drawer"), hamb = $("#hamb"), backFocus = null;
+  function openDrawer() {
+    if (!drawer) return;
+    backFocus = document.activeElement;
+    drawer.classList.add("open");
+    if (hamb) hamb.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    var f = $(".x-btn", drawer); if (f) f.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || !drawer.classList.contains("open")) return;
+    drawer.classList.remove("open");
+    if (hamb) hamb.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    if (backFocus && backFocus.focus) backFocus.focus();
+  }
+
+  var modal = $("#modal"), mBody = $("#modalBody"), mTitle = $("#modalTitle"), mBack = null;
+  var POLICY =
+    "<h4>Privacy</h4><p>We store only what your enquiry needs: your brief, name and delivery email. Your brief is visible to your matched specialist and one QA reviewer &mdash; nobody else. We never sell data, never publish your work, and delete files on request. Progress tracking uses an unguessable reference instead of an account.</p>" +
+    "<h4>Terms of service</h4><p>Class Assignment Help provides study-support material: model answers with full working, sources and explanations. You agree to use deliverables within your institution's academic-integrity policy. Quotes lock when a specialist accepts your brief; the price you see is the price you pay. Revisions are free for 14 days after delivery. We may decline briefs that request unlawful work.</p>" +
+    "<h4>Refunds</h4><p>Three triggers, each a full refund: we miss your locked deadline; the deliverable fails your rubric after two revision rounds; or you cancel before a specialist accepts. Refunds return to your original payment method within 3&ndash;5 business days. No forms, no arguing &mdash; email your reference and we handle it.</p>";
+  var INTEGRITY =
+    "<h4>What we provide</h4><p>Every deliverable is a <b>model answer</b>: worked solutions, cited sources and written explanations designed to teach the method behind the task. It is study support, not a submission service.</p>" +
+    "<h4>How students use it</h4><p>Most students compare our draft against their own attempt, use the working to revise for exams, or use the source list to start their own research. Many institutions explicitly permit tutoring and model-answer services.</p>" +
+    "<h4>Your responsibility</h4><p>You confirm that you will follow your institution's academic-integrity rules when using anything we produce. If your programme forbids external assistance of this kind, please do not order &mdash; we would rather lose the fee than put your enrolment at risk.</p>" +
+    "<h4>Our safeguards</h4><p>Originality report attached to every order, work never resold, and specialists briefed to explain rather than obscure. Ask us anything before ordering &mdash; there is no obligation.</p>";
+  function openModal(kind) {
+    if (!modal) return;
+    mBack = document.activeElement;
+    mTitle.textContent = kind === "integrity" ? "Academic integrity — our position" : "The fine print, in plain English";
+    mBody.innerHTML = kind === "integrity" ? INTEGRITY : POLICY;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var b = $(".modal-top .x-btn", modal); if (b) b.focus();
+  }
+  function closeModal() {
+    if (!modal || !modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (mBack && mBack.focus) mBack.focus();
+  }
+
+  function initServices() {
+    var rows = $$("#svcList .svc-row"); if (!rows.length) return;
+    var chips = $$("[data-filter]"), tally = $("#svcTally"), empty = $("#svcEmpty");
+    var current = "all";
+    function apply() {
+      var shown = 0;
+      rows.forEach(function (r) {
+        var hit = current === "all" || r.dataset.group === current;
+        r.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+      chips.forEach(function (c) { c.classList.toggle("on", c.dataset.filter === current); });
+      if (tally) tally.textContent = "Showing " + shown + " of " + rows.length + " desks";
+      if (empty) empty.classList.toggle("show", shown === 0);
+    }
+    chips.forEach(function (c) { c.addEventListener("click", function () { current = c.dataset.filter; apply(); }); });
+    var reset = $("#svcReset");
+    if (reset) reset.addEventListener("click", function () { current = "all"; apply(); });
+    apply();
+  }
+
+  function initReviews() {
+    var stage = $("#revStage"); if (!stage) return;
+    var slides = $$(".rev", stage), dotsBox = $("#revDots"), count = $("#revCount");
+    var i = 0, timer = null;
+    dotsBox.innerHTML = slides.map(function (_, k) {
+      return '<button class="dot' + (k === 0 ? " on" : "") + '" type="button" role="tab" aria-label="Review ' + (k + 1) + '" data-k="' + k + '"></button>';
+    }).join("");
+    var dots = $$(".dot", dotsBox);
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle("on", k === i); d.setAttribute("aria-selected", k === i ? "true" : "false"); });
+      count.textContent = ("0" + (i + 1)).slice(-2) + " / " + ("0" + slides.length).slice(-2);
+    }
+    function play() { if (reduced) return; stop(); timer = setInterval(function () { show(i + 1); }, 6800); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    $("#revPrev").addEventListener("click", function () { show(i - 1); play(); });
+    $("#revNext").addEventListener("click", function () { show(i + 1); play(); });
+    dots.forEach(function (d) { d.addEventListener("click", function () { show(parseInt(d.dataset.k, 10)); play(); }); });
+    stage.addEventListener("mouseenter", stop);
+    stage.addEventListener("mouseleave", play);
+    stage.addEventListener("focusin", stop);
+    stage.addEventListener("focusout", play);
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : play(); });
+    show(0); play();
+  }
+
+  var q = { desk: $("#qDesk"), level: $("#qLevel"), pages: $("#qPages"), range: $("#qRange"), due: $("#qDue") };
+  var lastQ = null;
+  function rollMoney(el, to) {
+    if (!el) return;
+    var from = parseFloat(el.dataset.v || to);
+    el.dataset.v = to;
+    if (reduced || Math.abs(to - from) < 0.005) { el.textContent = money(to); return; }
+    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+    var t0 = performance.now(), dur = 320;
+    (function frame(t) {
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = money(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(frame);
+    })(t0);
+  }
+  function paint() {
+    if (!q.desk) return;
+    var pages = clamp(parseInt(q.pages.value, 10) || 1, 1, 50);
+    q.pages.value = pages;
+    if (q.range) q.range.value = pages;
+    var r = quote(q.desk.value, q.level.value, pages, q.due.value);
+    lastQ = r;
+    $("#oBase").textContent = money(r.base) + " / page";
+    $("#oPages").textContent = "\u00d7 " + pages + " page" + (pages > 1 ? "s" : "");
+    $("#oLevel").textContent = r.level.label + " \u00b7 \u00d7" + r.level.mult.toFixed(2);
+    $("#oDue").textContent = r.due.label + " \u00b7 \u00d7" + r.due.mult.toFixed(2);
+    $("#oSum").textContent = money(r.sum);
+    $("#oPer").textContent = money(r.per) + " per page, all-in";
+    rollMoney($("#oTotal"), r.total);
+    $$("#qQuick .qbtn").forEach(function (b) { b.classList.toggle("on", parseInt(b.dataset.hours, 10) === r.due.hours); });
+  }
+  function initQuote() {
+    if (!q.desk) return;
+    q.desk.innerHTML = DESKS.map(function (d) {
+      return '<option value="' + d.slug + '">' + esc(d.name) + " — from $" + d.price + "/page</option>";
+    }).join("");
+    q.level.innerHTML = LEVELS.map(function (l) {
+      return '<option value="' + l.key + '"' + (l.key === "undergraduate" ? " selected" : "") + ">" + esc(l.label) + "</option>";
+    }).join("");
+    q.due.innerHTML = DUES.map(function (d) {
+      return '<option value="' + d.hours + '"' + (d.hours === 48 ? " selected" : "") + ">" + esc(d.label) + " · " + esc(d.tag) + "</option>";
+    }).join("");
+    q.desk.addEventListener("change", paint);
+    q.level.addEventListener("change", paint);
+    q.due.addEventListener("change", paint);
+    q.pages.addEventListener("input", paint);
+    if (q.range) q.range.addEventListener("input", function () { q.pages.value = q.range.value; paint(); });
+    $$("[data-nudge]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        q.pages.value = clamp((parseInt(q.pages.value, 10) || 1) + parseInt(b.dataset.nudge, 10), 1, 50);
+        paint();
+      });
+    });
+    $$("#qQuick .qbtn").forEach(function (b) {
+      b.addEventListener("click", function () { q.due.value = b.dataset.hours; paint(); });
+    });
+    $("#qCopy").addEventListener("click", function () {
+      var r = lastQ; if (!r) return;
+      copyText([
+        "Class Assignment Help — estimate",
+        "Desk: " + r.desk.name,
+        "Level: " + r.level.label + " (x" + r.level.mult.toFixed(2) + ")",
+        "Pages: " + r.pages,
+        "Deadline: " + r.due.label + " (x" + r.due.mult.toFixed(2) + ")",
+        "Base: " + money(r.base) + "/page · Subtotal: " + money(r.sum),
+        "TOTAL: " + money(r.total) + " (" + money(r.per) + "/page all-in)"
+      ].join("\n"), "Estimate copied — paste it anywhere.");
+    });
+    $("#qSend").addEventListener("click", function () {
+      var r = lastQ; if (!r) return;
+      var fd = $("#fDesk"), fu = $("#fDue"), ft = $("#fTopic");
+      if (fd) fd.value = r.desk.slug;
+      if (fu) fu.value = String(r.due.hours);
+      if (ft && !ft.value.trim()) ft.placeholder = "e.g. " + r.desk.name + " assignment — " + r.pages + " pages";
+      var target = $("#contact");
+      if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      toast("Quote carried over: " + money(r.total) + " for " + r.pages + " page" + (r.pages > 1 ? "s" : "") + ".", "info");
+      setTimeout(function () { var n = $("#fName"); if (n) n.focus({ preventScroll: true }); }, reduced ? 0 : 640);
+    });
+    $$(".js-preset").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = b.dataset.preset;
+        if (p === "standard") { q.desk.value = "english-history"; q.level.value = "high-school"; q.due.value = "120"; q.pages.value = 3; }
+        if (p === "scholar") { q.desk.value = "psychology"; q.level.value = "undergraduate"; q.due.value = "48"; q.pages.value = 5; }
+        if (p === "research") { q.desk.value = "computer-science"; q.level.value = "masters"; q.due.value = "240"; q.pages.value = 12; }
+        paint();
+        var box = $("#estimate");
+        if (box) box.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        toast("Worksheet loaded with the " + p + " preset.", "info");
+      });
+    });
+    $$("[data-desk]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (BY_SLUG[a.dataset.desk]) { q.desk.value = a.dataset.desk; paint(); }
+      });
+    });
+    paint();
+  }
+
+  function initFaq() {
+    var items = $$("[data-qa]"); if (!items.length) return;
+    items.forEach(function (qa) {
+      var btn = $(".qa-q", qa), panel = $(".qa-a", qa);
+      btn.addEventListener("click", function () {
+        var open = qa.classList.contains("open");
+        items.forEach(function (o) {
+          o.classList.remove("open");
+          $(".qa-q", o).setAttribute("aria-expanded", "false");
+          $(".qa-a", o).style.maxHeight = "0px";
+        });
+        if (!open) {
+          qa.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+      });
+    });
+    var first = items[0];
+    first.classList.add("open");
+    $(".qa-q", first).setAttribute("aria-expanded", "true");
+    var fp = $(".qa-a", first); fp.style.maxHeight = fp.scrollHeight + "px";
+    var find = $("#faqFind"), empty = $("#faqEmpty");
+    find.addEventListener("input", function () {
+      var v = find.value.toLowerCase().trim(), shown = 0;
+      items.forEach(function (qa) {
+        var hit = !v || qa.textContent.toLowerCase().indexOf(v) !== -1;
+        qa.style.display = hit ? "" : "none";
+        if (hit) shown++;
+        if (!hit && qa.classList.contains("open")) {
+          qa.classList.remove("open");
+          $(".qa-q", qa).setAttribute("aria-expanded", "false");
+          $(".qa-a", qa).style.maxHeight = "0px";
+        }
+      });
+      empty.classList.toggle("show", shown === 0);
+    });
+    window.addEventListener("resize", function () {
+      items.forEach(function (qa) {
+        if (qa.classList.contains("open")) {
+          var p = $(".qa-a", qa); p.style.maxHeight = p.scrollHeight + "px";
+        }
+      });
+    });
+  }
+
+  function makeRef() {
+    var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "CAH-";
+    for (var i = 0; i < 6; i++) r += A[Math.floor(Math.random() * A.length)];
+    return r;
+  }
+  function initBrief() {
+    var form = $("#briefForm"); if (!form) return;
+    var fd = $("#fDesk"), fu = $("#fDue");
+    fd.innerHTML = '<option value="">Choose a subject…</option>' + DESKS.map(function (d) {
+      return '<option value="' + d.slug + '">' + esc(d.name) + "</option>";
+    }).join("");
+    fu.innerHTML = '<option value="">Choose a deadline…</option>' + DUES.map(function (d) {
+      return '<option value="' + d.hours + '">' + esc(d.label) + " · " + esc(d.tag) + "</option>";
+    }).join("");
+    var body = $("#fBrief"), num = $("#charNum");
+    body.addEventListener("input", function () { num.textContent = body.value.length; });
+    function flag(key, on) {
+      var f = $('[data-fld="' + key + '"]', form);
+      if (f) f.classList.toggle("bad", !!on);
+      if (key === "agree") $("#agreeErr").style.display = on ? "block" : "none";
+    }
+    ["name", "email", "desk", "due", "topic", "brief"].forEach(function (k) {
+      var f = $('[data-fld="' + k + '"]', form); if (!f) return;
+      var el = $(".inp", f);
+      if (el) {
+        el.addEventListener("input", function () { flag(k, false); });
+        el.addEventListener("change", function () { flag(k, false); });
+      }
+    });
+    $("#fAgree").addEventListener("change", function () { flag("agree", false); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("#fName").value.trim(), email = $("#fEmail").value.trim(),
+          desk = fd.value, due = fu.value, topic = $("#fTopic").value.trim(),
+          text = body.value.trim(), agree = $("#fAgree").checked;
+      var firstBad = null;
+      function check(k, bad) { flag(k, bad); if (bad && !firstBad) firstBad = k; }
+      check("name", !name);
+      check("email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+      check("desk", !BY_SLUG[desk]);
+      check("due", !DUES.some(function (d) { return String(d.hours) === due; }));
+      check("topic", !topic);
+      check("brief", text.length < 10);
+      check("agree", !agree);
+      if (firstBad) {
+        var f = $('[data-fld="' + firstBad + '"]', form);
+        if (f) {
+          f.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+          var el = $(".inp", f) || $("input", f);
+          setTimeout(function () { if (el && el.focus) el.focus({ preventScroll: true }); }, reduced ? 0 : 400);
+        }
+        toast("A few fields need attention.", "warn");
+        return;
+      }
+      var btn = $("#briefBtn");
+      btn.disabled = true; btn.innerHTML = "Sending your brief…";
+      var ref = makeRef();
+      try {
+        var log = JSON.parse(store.get("cah_p2_enquiries") || "[]");
+        log.unshift({ ref: ref, name: name, email: email, desk: desk, due: parseInt(due, 10), topic: topic, brief: text, created: Date.now() });
+        store.set("cah_p2_enquiries", JSON.stringify(log.slice(0, 50)));
+      } catch (err) {}
+      setTimeout(function () {
+        $("#refOut").textContent = ref;
+        form.style.display = "none";
+        $("#briefDone").classList.add("show");
+        toast("Brief received — reference " + ref, "ok");
+        btn.disabled = false;
+        btn.innerHTML = 'Send my brief <svg><use href="#a-send"/></svg>';
+      }, 600);
+    });
+    $("#refCopy").addEventListener("click", function () {
+      copyText($("#refOut").textContent, "Reference copied — keep it safe.");
+    });
+    $("#briefReset").addEventListener("click", function () {
+      form.reset(); num.textContent = "0";
+      $$(".fld", form).forEach(function (f) { f.classList.remove("bad"); });
+      $("#agreeErr").style.display = "none";
+      $("#briefDone").classList.remove("show");
+      form.style.display = "";
+      $("#fName").focus();
+    });
+  }
+
+  function initNews() {
+    var form = $("#newsForm"); if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = $("#newsMail"), btn = $("#newsBtn"), mail = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { toast("Enter a valid email address.", "warn"); input.focus(); return; }
+      var old = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = "…";
+      setTimeout(function () {
+        var list = [];
+        try { list = JSON.parse(store.get("cah_p2_subs") || "[]"); } catch (err) {}
+        var known = list.indexOf(mail.toLowerCase()) !== -1;
+        if (!known) { list.push(mail.toLowerCase()); store.set("cah_p2_subs", JSON.stringify(list)); }
+        toast(known ? "Already subscribed — you're set." : "Subscribed! Use code FINALS20 for 20% off.", "ok");
+        if (!known) input.value = "";
+        btn.disabled = false; btn.innerHTML = old;
+      }, 450);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    measure();
+    window.addEventListener("resize", function () { requestAnimationFrame(measure); });
+    window.addEventListener("load", measure);
+    window.addEventListener("scroll", function () {
+      if (!pending) { requestAnimationFrame(function () { onScroll(); pending = false; }); pending = true; }
+    }, { passive: true });
+    onScroll();
+    if (up) up.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
+    var yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+
+    if (hamb) hamb.addEventListener("click", function () {
+      drawer.classList.contains("open") ? closeDrawer() : openDrawer();
+    });
+    $$("[data-close-drawer]").forEach(function (el) { el.addEventListener("click", closeDrawer); });
+    $$(".drawer-list a, .drawer-body .btn").forEach(function (a) { a.addEventListener("click", closeDrawer); });
+
+    $$("[data-modal]").forEach(function (el) {
+      el.addEventListener("click", function (e) { e.preventDefault(); openModal(el.dataset.modal); });
+    });
+    $$("[data-close-modal]").forEach(function (el) { el.addEventListener("click", closeModal); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeModal(); closeDrawer(); }
+      if (e.key === "Tab" && modal && modal.classList.contains("open")) {
+        var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+          .filter(function (n) { return n.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (a.hasAttribute("data-modal")) return;
+        var id = a.getAttribute("href").slice(1);
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        closeDrawer();
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        history.replaceState(null, "", "#" + id);
+      });
+    });
+
+    var bands = $$("[data-band]");
+    if (bands.length && "IntersectionObserver" in window) {
+      var links = {};
+      $$("[data-spy]").forEach(function (a) { links[a.dataset.spy] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            Object.keys(links).forEach(function (k) { links[k].classList.remove("on"); });
+            if (links[en.target.id]) links[en.target.id].classList.add("on");
+          }
+        });
+      }, { rootMargin: "-42% 0px -54% 0px" });
+      bands.forEach(function (b) { spy.observe(b); });
+    }
+
+    var revs = $$(".rv");
+    revs.forEach(function (el, i) {
+      if (!el.style.getPropertyValue("--d")) el.style.setProperty("--d", (i % 5) * 70 + "ms");
+    });
+    if (reduced || !("IntersectionObserver" in window)) {
+      revs.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var ro = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      revs.forEach(function (el) { ro.observe(el); });
+    }
+
+    var nums = $$("[data-count]");
+    function fmt(v, dec, suf) { return v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + suf; }
+    function run(el) {
+      var to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || "0", 10), suf = el.dataset.suffix || "";
+      if (reduced) { el.textContent = fmt(to, dec, suf); return; }
+      var t0 = performance.now(), dur = 1500;
+      (function frame(t) {
+        var p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e, dec, suf);
+        if (p < 1) requestAnimationFrame(frame);
+      })(t0);
+    }
+    if ("IntersectionObserver" in window) {
+      var co = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); co.unobserve(en.target); } });
+      }, { threshold: 0.4 });
+      nums.forEach(function (el) { co.observe(el); });
+    } else nums.forEach(run);
+
+    var steps = $$("[data-step]");
+    if (steps.length && "IntersectionObserver" in window) {
+      var so = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { en.target.classList.toggle("lit", en.isIntersecting); });
+      }, { rootMargin: "-30% 0px -35% 0px" });
+      steps.forEach(function (s) { so.observe(s); });
+    } else steps.forEach(function (s) { s.classList.add("lit"); });
+
+    var docket = $("#docket");
+    if (docket && !reduced && window.matchMedia("(pointer:fine)").matches) {
+      var layers = $$(".fl", docket);
+      var px = 0, py = 0, tx = 0, ty = 0, raf = null;
+      var loop = function () {
+        px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+        layers.forEach(function (l) {
+          var d = parseFloat(l.dataset.depth) || 20;
+          l.style.transform = "translate3d(" + (-px * d).toFixed(1) + "px," + (-py * d).toFixed(1) + "px,0)";
+        });
+        raf = (Math.abs(px - tx) > 0.001 || Math.abs(py - ty) > 0.001) ? requestAnimationFrame(loop) : null;
+      };
+      docket.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = docket.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width - 0.5;
+        ty = (e.clientY - r.top) / r.height - 0.5;
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      docket.addEventListener("pointerleave", function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
+    }
+
+    var clocks = $$(".js-clock");
+    if (clocks.length) {
+      var tick = function () {
+        var now = new Date(), mid = new Date(now); mid.setHours(24, 0, 0, 0);
+        var s = Math.max(0, Math.floor((mid - now) / 1000));
+        var str = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+          .map(function (n) { return ("0" + n).slice(-2); }).join(":");
+        clocks.forEach(function (el) { el.textContent = str; });
+      };
+      tick(); setInterval(tick, 1000);
+    }
+
+    var o1 = $("#onlineNum"), o2 = $("#onlineNum2");
+    if ((o1 || o2) && !reduced) {
+      setInterval(function () {
+        var n = String(clamp(128 + Math.floor(Math.random() * 9) - 4, 120, 136));
+        if (o1) o1.textContent = n;
+        if (o2) o2.textContent = n;
+      }, 9000);
+    }
+
+    initServices();
+    initReviews();
+    initQuote();
+    initFaq();
+    initBrief();
+    initNews();
+  });
+})();
+</script>
+</body>
+</html>
